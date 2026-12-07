@@ -1,0 +1,157 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "mobile_robot"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "mobile_robot" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </mobile_robot/Physics/base_link_to_front_laser_joint>,
+        </mobile_robot/Physics/base_link_to_back_laser_joint>,
+        </mobile_robot/Physics/left_wheel_joint>,
+        </mobile_robot/Physics/right_wheel_joint>,
+        </mobile_robot/Physics/fl_caster_joint>,
+        </mobile_robot/Physics/fr_caster_joint>,
+        </mobile_robot/Physics/bl_caster_joint>,
+        </mobile_robot/Physics/br_caster_joint>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </mobile_robot/Geometry/base_footprint/base_link>,
+        </mobile_robot/Geometry/base_footprint/base_link/front_laser_link>,
+        </mobile_robot/Geometry/base_footprint/base_link/back_laser_link>,
+        </mobile_robot/Geometry/base_footprint/base_link/left_wheel_link>,
+        </mobile_robot/Geometry/base_footprint/base_link/right_wheel_link>,
+        </mobile_robot/Geometry/base_footprint/base_link/fl_caster_link>,
+        </mobile_robot/Geometry/base_footprint/base_link/fr_caster_link>,
+        </mobile_robot/Geometry/base_footprint/base_link/bl_caster_link>,
+        </mobile_robot/Geometry/base_footprint/base_link/br_caster_link>,
+    ]
+    token isaac:robotType = "Default"
+
+    over "Geometry"
+    {
+        over "base_footprint"
+        {
+            over "base_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "front_laser_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "back_laser_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "left_wheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "right_wheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "fl_caster_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "fr_caster_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "bl_caster_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "br_caster_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "imu_link" (
+                    prepend apiSchemas = ["IsaacSiteAPI"]
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "base_link_to_front_laser_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "base_link_to_back_laser_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "fl_caster_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "fr_caster_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "bl_caster_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "br_caster_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

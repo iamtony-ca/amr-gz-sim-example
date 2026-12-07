@@ -1,0 +1,4 @@
+# [10-08 pre-field] 18번 한쪽만 주행 goal 맞바꿈 ② c2_one_g24 — 해소 여부 — source op_swap2_c2_one_g24, fleet d7b1c7ef/82b76d0a, nav2 9c5f51fd, navmgr f61fdd7e/7c919a44, relay 42006445
+# (PREFIELD_TEST_PLAN_1007.md §2, §0 규칙: #env SIM_BT_THROUGH_POSES·SIM_NAV2_OVERLAY 없음 = amhs nav2_params 그대로, relay FF)
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/pfs_20_c2g24_on 8 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-15:0.4:0 --robot 2:-8.8:0.4:180 -- --wp GA:-9.600:0.400:0 --wp GA2:-9.600:0.400:180 --wp GB:-12.000:0.400:180 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/swap2_c2_one_g24.json --stuck-at-goal-sec 90 --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0

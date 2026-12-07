@@ -1,0 +1,27 @@
+{
+ "_설명": "[11-02 SAFE0] PLC 에뮬레이터 연쇄 확인용 — op_bt_V1 에서 관제 pause·상자를 뺀 같은 노선 (강제 OSSD 끊김은 계획의 #bg 가 한다)",
+ "robots": {
+  "1": [
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "expect": "any",
+    "goal_timeout": 900
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

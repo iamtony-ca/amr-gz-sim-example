@@ -1,0 +1,27 @@
+# =====================================================================
+# sim_overlay_scan.yaml — [S9 항목 2, 11-20] sim_overlay.yaml [2] 에서 떼어 낸 것 (값 그대로). 두 트랙 공통.
+#
+# 현장 /scan_laserscan  = pointcloud_to_laserscan 이 cartographer 의 /scan_matched_points2 (라이다 scan matching 클라우드,
+#                         voxel 필터) 를 높이 0.1–0.3 m 로 평탄화한 것 (amhs pointcloud_to_laserscan_scan.launch.py).
+#                         [11-03 감사 정정] 예전 주석의 'ZED 깊이 클라우드' 는 틀렸다.
+# sim  /scan            = three_scan_merger_ros2 가 f_scan + b_scan 을 합친 것
+#                         (현장의 3-라이다 머지와 같은 노드/같은 params).
+# 이걸 안 바꾸면 (그리고 pointcloud_to_laserscan 도 없으면) costmap 은 뜨지만 장애물이 하나도 안 찍힌다.
+#
+# 빼는 때: SIM_CARTO_P2L=1|cm (launch carto_p2l:=1|cm, carto 판만). 그때는 amhs pointcloud_to_laserscan_scan.launch.py 를
+#   include 해서 /scan_laserscan 을 만들고, 이 파일을 얹지 않는다 (현장 값 그대로). scripts/make_sim_params.py overlays_for.
+# =====================================================================
+overrides:
+  local_costmap:
+    local_costmap:
+      ros__parameters:
+        obstacle_layer:
+          scan_points2:
+            topic: /scan
+
+  global_costmap:
+    global_costmap:
+      ros__parameters:
+        obstacle_layer:
+          scan_points2:
+            topic: /scan

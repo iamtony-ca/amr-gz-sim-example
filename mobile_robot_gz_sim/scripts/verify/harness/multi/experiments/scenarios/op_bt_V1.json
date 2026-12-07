@@ -1,0 +1,44 @@
+{
+ "_설명": "[09-29 BT 관제 pause gate V1] L5_dense r3 재현: 주행 30 s 째 operator pause 60 s. pause 중(send 45 s) 앞 H1 복도를 1.2 m 상자로 막아 우회가 1.6 m 를 넘게(403) 한다. send 75 s 에 상자 제거, pause 끝(약 92 s)에 resume. moduler32 는 pause 중 replan·403·405 가 나와야 하고, moduler33 은 pause 중 0 이어야 한다 (verify/BT_OP_PAUSE_GATE_0929.md 4.2)",
+ "robots": {
+  "1": [
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "expect": "any",
+    "goal_timeout": 900,
+    "pause_after": 30,
+    "pause_dur": 60,
+    "box_after_send": [
+     {
+      "op": "add",
+      "name": "blk",
+      "x": -10.5,
+      "y": 4.0,
+      "size": 1.2,
+      "sec": 45
+     },
+     {
+      "op": "remove",
+      "name": "blk",
+      "sec": 75
+     }
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

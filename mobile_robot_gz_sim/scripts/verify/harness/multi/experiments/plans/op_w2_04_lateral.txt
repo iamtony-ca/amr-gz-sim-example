@@ -1,0 +1,6 @@
+# [10-08 W2-R4] 상자 가로 위치 (가운데·벽 쪽 가장자리·열린 쪽 가장자리) 와 크기 (0.3·0.4·0.6). 모두 D5, N 자리, amhs 그대로.
+# 원인 후보 3 (broad 가 경로 중심선 셀만 봄·가장자리 상자 첫 253 지점·M-6) 을 본다. 기준 코드: amhs fleet fe840bfb/11621bd6 (v2_enable true), nav2_params 9c5f51fd (obstacle_max_range 3.0), navmgr f61fdd7e, path_validator f0187838/604f8d8e, BT moduler33 b14e209b, relay dd04d27a
+# 기대: 가장자리도 차체와 겹치므로 HIT 해야 함 — 표면 기준 정지 거리가 가운데 상자와 같아야 함 (graze 3/3 LATE 재현 여부).
+#env SIM_OPS=1
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_w2_04_lateral 8 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-17.6:1.4:90 -- --wp W_S:-17.60:1.40:90 --wp W_PRE:-17.60:1.90:90 --wp W_NW:-17.60:3.60:90 --wp W_NE:-3.40:3.60:0 --wp W_SE:-3.40:0.40:-90 --wp W_SW:-17.60:0.40:180 --wp T_H1_m16_2:-16.20:3.60:0 --wp T_H1_m11_3:-11.30:3.60:0 --wp T_H2_m5_2:-5.20:0.40:180 --wp T_H2_m10_2:-10.20:0.40:180 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/w2_04_lateral.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field

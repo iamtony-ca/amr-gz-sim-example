@@ -1,0 +1,83 @@
+# [10-03] S2 — 개선 A/B 용 부분집합: S1·S1b·S0b 에서 실패한 8종 + 대조 4종, 각 2회
+- id: B005_REV
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: B015_UTURN
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: FL005_F
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0, gap_y: 0.05}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: L015_SHIFT
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2
+- id: F005_SHIFT
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+- id: F010_box_F
+  obstacles:
+  - {side: F, gap: 0.1, along: 0.0, sx: 0.3, sy: 0.3}
+  goals:
+  - [1.5, 0.0, 0]
+  - [3.0, 0.0, 0]
+  repeat: 2
+- id: L005_F
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: L005_SHIFT
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2
+- id: open_F
+  obstacles: []
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: open_SHIFT
+  obstacles: []
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+- id: L015_F
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: FL005_UTURN
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0, gap_y: 0.05}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2

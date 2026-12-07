@@ -1,0 +1,43 @@
+{
+ "_설명": "[L2 S7] 같은 자리 걸침 상자 + 같은 노선 13바퀴 (현장 이상 2 재현판) → 재시도 초과 보고 0, 바퀴마다 1 부터",
+ "robots": {
+  "1": [
+   {
+    "step": "box_add",
+    "name": "graze",
+    "x": -10.5,
+    "y": 3.25,
+    "size": 0.3
+   },
+   {
+    "step": "loop",
+    "count": 13,
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "r1_V1N",
+       "r1_H1E_J",
+       "r1_H1E",
+       "r1_H1E2",
+       "r1_V4S_J",
+       "r1_V4S",
+       "r1_H2W_J",
+       "r1_H2W",
+       "r1_H2W2"
+      ],
+      "expect": "any"
+     }
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "graze"
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

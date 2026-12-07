@@ -1,0 +1,7 @@
+# [10-09 W2-L iii-g bug] 출발점 0.4 m 북쪽 (-17.6,4.0) → 비스듬한 접근 (yaw ≈ −2.6°), 0.3 m 상자, 경로 남쪽 가장자리에 걸침 (op_l2_D 꼴), 30 분 (약 16 바퀴)
+#   원본 op_w2L_i_bug 에서 S·S_PRE·로봇 시작 y 와 시나리오·판 길이만 바꿈. path_validator: 원래 코드 overlay pv_bug_ws (a665b32b)
+#env SIM_OPS=1
+#env GCM_PROBE=1
+#env GCM_PROBE_ARGS=--max-dumps 8000
+#env PV_OVERLAY=@OVERLAYS@/pv_bug_ws/install
+@RUNS@/op_w2L_iii_g_bug 30 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-17.6:4.0:0 -- --wp W_NE3:-8.40:3.60:0 --wp W_SE3:-8.40:0.40:-90 --wp G:-10.50:0.40:180 --wp G_PRE:-11.00:0.40:180 --wp W_SW:-17.60:0.40:180 --wp W_NW:-17.60:3.60:90 --wp S:-17.60:4.00:0 --wp S_PRE:-17.10:4.00:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/w2L_iii_g.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --lane-edge S>S_PRE --lane-edge G>G_PRE --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field

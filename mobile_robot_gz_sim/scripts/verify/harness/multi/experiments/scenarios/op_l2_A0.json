@@ -1,0 +1,44 @@
+{
+ "_설명": "[L2 S1 대조판] OP 끈 설정으로 dwell 120 s(unwedge 기준 75 s 초과) 뒤 새 명령 → 옛 시계 unwedge 가 나야 한다",
+ "robots": {
+  "1": [
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ]
+   },
+   {
+    "step": "dwell",
+    "sec": 120
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "expect": "any"
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

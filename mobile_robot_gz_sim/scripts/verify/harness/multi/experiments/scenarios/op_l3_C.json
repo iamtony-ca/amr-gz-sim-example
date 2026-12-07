@@ -1,0 +1,58 @@
+{
+ "_설명": "[L3 S12] 마지막 목표 상자 → fleet 자체 pause 창을 4번 만든다. s12_driver.py 가 창마다 시험 후진 + 관제 pause/도킹/STOP 을 건다 (시험 전용 설정 fleet_decision_hooks.yaml)",
+ "robots": {
+  "1": [
+   {
+    "step": "loop",
+    "count": 4,
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "r1_V1N",
+       "r1_H1E_J",
+       "r1_H1E",
+       "r1_H1E2",
+       "r1_V4S_J",
+       "r1_V4S",
+       "r1_H2W_J",
+       "r1_H2W",
+       "r1_H2W2"
+      ],
+      "expect": "any",
+      "goal_timeout": 900,
+      "box_after_send": [
+       {
+        "op": "add",
+        "name": "goalbox",
+        "x": -15.5,
+        "y": 0.4,
+        "size": 0.5,
+        "sec": 5
+       }
+      ]
+     },
+     {
+      "step": "box_remove",
+      "name": "goalbox"
+     },
+     {
+      "step": "sleep",
+      "sec": 5
+     },
+     {
+      "step": "route",
+      "names": [
+       "r1_H2W2"
+      ],
+      "expect": "any"
+     }
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

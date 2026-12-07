@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- empty floor for run_fleet.py world-sdf option (drive calibration, robot-vs-robot scan checks): no wall models -->
+<sdf version="1.9">
+  <world name="empty">
+    <model name="ground_plane"><static>true</static></model>
+  </world>
+</sdf>

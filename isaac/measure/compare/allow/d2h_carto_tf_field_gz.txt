@@ -1,0 +1,7 @@
+# [F29 11-23] SIM_CARTO_TF=field gz 판 대 같은 계획 끔 — gz 만의 허용 구조 차이 (d2h_carto_tf_field.txt 와 같이, gz 짝에만 준다).
+#   Isaac 짝 (hs_vs_gsmoke·ho_vs_old3·hb_vs_base3) 에는 주지 않는다: Isaac 물리 urdf 는 바뀌지 않아야 하고 (odom_child_frame 은 gz 만,
+#   launch_multi.sh RSP 물리 인자), spawn_robot_md5 는 gz 켬 판에만 쓴다 → Isaac 판에서 걸리면 구조 실패로 남는다.
+# 1. RUN_INFO carto_tf 줄의 gz 토큰 (spawn_robot.launch.py 는 sim_code_md5 밖이라 따로 적는다)
+^RUN_INFO\| spawn_robot_md5=[0-9a-f]{12}$
+# 2. RSP v5 대조의 물리 urdf sha (child_frame_id 한 줄만 다르다 — dflt2h drive.sh post_gz 가 rsp_check/phys.urdf diff 를 crit_h 로 판정)
+^RUN_INFO\| phys_urdf_sha256=[0-9a-f]{16}$

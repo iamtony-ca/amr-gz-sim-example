@@ -1,0 +1,185 @@
+# [10-04] S6 — 현장 BT 전체(bt FIELD): 본 주행 실패 → BT 가 스스로 IntelligentRecovery. S2(A형+대조)+S3b(B형) case, 판 상한 150 s, 각 2회
+- id: B005_REV
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: B015_UTURN
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: FL005_F
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0, gap_y: 0.05}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L015_SHIFT
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: F005_SHIFT
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: F010_box_F
+  obstacles:
+  - {side: F, gap: 0.1, along: 0.0, sx: 0.3, sy: 0.3}
+  goals:
+  - [1.5, 0.0, 0]
+  - [3.0, 0.0, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L005_F
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L005_SHIFT
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: open_F
+  obstacles: []
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: open_SHIFT
+  obstacles: []
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L015_F
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: FL005_UTURN
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0, gap_y: 0.05}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L003_F
+  obstacles:
+  - {side: L, gap: 0.03, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: &id003
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L003_REV
+  obstacles:
+  - {side: L, gap: 0.03, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: &id001
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L003_UTURN
+  obstacles:
+  - {side: L, gap: 0.03, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: &id002
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L003_SHIFT
+  obstacles:
+  - {side: L, gap: 0.03, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: &id004
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L005_REV
+  obstacles:
+  - {side: L, gap: 0.05, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: *id001
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L005_UTURN
+  obstacles:
+  - {side: L, gap: 0.05, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: *id002
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L008_F
+  obstacles:
+  - {side: L, gap: 0.08, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: *id003
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L008_REV
+  obstacles:
+  - {side: L, gap: 0.08, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: *id001
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L008_UTURN
+  obstacles:
+  - {side: L, gap: 0.08, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: *id002
+  repeat: 2
+  bt: FIELD
+  cap: 150
+- id: L008_SHIFT
+  obstacles:
+  - {side: L, gap: 0.08, along: 0.0, sx: 1.2, sy: 0.15}
+  goals: *id004
+  repeat: 2
+  bt: FIELD
+  cap: 150

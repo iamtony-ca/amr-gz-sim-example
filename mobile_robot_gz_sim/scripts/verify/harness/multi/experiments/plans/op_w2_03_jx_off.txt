@@ -1,0 +1,7 @@
+# [10-08 W2-R3] op_w2_02 와 같은 시나리오, v2 끔 (fleet_decision_v2off_1008.yaml bf38fd37 = amhs 11621bd6 에 v2_enable 만 false). 교차로 비우기 없음.
+# [10-30 이식] v2off 설정을 옛 사본 (v2off_1006/1007/1008, 삭제) 에서 현재판 amhs_tests/fleet_decision_v2off_1010.yaml 로 바꿈 — 예전 판과 fleet yaml 이 다르다
+# 기준 코드: amhs fleet fe840bfb/11621bd6 (v2_enable true), nav2_params 9c5f51fd (obstacle_max_range 3.0), navmgr f61fdd7e, path_validator f0187838/604f8d8e, BT moduler33 b14e209b, relay dd04d27a
+# 기대: HIT 즉시 PAUSE (정지 ≈ 2.5 m). 02 와 차이 = 교차로 비우기 몫, 남는 늦음 = M-6/센서.
+#env SIM_OPS=1
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_w2_03_jx_off 8 v1@@REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_v2off_1010.yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-17.6:1.4:90 -- --wp W_S:-17.60:1.40:90 --wp W_PRE:-17.60:1.90:90 --wp W_NW:-17.60:3.60:90 --wp W_NE:-3.40:3.60:0 --wp W_SE:-3.40:0.40:-90 --wp W_SW:-17.60:0.40:180 --wp T_H1_m14_4:-14.40:3.60:0 --wp T_H1_m9_4:-9.40:3.60:0 --wp T_H2_m6_5:-6.50:0.40:180 --wp T_H2_m11_5:-11.50:0.40:180 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/w2_02_jx.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field

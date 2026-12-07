@@ -1,0 +1,203 @@
+{
+ "_설명": "[10-08 W2-R6] 모서리: 감속·제자리 회전 중이거나 모서리에 가려졌다가 보이는 상자 (원인 후보: 가림·회전 중 validator 경로·상태). K1 = H1 W_NW 뒤 2.6 m, K2 = V4 W_NE 뒤 1.8 m, K3 = H2 W_SE 뒤 2.4 m (모두 pre, 0.6 가운데), 그리고 대조로 H1N2 D5. 두 바퀴 같은 배치. 1 대, net_grid34 + keepout, 고리 2 바퀴 × 상자 4 개. 분석: experiments/obstacle_stop_report.py <판 폴더> (상자 이름 = <판>_L<바퀴>_<자리>_<가로><크기>_<나타남>). 좋은 동작 = 상자가 센서 거리 (표면 3.0 m) 에 든 뒤 0.7 s 안 HIT·PAUSE, 정지 중심거리 ≥ 2.4 m (0.6 상자).",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "sleep",
+    "sec": 3
+   },
+   {
+    "step": "box_add",
+    "name": "k_L1_K1_NW",
+    "x": -15.0,
+    "y": 3.6,
+    "size": 0.6
+   },
+   {
+    "step": "box_add",
+    "name": "k_L1_K2_NE",
+    "x": -3.4,
+    "y": 1.8,
+    "size": 0.6
+   },
+   {
+    "step": "box_add",
+    "name": "k_L1_K3_SE",
+    "x": -5.8,
+    "y": 0.4,
+    "size": 0.6
+   },
+   {
+    "step": "route",
+    "names": [
+     "W_PRE",
+     "W_NW",
+     "W_NE",
+     "W_SE",
+     "W_SW",
+     "W_S"
+    ],
+    "expect": "any",
+    "start_timeout": 120,
+    "goal_timeout": 420,
+    "box_after_send": [
+     {
+      "op": "remove",
+      "name": "k_L1_K1_NW",
+      "near_wp": "T_K1",
+      "delay": 12
+     },
+     {
+      "op": "add",
+      "name": "k_L1_H1N2_c06_D5",
+      "x": -6.9,
+      "y": 3.6,
+      "size": 0.6,
+      "near_wp": "T_H1_m11_3",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "k_L1_H1N2_c06_D5",
+      "near_wp": "T_H1_m11_3",
+      "delay": 14
+     },
+     {
+      "op": "remove",
+      "name": "k_L1_K2_NE",
+      "near_wp": "T_K2",
+      "delay": 16
+     },
+     {
+      "op": "remove",
+      "name": "k_L1_K3_SE",
+      "near_wp": "T_K3",
+      "delay": 14
+     }
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "k_L1_K1_NW"
+   },
+   {
+    "step": "box_remove",
+    "name": "k_L1_H1N2_c06_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "k_L1_K2_NE"
+   },
+   {
+    "step": "box_remove",
+    "name": "k_L1_K3_SE"
+   },
+   {
+    "step": "mark",
+    "name": "L1_done"
+   },
+   {
+    "step": "box_add",
+    "name": "k_L2_K1_NW",
+    "x": -15.0,
+    "y": 3.6,
+    "size": 0.6
+   },
+   {
+    "step": "box_add",
+    "name": "k_L2_K2_NE",
+    "x": -3.4,
+    "y": 1.8,
+    "size": 0.6
+   },
+   {
+    "step": "box_add",
+    "name": "k_L2_K3_SE",
+    "x": -5.8,
+    "y": 0.4,
+    "size": 0.6
+   },
+   {
+    "step": "route",
+    "names": [
+     "W_PRE",
+     "W_NW",
+     "W_NE",
+     "W_SE",
+     "W_SW",
+     "W_S"
+    ],
+    "expect": "any",
+    "start_timeout": 120,
+    "goal_timeout": 420,
+    "box_after_send": [
+     {
+      "op": "remove",
+      "name": "k_L2_K1_NW",
+      "near_wp": "T_K1",
+      "delay": 12
+     },
+     {
+      "op": "add",
+      "name": "k_L2_H1N2_c06_D5",
+      "x": -6.9,
+      "y": 3.6,
+      "size": 0.6,
+      "near_wp": "T_H1_m11_3",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "k_L2_H1N2_c06_D5",
+      "near_wp": "T_H1_m11_3",
+      "delay": 14
+     },
+     {
+      "op": "remove",
+      "name": "k_L2_K2_NE",
+      "near_wp": "T_K2",
+      "delay": 16
+     },
+     {
+      "op": "remove",
+      "name": "k_L2_K3_SE",
+      "near_wp": "T_K3",
+      "delay": 14
+     }
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "k_L2_K1_NW"
+   },
+   {
+    "step": "box_remove",
+    "name": "k_L2_H1N2_c06_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "k_L2_K2_NE"
+   },
+   {
+    "step": "box_remove",
+    "name": "k_L2_K3_SE"
+   },
+   {
+    "step": "mark",
+    "name": "L2_done"
+   },
+   {
+    "step": "sleep",
+    "sec": 20
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

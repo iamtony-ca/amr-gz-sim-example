@@ -1,0 +1,16 @@
+# [S6 11-19] SIM_ROBOT=simple (B) 대 cad (A) / legacy (gz) 비교의 허용 구조 차이. 한 줄에 정규식 하나 ("<출처>| <내용>").
+# code_md5 는 code_md5_allow_s5.py 가 git 에서 따로 만든다. effective_*·AMHS_DEVIATION·노드 목록은 허용 없음 (같아야 한다).
+# 주의: mode_args·isaac_args 줄은 A 쪽 값도 걸린다. 판정 때 손으로 본다: B 값 = A 값에서 '--robot-model cad' → '--robot-model simple'.
+# 1. Isaac RUN_INFO modes 줄: robot=cad|simple, mode_args
+^RUN_INFO\| modes\.robot=(cad|simple)$
+^RUN_INFO\| modes\.mode_args=
+# 2. Isaac RUN_INFO isaac_args 의 나머지 토큰
+^RUN_INFO\| \.\+ .*--map-offset
+# 3. gz: RUN_INFO robot=simple (B 만)
+^RUN_INFO\| robot=simple$
+# 4. PREFLIGHT: SIM_ROBOT env 줄
+^PREFLIGHT\| INFO env SIM_ROBOT=(cad|simple)$
+# 5. launch.log: modes 줄, Isaac 월드 기동 줄
+^launch\.log\| \[<T>\] modes robot=
+^launch\.log\| \[<T>\] Isaac 월드 기동 \(
+^RUN_INFO\| gz_partition=sim_[A-Za-z0-9_.-]+_\d+$

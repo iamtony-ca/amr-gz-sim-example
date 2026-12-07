@@ -1,0 +1,17 @@
+- id: L005_F
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 1
+  bt: FIELD
+  cap: 150
+- id: open_F
+  obstacles: []
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 1
+  bt: FIELD
+  cap: 150

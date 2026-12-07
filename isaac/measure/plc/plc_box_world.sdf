@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- [O41 12-07] PLC 정면 접근 시험 월드: 빈 바닥 + 상자 하나 (앞면 x = 2.50, 폭 1.0 m, 높이 0.5 m — 스캔면 0.19 m 를 덮는다).
+     로봇은 (0, 0, 0°) 에서 +x 로 다가간다 (plc_approach.sh). run_fleet.py parse_sdf_boxes 가 읽는 꼴 (static box collision 만) -->
+<sdf version="1.9">
+  <world name="plc_box">
+    <model name="ground_plane"><static>true</static></model>
+    <model name="front_box">
+      <static>true</static>
+      <pose>2.65 0 0.25 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>0.3 1.0 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 1.0 0.5</size></box></geometry></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

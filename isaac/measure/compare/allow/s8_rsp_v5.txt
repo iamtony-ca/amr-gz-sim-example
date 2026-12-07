@@ -1,0 +1,14 @@
+# [S8 판 11-19] SIM_RSP=v5 판 대 같은 계획의 rsp=sim 판 — 허용 구조 차이. 한 줄에 정규식 하나 ("<출처>| <내용>").
+# code_md5 는 code_md5_allow_s5.py 가 git 에서 따로 만든다. effective_*·AMHS_DEVIATION·노드 목록·modes·isaac_args 는 허용 없음 (같아야 한다).
+# 근거: docs/history/exec_s7_s8/S8_DESIGN.md 5장·7.2절 (I2), INTEGRATE.md 5.4절 (dry 차이 = 아래 셋 + 새 파일 RSP_CHECK·rsp_check/).
+# gz 판은 allow/gz_partition.txt 도 같이 준다 (cmp_runs.sh ... -- --allow-file).
+# 1. RUN_INFO rsp 줄 (compare_runs 가 key=value 토큰으로 쪼갠다 — 토큰마다 한 줄)
+^RUN_INFO\| rsp=v5$
+^RUN_INFO\| v5_urdf_sha256=[0-9a-f]{16}$
+^RUN_INFO\| phys_urdf_sha256=[0-9a-f]{16}$
+^RUN_INFO\| description_launch_md5=[0-9a-f]{12}$
+^RUN_INFO\| tf_check=PASS$
+# 2. PREFLIGHT env 줄 (preflight_amhs.py 가 SIM_ env 를 적는다)
+^PREFLIGHT\| INFO env SIM_RSP=v5$
+# 3. launch.log 하네스 줄 (기동 전 센서 자세 대조 결과)
+^launch\.log\| \[<T>\] \[S8\] SIM_RSP=v5: RSP = amhs description\.launch\.py robot_model:=v5, 센서 자세 대조 \d+ PASS$

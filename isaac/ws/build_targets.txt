@@ -1,0 +1,29 @@
+# [SIM_LAYOUT S2] sim_ws 빌드 대상 — build_ws.sh 가 colcon --packages-up-to 로 준다.
+# 공백·줄바꿈 구분, '#' 뒤는 주석. 앞에 '?' 가 붙은 이름은 선택 (SW/src 에 없으면 빼고 BUILD_INFO 에 적는다).
+# 근거: isaac_fleet_ws/build_targets.txt (2026-11-05, 아래 첫 묶음 그대로) + 계획서 3.1절 "빌드 대상".
+#   IFW 에서는 cartographer 셋을 --packages-ignore 하고 ISF_WITH_CARTO=1 --packages-select 로 따로, amr_sim_bridge 도
+#   --packages-select 로 따로 빌드해서 전체 빌드에 빠졌다. 여기서는 명시해 한 번에 빌드한다.
+
+# --- IFW build_targets.txt 그대로
+mobile_robot_gz_sim ammr_common_config amr_bringup amr_bt_nodes yield_bt_nodes amr_controller multi_agent_behavior
+multi_agent_nav2 replan_monitor navigation_manager nav_safety_manager robot_status_manager velocity_modifier
+three_scan_merger_ros2 mobile_robot_description winros_bridge monitoring safety_plc_interfaces safety_plc_monitoring_msgs
+docking_monitoring_msgs ammr_costmap_diff_publisher ammr_navfn_planner ammr_navfn_escape_planner ammr_smac_hybrid_planner
+ammr_static_smac_planner ammr_straightline_planner amr_smac_planner reverse_smac_planner regulated_mppi_controller
+yield_mppi_controller straight_pure_pursuit_controller advanced_regulated_pure_pursuit_controller
+advanced_graceful_controller nav2_rotation_shim_controller nav2_stable_stopped_goal_checker opennav_docking nav2_bringup
+nav2_amcl nav2_map_server nav2_lifecycle_manager nav2_bt_navigator nav2_planner nav2_controller nav2_behaviors
+nav2_smoother nav2_velocity_smoother nav2_waypoint_follower nav2_collision_monitor
+
+# --- 새로 명시 (C3: 세 패키지는 반드시 같이 다시 빌드한다 — cartographer_ros 가 libcartographer.a 를 정적 링크)
+cartographer cartographer_ros_msgs cartographer_ros
+amr_sim_bridge
+
+# --- S4·S6 에서 생기는 패키지 (지금은 없음)
+?amr_sim_robots ?amr_cad_description
+
+# --- [S9 항목 2, 11-20] SIM_CARTO_P2L (carto 판, 기본 끔) 이 include 하는 amhs pointcloud_to_laserscan_scan.launch.py 의 노드.
+#   amhs hardware/sensors/pointcloud_to_laserscan (amhs tests/ 에 같은 이름 사본이 있으나 tests/COLCON_IGNORE). 의존은 /opt/ros/jazzy
+?pointcloud_to_laserscan
+
+#   multi_agent_nav2 (amhs) 옆. 선택 아님 — H 판이 이 class 를 못 찾으면 costmap configure 가 실패한다. 근거 MANIFEST agent_layer_tube_heading

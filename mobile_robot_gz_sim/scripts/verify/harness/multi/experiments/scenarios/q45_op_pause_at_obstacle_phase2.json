@@ -1,0 +1,46 @@
+{
+ "_설명": "[10-08 pre-field] q45_op_pause_at_static_obstacle 과 같고 관제 pause 트리거만 obstacle 비트 (현장 phase 2) 기준 — 장애물 앞 정지 → 관제 pause 30 s → resume, 상자는 보낸 뒤 150 s 에 치움.",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "box_add",
+    "name": "q45c",
+    "x": -9.8,
+    "y": 3.6,
+    "size": 0.6
+   },
+   {
+    "step": "sleep",
+    "sec": 3
+   },
+   {
+    "step": "route",
+    "names": [
+     "PE"
+    ],
+    "expect": "any",
+    "start_timeout": 120,
+    "goal_timeout": 600,
+    "box_after_send": [
+     {
+      "op": "remove",
+      "name": "q45c",
+      "sec": 150
+     }
+    ],
+    "pause_on_obstacle": {
+     "after": 2,
+     "dur": 30
+    }
+   },
+   {
+    "step": "sleep",
+    "sec": 60
+   }
+  ]
+ }
+}

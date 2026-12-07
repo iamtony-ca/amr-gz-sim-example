@@ -1,0 +1,60 @@
+{
+ "_설명": "[10-09 W2-L iii-c] 사용자 원래 상황 재현 v2 — S 를 차선보다 0.4 m 북쪽 (-17.6,4.0) 에 두어 첫 경로가 차선 (W_NE3 y 3.6) 쪽으로 비스듬히 내려감 (진행 yaw ≈ −2.6°, op_l2_D 처럼 버그 조건). 상자: 0.6 m 상자, 경로 (y≈3.79) 바로 아래 0.19 m, S 에서 약 5 m 앞, 판 내내 고정. 나머지는 w2L_i 와 같음 (매 바퀴 S 정지 출발).",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "sleep",
+    "sec": 3
+   },
+   {
+    "step": "box_add",
+    "name": "w2L_iii_c06",
+    "x": -12.6,
+    "y": 3.6,
+    "size": 0.6
+   },
+   {
+    "step": "mark",
+    "name": "box_fixed"
+   },
+   {
+    "step": "loop",
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "S_PRE",
+       "W_NE3",
+       "W_SE3",
+       "G"
+      ],
+      "expect": "any",
+      "field_resend": true,
+      "start_timeout": 120,
+      "goal_timeout": 420
+     },
+     {
+      "step": "route",
+      "names": [
+       "G_PRE",
+       "W_SW",
+       "S"
+      ],
+      "expect": "any",
+      "field_resend": true,
+      "start_timeout": 120,
+      "goal_timeout": 420
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ]
+ }
+}

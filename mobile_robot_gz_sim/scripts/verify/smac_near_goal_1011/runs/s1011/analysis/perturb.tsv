@@ -1,0 +1,77 @@
+run	server	case_id	src	orig_repro	n_var	n_var_ok	ok_variants	start	goal	dist
+grid34_r003	dyn	0	dyn.jsonl#1124	True	15	1	gyaw-2.5	-17.647,3.596,172.93	-18.535,2.640,-173.01	1.3044
+grid34_r003	dyn	1	dyn.jsonl#1564	True	16	3	syaw+5,syaw-5,gyaw+2.5	-2.935,2.619,178.44	-3.586,3.333,92.78	0.9664
+grid34_r003	static	0	static.jsonl#406	True	15	1	gyaw-2.5	-17.647,3.596,172.93	-18.535,2.640,-173.01	1.3044
+grid34_r003	static	1	static.jsonl#582	True	16	3	syaw+5,syaw-5,gyaw+2.5	-2.935,2.619,178.44	-3.586,3.333,92.78	0.9664
+grid34_r005	dyn	0	dyn.jsonl#1161	True	14	0		-18.210,4.386,318.78	-15.914,3.433,-87.09	2.4859
+grid34_r005	dyn	1	dyn.jsonl#1564	True	15	0		-7.968,-2.044,-1.38	-8.510,-1.867,-166.22	0.5695
+grid34_r005	static	0	static.jsonl#441	True	14	0		-18.210,4.386,318.78	-15.914,3.433,-87.09	2.4859
+grid34_r005	static	1	static.jsonl#581	True	15	0		-7.968,-2.044,-1.38	-8.510,-1.867,-166.22	0.5695
+grid34_r005_resparam	dyn	0	dyn.jsonl#1267	True	16	0		-18.072,-3.637,183.09	-17.547,-3.954,-143.84	0.6131
+grid34_r005_resparam	dyn	1	dyn.jsonl#1284	True	16	0		-18.069,-3.627,201.37	-18.115,-4.079,-109.23	0.4545
+grid34_r005_resparam	dyn	2	dyn.jsonl#820	True	16	0		-15.213,-3.688,267.73	-16.210,-3.903,-90.22	1.0192
+grid34_r005_resparam	dyn	3	dyn.jsonl#1301	True	16	2	syaw-2.5,gyaw+2.5	-18.056,-3.634,47.73	-18.143,-1.314,14.82	2.3215
+grid34_r005_resparam	dyn	4	dyn.jsonl#593	True	16	0		-2.709,-0.539,27.03	-2.534,-0.116,85.38	0.458
+grid34_r005_resparam	dyn	5	dyn.jsonl#583	True	16	0		-2.742,-0.529,278.15	-3.284,0.824,-22.35	1.4575
+grid34_r005_resparam	dyn	6	dyn.jsonl#657	True	16	0		-8.497,-3.464,270.33	-5.720,-4.112,92.19	2.8516
+grid34_r005_resparam	dyn	7	dyn.jsonl#1161	True	14	0		-18.210,4.386,318.78	-15.914,3.433,-87.09	2.4859
+grid34_r005_resparam	dyn	8	dyn.jsonl#223	True	16	1	sx+0.01	-6.320,-0.429,183.98	-8.079,1.502,4.11	2.612
+grid34_r005_resparam	dyn	9	dyn.jsonl#1593	True	16	2	syaw+5,syaw-5	-7.967,-2.007,-0.36	-8.486,-0.622,-39.94	1.4794
+grid34_r005_resparam	dyn	10	dyn.jsonl#1614	True	16	2	syaw+5,syaw-5	-7.961,-2.038,-1.04	-8.435,-0.527,125.33	1.5842
+grid34_r005_resparam	dyn	11	dyn.jsonl#1304	True	16	1	gyaw-2.5	-18.090,-3.622,145.50	-17.716,-3.672,36.55	0.3769
+grid34_r005_resparam	dyn	12	dyn.jsonl#1241	True	16	0		-3.308,3.587,12.57	-4.811,3.840,92.76	1.5242
+grid34_r005_resparam	dyn	13	dyn.jsonl#773	True	16	0		-9.454,0.347,2.00	-9.788,-0.154,79.47	0.6022
+grid34_r005_resparam	dyn	14	dyn.jsonl#712	True	16	3	syaw+2.5,sy+0.01,gyaw+2.5	-12.682,3.823,266.94	-12.181,4.223,-62.60	0.6419
+grid34_r005_resparam	dyn	15	dyn.jsonl#1266	True	16	0		-18.093,-3.619,176.88	-17.643,-4.341,-179.28	0.8507
+grid34_r005_resparam	dyn	16	dyn.jsonl#1522	True	16	2	syaw+5,syaw-5	-18.046,2.234,179.84	-17.797,1.891,-105.22	0.4247
+grid34_r005_resparam	dyn	17	dyn.jsonl#228	True	16	0		-6.305,-0.404,80.73	-6.884,0.127,-94.96	0.7854
+grid34_r005_resparam	dyn	18	dyn.jsonl#1118	True	16	1	gyaw+2.5	-3.016,-3.698,3.76	-3.225,-3.956,152.50	0.3317
+grid34_r005_resparam	dyn	19	dyn.jsonl#233	True	15	0		-6.339,-0.432,219.28	-7.163,0.099,4.75	0.9805
+grid34_r005_resparam	dyn	20	dyn.jsonl#479	True	16	1	gyaw-2.5	-17.456,0.125,182.71	-18.048,0.521,-3.52	0.7113
+grid34_r005_resparam	dyn	21	dyn.jsonl#693	True	16	0		-12.679,3.819,22.19	-12.525,4.091,-94.18	0.3127
+grid34_r005_resparam	dyn	22	dyn.jsonl#1080	True	16	5	syaw+1.25,syaw+2.5,syaw+5,sx-0.01,sx-0.02	-3.012,-3.681,1.21	-5.768,-4.169,-175.51	2.7995
+grid34_r005_resparam	dyn	23	dyn.jsonl#368	True	16	0		-7.427,0.209,350.60	-8.249,2.545,26.16	2.4759
+grid34_r005_resparam	dyn	24	dyn.jsonl#1401	True	16	0		-2.848,2.648,-3.32	-2.689,0.865,-2.98	1.79
+grid34_r005_resparam	dyn	25	dyn.jsonl#1184	True	16	1	syaw+5	-18.216,4.379,200.00	-17.668,3.442,-111.91	1.0857
+grid34_r005_resparam	dyn	26	dyn.jsonl#1222	True	16	0		-3.317,3.556,266.24	-4.794,3.702,112.53	1.4836
+grid34_r005_resparam	dyn	27	dyn.jsonl#1083	True	16	1	gyaw+2.5	-3.007,-3.673,180.47	-2.990,-4.377,-178.85	0.7045
+grid34_r005_resparam	dyn	28	dyn.jsonl#1096	True	16	0		-3.004,-3.693,0.44	-3.215,-2.487,18.32	1.2241
+grid34_r005_resparam	dyn	29	dyn.jsonl#1286	True	16	0		-18.079,-3.630,200.15	-18.117,-2.958,86.41	0.6731
+grid34_r005_resparam	static	0	static.jsonl#477	True	16	0		-18.093,-3.619,176.88	-17.643,-4.341,-179.28	0.8507
+grid34_r005_resparam	static	1	static.jsonl#478	True	16	0		-18.072,-3.637,183.09	-17.547,-3.954,-143.84	0.6131
+grid34_r005_resparam	static	2	static.jsonl#305	True	16	0		-15.213,-3.688,267.73	-16.210,-3.903,-90.22	1.0192
+grid34_r005_resparam	static	3	static.jsonl#482	True	16	0		-18.079,-3.630,200.15	-18.117,-2.958,86.41	0.6731
+grid34_r005_resparam	static	4	static.jsonl#211	True	16	0		-2.709,-0.539,27.03	-2.534,-0.116,85.38	0.458
+grid34_r005_resparam	static	5	static.jsonl#205	True	16	0		-2.742,-0.529,278.15	-3.284,0.824,-22.35	1.4575
+grid34_r005_resparam	static	6	static.jsonl#231	True	16	0		-8.497,-3.464,270.33	-5.720,-4.112,92.19	2.8516
+grid34_r005_resparam	static	7	static.jsonl#426	True	16	1	gyaw+2.5	-3.016,-3.698,3.76	-3.225,-3.956,152.50	0.3317
+grid34_r005_resparam	static	8	static.jsonl#39	True	16	1	sx+0.01	-6.320,-0.429,183.98	-8.079,1.502,4.11	2.612
+grid34_r005_resparam	static	9	static.jsonl#581	True	15	0		-7.968,-2.044,-1.38	-8.510,-1.867,-166.22	0.5695
+grid34_r005_resparam	static	10	static.jsonl#599	True	16	2	syaw+5,syaw-5	-7.967,-2.007,-0.36	-8.486,-0.622,-39.94	1.4794
+grid34_r005_resparam	static	11	static.jsonl#486	True	16	2	syaw-2.5,gyaw+2.5	-18.056,-3.634,47.73	-18.143,-1.314,14.82	2.3215
+grid34_r005_resparam	static	12	static.jsonl#461	True	16	0		-3.317,3.556,266.24	-4.794,3.702,112.53	1.4836
+grid34_r005_resparam	static	13	static.jsonl#289	True	16	0		-9.454,0.347,2.00	-9.788,-0.154,79.47	0.6022
+grid34_r005_resparam	static	14	static.jsonl#258	True	16	1	gyaw+2.5	-12.682,3.823,266.94	-12.181,4.223,-62.60	0.6419
+grid34_r005_resparam	static	15	static.jsonl#466	True	16	0		-3.308,3.587,12.57	-4.811,3.840,92.76	1.5242
+grid34_r005_resparam	static	16	static.jsonl#520	True	16	0		-2.848,2.648,-3.32	-2.689,0.865,-2.98	1.79
+grid34_r005_resparam	static	17	static.jsonl#41	True	16	0		-6.305,-0.404,80.73	-6.884,0.127,-94.96	0.7854
+grid34_r005_resparam	static	18	static.jsonl#425	True	16	14	syaw-1.25,syaw+2.5,syaw-2.5,syaw+5,syaw-5,sx+0.01,sy+0.01,sx-0.01,sy-0.01,sx+0.02,sy+0.02,sx-0.02,gyaw+2.5,gyaw-2.5	-3.039,-3.656,144.95	-4.035,-4.015,90.01	1.0595
+grid34_r005_resparam	static	19	static.jsonl#43	True	15	0		-6.339,-0.432,219.28	-7.163,0.099,4.75	0.9805
+grid34_r005_resparam	static	20	static.jsonl#141	True	16	1	gyaw-2.5	-17.456,0.125,182.71	-18.048,0.521,-3.52	0.7113
+grid34_r005_resparam	static	21	static.jsonl#250	True	16	0		-12.679,3.819,22.19	-12.525,4.091,-94.18	0.3127
+grid34_r005_resparam	static	22	static.jsonl#411	True	16	5	syaw+1.25,syaw+2.5,syaw+5,sx-0.01,sx-0.02	-3.012,-3.681,1.21	-5.768,-4.169,-175.51	2.7995
+grid34_r005_resparam	static	23	static.jsonl#88	True	16	0		-7.427,0.209,350.60	-8.249,2.545,26.16	2.4759
+grid34_r005_resparam	static	24	static.jsonl#499	True	16	0		-15.664,0.118,330.08	-18.174,0.201,2.73	2.5116
+grid34_r005_resparam	static	25	static.jsonl#441	True	14	0		-18.210,4.386,318.78	-15.914,3.433,-87.09	2.4859
+grid34_r005_resparam	static	26	static.jsonl#446	True	16	1	syaw+5	-18.216,4.379,200.00	-17.668,3.442,-111.91	1.0857
+grid34_r005_resparam	static	27	static.jsonl#412	True	16	1	gyaw+2.5	-3.007,-3.673,180.47	-2.990,-4.377,-178.85	0.7045
+grid34_r005_resparam	static	28	static.jsonl#417	True	16	0		-3.004,-3.693,0.44	-3.215,-2.487,18.32	1.2241
+grid34_r005_resparam	static	29	static.jsonl#481	True	16	0		-18.069,-3.627,201.37	-18.115,-4.079,-109.23	0.4545
+open003	dyn	0	dyn.jsonl#1122	True	15	1	gyaw-2.5	-7.420,8.207,-3.20	-9.444,8.287,-176.28	2.0257
+open003	dyn	1	dyn.jsonl#1143	True	16	5	syaw+2.5,syaw+5,sy+0.01,sx+0.02,sy+0.02	-8.810,-9.014,257.12	-8.279,-8.910,-85.85	0.5416
+open003	static	0	static.jsonl#822	True	15	1	gyaw-2.5	-7.420,8.207,-3.20	-9.444,8.287,-176.28	2.0257
+open003	static	1	static.jsonl#840	True	16	5	syaw+2.5,syaw+5,sy+0.01,sx+0.02,sy+0.02	-8.810,-9.014,257.12	-8.279,-8.910,-85.85	0.5416
+open005	dyn	0	dyn.jsonl#331	True	16	3	syaw-5,sx+0.01,sx+0.02	-9.414,-2.950,92.64	-8.764,-1.782,178.11	1.3362
+open005	dyn	1	dyn.jsonl#392	True	15	5	syaw+1.25,syaw+2.5,syaw+5,sy+0.01,sy+0.02	-6.259,-9.345,325.91	-4.742,-7.006,-39.97	2.7879
+open005	static	0	static.jsonl#306	True	16	3	syaw-5,sx+0.01,sx+0.02	-9.414,-2.950,92.64	-8.764,-1.782,178.11	1.3362
+open005	static	1	static.jsonl#339	True	15	5	syaw+1.25,syaw+2.5,syaw+5,sy+0.01,sy+0.02	-6.259,-9.345,325.91	-4.742,-7.006,-39.97	2.7879

@@ -1,0 +1,4 @@
+# [10-09 W1 큰 지도 시험] AMCL 만 /amcl_map (launch_multi.sh AMCL_MAP 훅의 작은 지도) 을 보게 한다.
+amcl:
+  ros__parameters:
+    map_topic: amcl_map

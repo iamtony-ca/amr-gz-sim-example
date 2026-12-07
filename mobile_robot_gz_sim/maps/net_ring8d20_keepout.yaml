@@ -1,0 +1,10 @@
+free_thresh: 0.01
+image: net_ring8d20_keepout.pgm
+mode: scale
+negate: 0
+occupied_thresh: 0.99
+origin:
+- -13.25
+- -2.55
+- 0.0
+resolution: 0.05

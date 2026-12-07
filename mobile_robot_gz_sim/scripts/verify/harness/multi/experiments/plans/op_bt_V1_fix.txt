@@ -1,0 +1,7 @@
+# [09-29 재검증: fleet _own_hist 동결 수정 + BT moduler33] op_bt_V1_m33 사본 
+#env SIM_BT_THROUGH_POSES=moduler33_wo_agent_layer_replan_in_pause_timeout_pub_goals_rmv_goal_in_recovery_pause_hold_op_pause_gate.xml
+# [09-29 BT gate V1 m33] 주행 중 operator pause 60 s + pause 중 복도 막힘(우회 > 1.6 m). BT = moduler33_wo_agent_layer_replan_in_pause_timeout_pub_goals_rmv_goal_in_recovery_pause_hold_op_pause_gate.xml
+#env SIM_OPS=1
+#env SIM_BT_THROUGH_POSES=moduler33_wo_agent_layer_replan_in_pause_timeout_pub_goals_rmv_goal_in_recovery_pause_hold_op_pause_gate.xml
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_bt_V1_fix 6 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-15.5:0.4:180 -- --wp r1_V1N:-17.6:2.0:90 --wp r1_H1E_J:-18.0:4.0:0 --wp r1_H1E:-15.5:3.6:0 --wp r1_H1E2:-5.5:3.6:0 --wp r1_V4S_J:-3.0:4.0:-90 --wp r1_V4S:-3.4:2.0:-90 --wp r1_H2W_J:-3.0:0.0:180 --wp r1_H2W:-5.5:0.4:180 --wp r1_H2W2:-15.5:0.4:180  --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/op_bt_V1.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --junction H1V2:-13.90:3.10:-12.10:4.90 --junction H1V3:-8.90:3.10:-7.10:4.90 --junction H2V1:-18.90:-0.90:-17.10:0.90 --junction H2V2:-13.90:-0.90:-12.10:0.90 --junction H2V3:-8.90:-0.90:-7.10:0.90 --junction H2V4:-3.90:-0.90:-2.10:0.90 --junction H3V2:-13.90:-4.90:-12.10:-3.10 --junction H3V3:-8.90:-4.90:-7.10:-3.10  --junction-capacity 2

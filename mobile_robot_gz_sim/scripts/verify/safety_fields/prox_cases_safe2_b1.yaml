@@ -1,0 +1,570 @@
+# [11-03 SAFE2 B1] 현장 조건 기준선: 지도 0.05 (현장 지도 해상도 = 현장 global costmap 실제값), fleet = amhs 원본, DiffDrive = roboteq (+0.5/-2.1).
+#   junction 밖 (staging x -9.30, 벽 2 m f -0.4…1.6, goal f 2.4). 반복 3 회 = staging y 0 / 0.0167 / 0.0333 (0.05 격자 위상 3 개).
+#   B1s = 스텁 PLC (3–8 cm + 대조 50 cm), B1e = emu PLC (정상 3–5, Narrow 3–4)
+- id: B1s_L030_S_p1
+  side: L
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L030_S_p2
+  side: L
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L030_S_p3
+  side: L
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L040_S_p1
+  side: L
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L040_S_p2
+  side: L
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L040_S_p3
+  side: L
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L050_S_p1
+  side: L
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L050_S_p2
+  side: L
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L050_S_p3
+  side: L
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L060_S_p1
+  side: L
+  gap: 0.06
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L060_S_p2
+  side: L
+  gap: 0.06
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L060_S_p3
+  side: L
+  gap: 0.06
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L080_S_p1
+  side: L
+  gap: 0.08
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L080_S_p2
+  side: L
+  gap: 0.08
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L080_S_p3
+  side: L
+  gap: 0.08
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R030_S_p1
+  side: R
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R030_S_p2
+  side: R
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R030_S_p3
+  side: R
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R040_S_p1
+  side: R
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R040_S_p2
+  side: R
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R040_S_p3
+  side: R
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R050_S_p1
+  side: R
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R050_S_p2
+  side: R
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R050_S_p3
+  side: R
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R060_S_p1
+  side: R
+  gap: 0.06
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R060_S_p2
+  side: R
+  gap: 0.06
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R060_S_p3
+  side: R
+  gap: 0.06
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R080_S_p1
+  side: R
+  gap: 0.08
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R080_S_p2
+  side: R
+  gap: 0.08
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_R080_S_p3
+  side: R
+  gap: 0.08
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L500_S_p1
+  side: L
+  gap: 0.5
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L500_S_p2
+  side: L
+  gap: 0.5
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1s_L500_S_p3
+  side: L
+  gap: 0.5
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L030_S_p1
+  side: L
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L030_S_p2
+  side: L
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L030_S_p3
+  side: L
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L040_S_p1
+  side: L
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L040_S_p2
+  side: L
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L040_S_p3
+  side: L
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L050_S_p1
+  side: L
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L050_S_p2
+  side: L
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L050_S_p3
+  side: L
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L030_N_p1
+  side: L
+  gap: 0.03
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L030_N_p2
+  side: L
+  gap: 0.03
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L030_N_p3
+  side: L
+  gap: 0.03
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L040_N_p1
+  side: L
+  gap: 0.04
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L040_N_p2
+  side: L
+  gap: 0.04
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_L040_N_p3
+  side: L
+  gap: 0.04
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R030_S_p1
+  side: R
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R030_S_p2
+  side: R
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R030_S_p3
+  side: R
+  gap: 0.03
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R040_S_p1
+  side: R
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R040_S_p2
+  side: R
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R040_S_p3
+  side: R
+  gap: 0.04
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R050_S_p1
+  side: R
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R050_S_p2
+  side: R
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R050_S_p3
+  side: R
+  gap: 0.05
+  area: normal
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R030_N_p1
+  side: R
+  gap: 0.03
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R030_N_p2
+  side: R
+  gap: 0.03
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R030_N_p3
+  side: R
+  gap: 0.03
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R040_N_p1
+  side: R
+  gap: 0.04
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R040_N_p2
+  side: R
+  gap: 0.04
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0167, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4
+- id: B1e_R040_N_p3
+  side: R
+  gap: 0.04
+  area: narrow
+  mode: nav
+  staging: [-9.3, 0.0333, 180]
+  wall_len: 2.0
+  along: 0.6
+  goal_x: 2.4

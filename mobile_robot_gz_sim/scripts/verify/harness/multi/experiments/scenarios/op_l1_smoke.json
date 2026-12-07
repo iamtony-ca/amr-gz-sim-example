@@ -1,0 +1,12 @@
+{"_설명": "[09-28 L1] 하네스 실동작 확인 (한 대). H1 주행 중 관제 pause·dwell·도킹·yaw, H3 nav_stuck(시험 timeout 60 s)·/tracked_pose, H4 기록기, H6 상자",
+ "robots": {"1": [
+  {"step": "route", "names": ["r1_V1N", "r1_H1E_J", "r1_H1E", "r1_H1E2"], "pause_after": 12, "pause_dur": 20},
+  {"step": "dwell", "sec": 20, "dock": 10},
+  {"step": "yaw", "deg": 90},
+  {"step": "route", "names": ["r1_V4S_J", "r1_V4S", "r1_H2W_J", "r1_H2W", "r1_H2W2"], "expect": "any", "goal_timeout": 300,
+   "box_after_send": [{"op": "add", "name": "goalbox", "x": -15.5, "y": 0.4, "size": 0.5, "sec": 5}]},
+  {"step": "box_remove", "name": "goalbox"},
+  {"step": "sleep", "sec": 5},
+  {"step": "route", "names": ["r1_H2W2"], "expect": "any"},
+  {"step": "mark", "name": "done"}
+ ]}}

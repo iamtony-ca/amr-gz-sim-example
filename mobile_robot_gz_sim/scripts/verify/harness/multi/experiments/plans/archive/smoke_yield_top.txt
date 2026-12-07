@@ -1,0 +1,6 @@
+# [09-26 V2.36] 한 대 구성요소 시험 — BT 최상단 곡선 후진 가지 (yield_top_smoke.py 로 요청 주입)
+#env PV_READY_GOAL_HORIZON_M=3.0
+#env YIELD_MPPI_THRESH=0.6
+#env YIELD_TRUNC=1.0
+#env YIELD_BT_TOP=1
+@RUNS@/BT1_smoke 8 v2l@@REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_smoke.yaml:btt @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-12.6:2.0:90 -- --wp r1_H1E:-10.5:3.6:0 --wp r1_J1:-8.0:4.0:-90 --wp r1_V3S:-8.4:2.0:-90 --wp r1_J2:-8.0:0.0:180 --wp r1_H2W:-10.5:0.4:180 --wp r1_J3:-13.0:0.0:90 --wp r1_V2N:-12.6:2.0:90 --wp r1_J4:-13.0:4.0:0 --route 1:r1_H1E,r1_J1,r1_V3S,r1_J2,r1_H2W,r1_J3,r1_V2N,r1_J4 --loops 0 --stuck-at-goal-sec 90 --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --junction H1V2:-13.90:3.10:-12.10:4.90 --junction H1V3:-8.90:3.10:-7.10:4.90 --junction H2V1:-18.90:-0.90:-17.10:0.90 --junction H2V2:-13.90:-0.90:-12.10:0.90 --junction H2V3:-8.90:-0.90:-7.10:0.90 --junction H2V4:-3.90:-0.90:-2.10:0.90 --junction H3V2:-13.90:-4.90:-12.10:-3.10 --junction H3V3:-8.90:-4.90:-7.10:-3.10 --junction-capacity 2

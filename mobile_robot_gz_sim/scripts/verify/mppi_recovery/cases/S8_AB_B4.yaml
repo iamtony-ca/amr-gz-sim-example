@@ -1,0 +1,38 @@
+# [10-05] S8_AB 블록 4 — 여러 장애물·정지 접근·기동 중 출현 (§3.4)
+- id: G6_FUNNEL
+  obstacles:
+  - {side: L, gap: 0.20, along: 1.0, sx: 1.6, sy: 0.10, yaw: -12}
+  - {side: R, gap: 0.20, along: 1.0, sx: 1.6, sy: 0.10, yaw: 12}
+  goals: [[1.5, 0, 0], [3.0, 0, 0]]
+  bt: AB
+  repeat: 2
+  cap: 75
+- id: G7_GATE075
+  obstacles:
+  - {side: FL, gap: 0.25, gap_y: 0.06, sx: 0.3, sy: 0.3}
+  - {side: FR, gap: 0.25, gap_y: 0.06, sx: 0.3, sy: 0.3}
+  - {side: B, gap: 0.05, along: 0.0, sx: 0.3, sy: 0.6}
+  goals: [[1.5, 0, 0], [3.0, 0, 0]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: O1_STOP010_F
+  obstacles: [{side: F, gap: 0.50, along: 0.0, sx: 0.3, sy: 1.8}]
+  goals: [[0.40, 0, 0]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: D1_APPEAR_F
+  obstacles: []
+  appear: [{after_goal_s: 0.8, side: F, gap: 0.20, along: 0.0, sx: 0.3, sy: 0.6}]
+  goals: [[1.5, 0, 0], [3.0, 0, 0]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: D2_APPEAR_REV
+  obstacles: []
+  appear: [{after_goal_s: 1.5, side: B, gap: 0.20, along: 0.0, sx: 0.3, sy: 0.6}]
+  goals: [[-1.5, 0, 0], [-3.0, 0, 0]]
+  bt: AB
+  repeat: 2
+  cap: 75

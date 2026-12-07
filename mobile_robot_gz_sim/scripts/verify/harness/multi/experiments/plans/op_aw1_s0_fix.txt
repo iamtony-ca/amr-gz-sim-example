@@ -1,0 +1,8 @@
+# [10-10] PV ROI clamp (PV-SEGV) 수정 뒤 확인 — op_aw1_s0 과 같은 조건
+# [10-10 amhs W1 반영 검증 — overlay 없음 (amhs 그대로)] S0 원본 지도 0.05 (382x243, 9.3 만 셀) — 1 대, 16 분. op_q62_c_fix_r1 (w2L_iii_c 상자 0.6 m) 과 같은 노선·시나리오, Nav2 지도만 바꿈.
+#   AMCL 은 원본 작은 지도 (/amcl_map) 로 위치를 잡는다 (현장은 cartographer). relay --map-yaml 은 원본 그대로. GCM_PROBE 끔 (자체가 global 구독자).
+#env SIM_OPS=1
+#env AMCL_MAP=@REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml
+#env SIM_NAV2_OVERLAY=@REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/amcl_small_map.yaml
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_aw1_s0_fix 16 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-17.6:4.0:0 -- --wp W_NE3:-8.40:3.60:0 --wp W_SE3:-8.40:0.40:-90 --wp G:-10.50:0.40:180 --wp G_PRE:-11.00:0.40:180 --wp W_SW:-17.60:0.40:180 --wp W_NW:-17.60:3.60:90 --wp S:-17.60:4.00:0 --wp S_PRE:-17.10:4.00:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/w2L_iii_c.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --lane-edge S>S_PRE --lane-edge G>G_PRE --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field

@@ -1,0 +1,77 @@
+{
+ "_설명": "[L3 S10+S13] A(r2) 가 H1 가운데(-10.5,4.0)에 dwell 600 s(도킹 400 s). B(r1) 가 H1 동행으로 와서 막힘 → B 대기 20 s 째 관제 pause 300 s → 해제. A 변위·기동 0, B 해제 순간 한꺼번에 STOP·replan·goal 제거 0",
+ "robots": {
+  "2": [
+   {
+    "step": "route",
+    "names": [
+     "r2_park"
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "A_parked"
+   },
+   {
+    "step": "dwell",
+    "sec": 600,
+    "dock": 400
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "expect": "any"
+   },
+   {
+    "step": "mark",
+    "name": "A_done"
+   }
+  ],
+  "1": [
+   {
+    "step": "wait_ready",
+    "name": "A_parked",
+    "timeout": 300
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "expect": "any",
+    "goal_timeout": 1200,
+    "pause_on_fleet_pause": {
+     "after": 20,
+     "dur": 300
+    }
+   },
+   {
+    "step": "wait_ready",
+    "name": "A_done",
+    "timeout": 1200
+   },
+   {
+    "step": "mark",
+    "name": "B_done"
+   }
+  ]
+ }
+}

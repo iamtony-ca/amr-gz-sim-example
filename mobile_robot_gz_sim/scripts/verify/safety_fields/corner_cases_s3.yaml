@@ -1,0 +1,86 @@
+# [11-03 corner S3] 사용자 제안 판: 첫 global 계획 (/plan) 직후 0.5 s 에, 그 경로에서 안쪽 모서리 C 에 가장 가까운 자세의
+#   회전 안쪽 (R) 옆에 기둥을 놓는다 (corner_rig.place_on_path). ov12 = 0.05 global 격자에서 padding 포함 footprint 와 겹치는
+#   기둥 칸이 1–2 가 되는 실제 간격 (3–6 cm 중 4 cm 에 가장 가까운 것), g40 = 실제 간격 4 cm 고정 (겹침 칸 수는 기록).
+#   기대: path_validator 는 replan 을 걸지 않고 (4 cm 에서 0 %), 로봇이 그 자리에서 global 겹침 때문에 stuck, PLC STO 없음.
+#   지도 0.05, amhs fleet, roboteq, emu PLC, 참값 위치추정, cap 180.
+- id: S3_PATH10_ov12
+  staging: [-6.5, 3.6, 0]
+  route: &id001
+  - [-3.0, 4.0, -90]
+  - [-3.4, 1.4, -90]
+  cap: 180
+  area: normal
+  repeat: 3
+  posts:
+  - name: P-PATH
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.9, 3.1]
+      side: R
+      gap_target: 0.04
+      gap_range: [0.03, 0.06]
+      target_overlap: [1, 2]
+- id: S3_PATH10_g40
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 3
+  posts:
+  - name: P-PATH
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.9, 3.1]
+      side: R
+      gap_target: 0.04
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+- id: S3_PATH5_ov12
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 3
+  posts:
+  - name: P-PATH
+    sx: 0.05
+    sy: 0.05
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.9, 3.1]
+      side: R
+      gap_target: 0.04
+      gap_range: [0.03, 0.06]
+      target_overlap: [1, 2]
+- id: S3_PATH5_g40
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 3
+  posts:
+  - name: P-PATH
+    sx: 0.05
+    sy: 0.05
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.9, 3.1]
+      side: R
+      gap_target: 0.04
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+- id: S3_CTRL
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 1
+  posts: []

@@ -1,0 +1,4 @@
+# [10-07 17:10 Q51 (다) 확인: navigation_manager 가 관제 pause 중 비트 0] Q45-2 2차: 장애물 앞 정지 (phase 2) 뒤 관제 pause → resume (relay field 모드 = Q32 보정, 8018 은 비트가 꺼질 때까지 미룸). amhs fleet d7b1c7ef 기본 yaml.
+#env SIM_OPS=1
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_q45b_obs_then_pause_field_q51 7 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-15.5:3.6:0 -- --wp PE:-5.5:3.6:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/q45_op_pause_at_static_obstacle.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0

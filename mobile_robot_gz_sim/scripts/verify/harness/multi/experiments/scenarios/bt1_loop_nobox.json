@@ -1,0 +1,49 @@
+{
+ "_설명": "[10-11 BT1 큰 지도 recovery 유발 2판] w2L_iii_c 노선 (S 정지 출발 1 대 고리), 상자 없음. 막힘 상자는 시나리오가 아니라 bigmap_1009/box_cycler.py (#bg) 가 놓고 치운다: 로봇이 H1 입구 (x -17.2~-14.5) 에 들면 (-11.0, 4.0) 1.2 m 상자, 60 s 뒤 반드시 치움, H2 로 내려가면 재무장. 첫 판 (bt1_block_h1.json) 은 relay box_after_send 의 치우기가 field 재전송 시작으로 버려져 상자가 판 내내 남았다.",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "sleep",
+    "sec": 3
+   },
+   {
+    "step": "loop",
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "S_PRE",
+       "W_NE3",
+       "W_SE3",
+       "G"
+      ],
+      "expect": "any",
+      "field_resend": true,
+      "start_timeout": 120,
+      "goal_timeout": 420
+     },
+     {
+      "step": "route",
+      "names": [
+       "G_PRE",
+       "W_SW",
+       "S"
+      ],
+      "expect": "any",
+      "field_resend": true,
+      "start_timeout": 120,
+      "goal_timeout": 420
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ]
+ }
+}

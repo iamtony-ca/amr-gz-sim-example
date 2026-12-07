@@ -1,0 +1,103 @@
+{
+ "_설명": "[10-06 D26-G goal 맞바꿈 2판] ② 한 대만 주행 (G-2 수정: r2 주행해 와서 G_A 정지, r1 이 G_B 3.0 m 앞 도달 또는 정지 때 r2 goal = r1 자리)",
+ "robots": {
+  "1": [
+   {
+    "step": "wait_ready",
+    "name": "r2_at_GA",
+    "timeout": 180,
+    "on_timeout": "invalid"
+   },
+   {
+    "step": "loop",
+    "sec": 480,
+    "until": "success",
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "GA"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 0
+     }
+    ]
+   },
+   {
+    "step": "sleep",
+    "sec": 480
+   }
+  ],
+  "2": [
+   {
+    "step": "loop",
+    "sec": 120,
+    "until": "success",
+    "on_timeout": "invalid",
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "GA2"
+      ],
+      "expect": "any",
+      "goal_timeout": 120
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "r2_at_GA"
+   },
+   {
+    "step": "wait_pose",
+    "robot": "1",
+    "x": -12.6,
+    "y": 0.4,
+    "r": 0.3,
+    "still_sec": 8,
+    "still_m": 0.05,
+    "still_after_m": 0.4,
+    "timeout": 240,
+    "on_timeout": "invalid"
+   },
+   {
+    "step": "pin_wp",
+    "name": "SW1",
+    "robot": "1",
+    "yaw": 180
+   },
+   {
+    "step": "loop",
+    "sec": 480,
+    "until": "success",
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "SW1"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 0
+     }
+    ]
+   },
+   {
+    "step": "sleep",
+    "sec": 480
+   }
+  ]
+ }
+}

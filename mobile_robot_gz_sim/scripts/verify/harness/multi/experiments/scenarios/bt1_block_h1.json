@@ -1,0 +1,19 @@
+{
+ "_설명": "[10-11 BT1 큰 지도 recovery 유발] op_aw1_s3 (w2L_iii_c) 와 같은 1 대 노선·S 정지 출발, 고정 상자는 뺌. 매 바퀴 첫 route (S_PRE→W_NE3→W_SE3→G) 를 보낸 뒤 6 s 에 H1 복도 가운데 (-11.0, 4.0) 를 1.2 m 상자로 막고 (op_bt_V1 의 403 막힘과 같은 크기·자리), 70 s 에 치운다. 우회 (V2→H2→V3) 가 1.6 m 를 넘어 ComputeValidatedPath 실패 → BT IntelligentRecovery (PathBlocked·ExceededMaxIter·Default) 의 ClearPair (ClearCostmapsPairWaitSubtree) 가 2e8 셀 fast_clear 를 기다리는지 본다. route 뒤 box_remove 는 field 재전송으로 치우기가 버려졌을 때의 안전장치.",
+ "robots": {
+  "1": [
+   {"step": "mark", "name": "r1_up"},
+   {"step": "sleep", "sec": 3},
+   {"step": "loop", "steps": [
+     {"step": "route", "names": ["S_PRE", "W_NE3", "W_SE3", "G"], "expect": "any", "field_resend": true, "start_timeout": 120, "goal_timeout": 420,
+      "box_after_send": [
+        {"op": "add", "name": "bt1_blk", "x": -11.0, "y": 4.0, "size": 1.2, "sec": 6},
+        {"op": "remove", "name": "bt1_blk", "sec": 70}
+      ]},
+     {"step": "box_remove", "name": "bt1_blk"},
+     {"step": "route", "names": ["G_PRE", "W_SW", "S"], "expect": "any", "field_resend": true, "start_timeout": 120, "goal_timeout": 420},
+     {"step": "sleep", "sec": 2}
+   ]}
+  ]
+ }
+}

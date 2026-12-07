@@ -1,0 +1,13 @@
+# [10-03] S0 — rig 동작 확인 (staging (-10.5, 0, 180) grid34 H2 통로 중앙, 통로 벽 y=±0.9 → 옆 여유 0.585)
+- id: open_F            # 장애물 없음, 앞으로 → OK 여야 rig 정상
+  obstacles: []
+  goals: [[1.5, 0.0, 0], [3.0, 0.0, 0]]
+- id: L010_F            # 왼쪽 판벽 10 cm
+  obstacles: [{side: L, gap: 0.10, along: 0.0, sx: 1.2, sy: 0.15}]
+  goals: [[1.5, 0.0, 0], [3.0, 0.0, 0]]
+- id: L010_UTURN        # 왼쪽 판벽 10 cm, 뒤로 돌아서 가야 하는 goal
+  obstacles: [{side: L, gap: 0.10, along: 0.0, sx: 1.2, sy: 0.15}]
+  goals: [[-1.5, 0.0, 180], [-3.0, 0.0, 180]]
+- id: F010_box_F        # 앞 상자(0.3) 10 cm, 그 너머 goal
+  obstacles: [{side: F, gap: 0.10, along: 0.0, sx: 0.3, sy: 0.3}]
+  goals: [[1.5, 0.0, 0], [3.0, 0.0, 0]]

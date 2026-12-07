@@ -1,0 +1,12 @@
+#!/bin/bash
+# [isaac_fleet_ws] sim_bin/sudo : winros_bridge 노드 전용 PATH shim (sim 전용).
+# 원본: prev_sim ws/src/sim/amr_sim_bridge/sim_bin/sudo (sha256 bbe6a5cc…). 바꾼 점: 기록 위치 $ISF_RUN/winros_shim_d<도메인>.log.
+# winros_bridge 8282(REBOOT) 는 popen("gnome-terminal -- echo <암호> | sudo -S reboot") 다. 컨테이너에 gnome-terminal 이 없어도
+# 파이프 오른쪽 "sudo -S reboot" 는 그대로 실행되고, isaac-sim-620 의 sudo 는 NOPASSWD 다(--privileged 컨테이너).
+# 이 shim 이 PATH 앞에 있으면 기록만 하고 실패(exit 1)한다.
+DOM="${ROS_DOMAIN_ID:-x}"
+RUN_DIR="${ISF_RUN:-${AMR_SIM_RUN_DIR:-${ISF_SHIM_LOGDIR:-/tmp/isf_winros_shim_$(id -u)}}}"
+mkdir -p "$RUN_DIR" 2>/dev/null || true
+echo "$(date '+%Y-%m-%dT%H:%M:%S.%3N') [sudo d$DOM] BLOCKED sudo $*" >>"$RUN_DIR/winros_shim_d$DOM.log"
+echo "[isaac_fleet_ws] sudo blocked in simulation: $*" >&2
+exit 1

@@ -1,0 +1,181 @@
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <!-- [10-03 recovery MPPI rig] 자동 생성 (make_rig_bt.py). 원본: ~/volume/work/v2_ws/src/amhs/software/navigation/amr_navigation2/amr_bringup/behavior_trees/moduler33_wo_agent_layer_replan_in_pause_timeout_pub_goals_rmv_goal_in_recovery_pause_hold_op_pause_gate.xml
+       md5(file)=b14e209b4730532b8dcf3697415c489f md5(ManeuverSubtree)=21d7869a24e4727ae8e475a49c90612f md5(Config)=4db6d6269767e88dd0ec9fa67890e513 -->
+  <BehaviorTree ID="MainTree">
+    <Sequence name="RigMain">
+      <Sequence name="Config">
+              <LogTextAction name="SetInitLog" message="Set Initializing..." interval_s="0.0" />
+              
+              <SetBlackboard name="Cfg_replan_hz" output_key="cfg_replan_hz" value="10.0" />
+              
+              <SetBlackboard name="Cfg_trunc_fwd_long" output_key="cfg_trunc_forward_long" value="50.0" />
+              <SetBlackboard name="Cfg_trunc_fwd_short" output_key="cfg_trunc_forward_short" value="4.0" />
+              <SetBlackboard name="Cfg_ang_weight" output_key="cfg_angular_weight" value="0.2" />
+              <SetBlackboard name="Cfg_search_long" output_key="cfg_search_dist_long" value="2.0" />
+              <SetBlackboard name="Cfg_search_short" output_key="cfg_search_dist_short" value="2.0" />
+              <SetBlackboard name="Cfg_search_maneuver" output_key="cfg_search_dist_mnv" value="1.0" />
+              <SetBlackboard name="Cfg_robot_frame" output_key="cfg_robot_frame" value="base_link" />
+              <SetBlackboard name="Cfg_tf_tol" output_key="cfg_tf_tolerance" value="0.3" />
+              
+              <SetBlackboard name="Cfg_pub_period_path_pruned" output_key="cfg_publish_period_path_pruned" value="0.5" />
+              <SetBlackboard name="Cfg_pub_period" output_key="cfg_publish_period" value="0.1" />
+              <SetBlackboard name="Cfg_topic_pruned" output_key="cfg_topic_pruned" value="/plan_pruned" />
+              <SetBlackboard name="Cfg_topic_short" output_key="cfg_topic_short" value="/plan_truncated_short" />
+              
+              <SetBlackboard name="Cfg_srv_clear_local" output_key="cfg_srv_clear_local" value="local_costmap/clear_entirely_local_costmap" />
+              <SetBlackboard name="Cfg_srv_clear_global" output_key="cfg_srv_clear_global" value="global_costmap/clear_entirely_global_costmap" />
+              
+              <SetBlackboard name="Cfg_wait_initial" output_key="cfg_wait_initial" value="0.1" />
+              <SetBlackboard name="Cfg_wait_pause" output_key="cfg_wait_pause" value="0.1" />
+              <SetBlackboard name="Cfg_wait_default" output_key="cfg_wait_default" value="2.0" />
+              <SetBlackboard name="Cfg_wait_agent" output_key="cfg_wait_agent" value="5.0" />
+              
+              <SetBlackboard name="Cfg_remove_radius" output_key="cfg_remove_passed_radius" value="0.5" />
+              <SetBlackboard name="Cfg_recovery_remove_radius" output_key="cfg_recovery_remove_radius" value="2.0" />
+              
+              <SetBlackboard name="Cfg_costmap_topic" output_key="cfg_costmap_topic" value="local_costmap/costmap_raw" />
+              <SetBlackboard name="Cfg_agent_costmap_topic" output_key="cfg_agent_costmap_topic" value="/local_costmap/agent_layer/raw_costmap" />
+
+              <SetBlackboard name="Cfg_occupied_th" output_key="cfg_occupied_threshold" value="253" />
+              
+              <SetBlackboard name="Cfg_def_controller" output_key="cfg_def_controller" value="FollowPath" />
+              <SetBlackboard name="Cfg_def_planner" output_key="cfg_def_planner" value="GridBased" />
+              <SetBlackboard name="Cfg_reverse_planner" output_key="cfg_reverse_planner" value="ReverseReedsShepp" />
+              <SetBlackboard name="Cfg_reverse_planner_b" output_key="cfg_reverse_planner_b" value="ReverseAStar" />
+              
+              <SetBlackboard name="Cfg_yield_trunc" output_key="cfg_yield_trunc" value="1.0" />
+              <SetBlackboard name="Cfg_recov_planner_A" output_key="cfg_recov_planner_A" value="RecoveryGridBased1" />
+              <SetBlackboard name="Cfg_recov_planner_B" output_key="cfg_recov_planner_B" value="RecoveryGridBased2" />
+              <SetBlackboard name="Cfg_recov_controller" output_key="cfg_recov_controller" value="RecoveryFollowPath1" />
+              
+              <SetBlackboard name="Cfg_goal_checker" output_key="cfg_goal_checker" value="precise_goal_checker" />
+              <SetBlackboard name="Cfg_progress_checker" output_key="cfg_progress_checker" value="progress_checker" />
+              <SetBlackboard name="Cfg_progress_checker_recovery" output_key="cfg_progress_checker_recovery" value="progress_checker_recovery" />  
+              <SetBlackboard name="Cfg_relaxed_checker" output_key="cfg_relaxed_checker" value="super_relaxed_goal_checker" />
+              
+              <SetBlackboardBoolAction name="Cfg_reset_controller_pause" output_key="controller_pause_reset_seq" value="true" />
+              
+              
+
+
+              <BoolPublisherAction topic_name="/controller_pause_flag" message="false" num_publishes="1" node="{node}" />
+
+
+              
+              <SetBlackboardUShortAction name="set_compute_path_error_code" output_key="compute_path_error_code" value="0" /> 
+              <SetBlackboardUShortAction name="set_follow_path_error_code" output_key="follow_path_error_code" value="0" />
+              
+              <SetBlackboardUShortAction name="Cfg_err_no_valid" output_key="cfg_err_no_valid" value="308" />
+              <SetBlackboardUShortAction name="Cfg_err_start_occ" output_key="cfg_err_start_occ" value="305" />
+              <SetBlackboardUShortAction name="Cfg_err_goal_occ" output_key="cfg_err_goal_occ" value="306" />
+              <SetBlackboardUShortAction name="Cfg_err_excc_max_iter" output_key="cfg_err_excc_max_iter" value="307" />
+              <SetBlackboardUShortAction name="Cfg_err_fail_prog" output_key="cfg_err_fail_prog" value="105" />
+            </Sequence>
+            
+      <SubTree name="IntelligentRecovery" ID="ManeuverRig" _autoremap="true"/>
+    </Sequence>
+  </BehaviorTree>
+  <BehaviorTree ID="ManeuverRig">
+    <ProgressAwareRoundRobinControl name="RigRecovery">
+        <SubTree name="Maneuver_PlanB" ID="ManeuverSubtree" _autoremap="true" planner_id="{cfg_recov_planner_B}" controller_id="{cfg_recov_controller}"/>
+    </ProgressAwareRoundRobinControl>
+  </BehaviorTree>
+  <BehaviorTree ID="ManeuverSubtree">
+    <ReactiveFallback name="ManeuverPauseAndResume">
+      
+
+  
+      
+
+      
+      <KeepRunningUntilFailure name="HoldWhileFleetPaused">
+        <Sequence name="FleetPausedTick">
+          <CheckPauseCondition name="ManeuverFleetPause" flag_topic="/controller_pause_flag" latch="true" transient_local="true" node="{node}" />
+          <LogTextAction name="ManeuverFleetPausedLog" message="[PAUSED] Recovery held by fleet. FollowShort halted, timeout not counting." interval_s="1.0" />
+        </Sequence>
+      </KeepRunningUntilFailure>
+
+      
+      <KeepRunningUntilFailure name="HoldWhileServerPaused">
+        <Sequence name="ServerPausedTick">
+          <CheckPauseCondition name="ManeuverServerPause" flag_topic="/nav_pause_flag" latch="true" transient_local="true" node="{node}" />
+          <LogTextAction name="ManeuverServerPausedLog" message="[PAUSED] Recovery held by server. FollowShort halted, timeout not counting." interval_s="1.0" />
+        </Sequence>
+      </KeepRunningUntilFailure>
+
+
+
+      
+      <Sequence name="ManeuverSeq">
+        <Sequence name="ManeuverCore">
+          <LogTextAction name="ManeuverLog" message="[Subtree] Executing Maneuver with planner: {planner_id} and controller: {controller_id}" interval_s="1.0" />
+          
+          <SetBlackboardUShortAction name="set_recovery_compute_path_error_code" output_key="recovery_compute_path_error_code" value="0" /> 
+          <SetBlackboardUShortAction name="set_recovery_follow_path_error_code" output_key="recovery_follow_path_error_code" value="0" />
+
+          <GetNextFewGoalsAction name="ExtractNextGoals" num_goals="2" input_goals="{goals}" output_goals="{few_goals}" />
+          
+          
+          <Fallback name="ManeuverPlanningFallback">
+            <Sequence name="ManeuverPlanningPath">
+              <ComputePathThroughPoses name="ComputeAltPath" goals="{few_goals}" path="{alt_path}" planner_id="{planner_id}" error_code_id="{recovery_compute_path_error_code}" />
+              <TruncatePathLocal name="TruncateAltShort" input_path="{alt_path}" output_path="{short_path}" distance_forward="0.45" robot_frame="{cfg_robot_frame}" transform_tolerance="{cfg_tf_tolerance}" />
+              <SetTruncatedGoalFromPath name="EmitAltGoal" short_path="{short_path}" alt_goal="{alt_goal}" />
+              <ComputePathToPose name="ComputeShortToAltGoal" goal="{alt_goal}" path="{short_path}" planner_id="{planner_id}" error_code_id="{recovery_compute_path_error_code}" />
+              
+              <Precondition name="SmootherPreconditionManeuver" if="planner_id == cfg_recov_planner_B" else="SUCCESS">
+                <SmoothPath name="SmootherManeuver" unsmoothed_path="{short_path}" smoothed_path="{short_path}" smoother_id="simple_smoother" />  
+              </Precondition>
+
+              <PathPublisherAction name="PubShortPlan" input_path="{short_path}" topic_name="/plan_truncated_short" publish_period="{cfg_publish_period}" node="{node}" />  
+            </Sequence>
+
+            <Sequence name="ManeuverPlannerErrorHandle">
+              <LogTextAction name="PlannerCriticalLog" message="[CRITICAL] Planner unrecoverable error: {recovery_compute_path_error_code}. Triggering recovery." />
+              <ErrorCodePublisherAction name="PubPlannerError" topic_name="/bt_error_code" error_code="{recovery_compute_path_error_code}" node="{node}" />
+              <ErrorCodePublisherAction name="PubFollowError" topic_name="/bt_error_code" error_code="{recovery_follow_path_error_code}" node="{node}" />
+              <Wait name="CooldownBeforeRecovery" wait_duration="0.5" />              
+              <AlwaysFailure name="ForceFailure_Planner" />            
+            </Sequence>
+          </Fallback>
+
+          
+          <Fallback name="TryFollowManeuver">
+            <Sequence>
+              
+              <Timeout msec="30000" name="FollowShortTimeout">
+                <FollowPath name="FollowShort" path="{short_path}" controller_id="{controller_id}" goal_checker_id="{cfg_relaxed_checker}" progress_checker_id="{cfg_progress_checker_recovery}" error_code_id="{recovery_follow_path_error_code}" />
+              </Timeout>
+              <RemovePassedGoals name="RecoveryPassedGoals1" input_goals="{goals}" output_goals="{goals}" radius="{cfg_remove_passed_radius}" />        
+            </Sequence>
+            <Sequence>
+              <ErrorCodePublisherAction topic_name="/bt_error_code" error_code="{recovery_follow_path_error_code}" node="{node}" />
+              <RemovePassedGoals name="RecoveryPassedGoals2" input_goals="{goals}" output_goals="{goals}" radius="{cfg_remove_passed_radius}" />
+              <AlwaysFailure />
+            </Sequence>
+          </Fallback>
+
+          <LogTextAction name="ManeuverDoneLog" message="[Subtree] Maneuver completed successfully." interval_s="1.0" />
+          
+          
+          <UnsetBlackboard name="Unset_priv_few_goals_M" key="few_goals" />
+          <UnsetBlackboard name="Unset_priv_alt_path_M" key="alt_path" />
+          <UnsetBlackboard name="Unset_priv_short_path_M" key="short_path" />
+          <UnsetBlackboard name="Unset_priv_alt_goal_M" key="alt_goal" />
+        </Sequence>
+      </Sequence>
+    </ReactiveFallback>
+  </BehaviorTree>
+
+
+
+
+
+
+
+
+
+
+  
+  
+</root>

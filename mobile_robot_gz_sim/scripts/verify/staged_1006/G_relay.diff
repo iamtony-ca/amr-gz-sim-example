@@ -1,0 +1,365 @@
+--- ../fleet_relay_server.py	2026-10-06 10:31:28.920132389 +0000
++++ fleet_relay_server.py	2026-10-06 15:44:05.927229125 +0000
+@@ -55,6 +55,29 @@
+ 
+ # AgentStatus.phase — 로봇의 nav 상태 비트를 관제가 이웃에게 알려 주는 phase 로 옮긴다.
+ PH_INIT, PH_PATH_SEARCH, PH_WAIT_OBS, PH_MOVING, PH_ARRIVED, PH_PAUSE = 0, 1, 2, 3, 4, 15
++PH_AUTORECOVERY, PH_ERROR, PH_WAIT_FLOW = 10, 14, 17     # [10-06 D26-G] Def_DataType.h enum STATUS
++# [10-06 D26-G] 이웃 phase 매핑. field = 현장 AMR(Windows) DrivingControl.m_StatusSet.byStatus 흉내 (기본),
++#   legacy = 10-06 이전 relay 매핑 (예전 판과 A/B 비교·재현용). 근거는 Robot._phase_field 주석.
++#   [10-06 검토] 기본은 legacy — 기존 계획 (--phase-map 없음) 은 예전과 같게 돈다. 새 계획은 --phase-map field 를 적는다.
++PHASE_MAP = 'legacy'
++# [10-06 D26-G] driving_abort 를 받은 뒤 다음 move 까지의 phase. 현장 executeGoTarget 941-955 → AutoRecovery(REROUTE):
++#   bUseReroute=1 이면 STATUS_AUTORECOVERY(10, DC:294), 0 이면 ERR_GLOBAL_PLAN_FAIL → EStop → STATUS_ERROR(14, DC:131).
++#   테스트 현장 ini 는 bUseReroute=0 이지만, 사용자 답 Q4 (09-30) "abort 뒤 곧바로 reroute, 최종 goal 그대로" 는 10 쪽이다.
++#   현장 값 미확인 (사용자 질문) → 기본 10, --abort-phase 14 로 바꿀 수 있다.
++ABORT_PHASE = PH_AUTORECOVERY
++# [10-06 Q30·Q33] 이웃 정보 (phase 말고) 를 현장처럼 보낼지. 사용자 (10-06): "ACS 는 항상 AMR 이 주는 데이터 그대로 전송".
++#   field = AMR 이 올리는 값 그대로: DetectAmrId 0 (AMR 코드에 대입 없음, PeriodicRoutine.cpp:551), Reroute 노드 0
++#           (IsReroute·RerouteInfo 대입 없음), 경로 Traj 는 MOVING(3)·MARKING(5) 일 때만 (PeriodicRoutine.cpp:518-535, 그 밖은 0 →
++#           winros_bridge 가 첫 (0,0) 에서 읽기를 멈춰 truncated_path 가 빈다, amhs winros_bridge).
++#   legacy = 10-06 이전 relay (cross_agent_id 를 지어 넣음, 정지 로봇 경로도 실음). 기본은 legacy — 기존 계획 불변.
++NEIGHBOR_INFO = 'legacy'
++# [10-06 Q22] abort·시한 실패 뒤 같은 노선을 다시 보내기 전 대기 [s]. 사용자: "재명령은 1초이내로 거의 바로 진행돼". 기본 2.0 (기존 계획 불변).
++RESEND_DELAY = 2.0
++# [10-06 재검토] 현장 이웃 경로 = 로봇 경로 (winros_bridge 가 보낸 plan_truncated_short, 4 m) 의 [0, gap, 2·gap, …] 10점
++#   (PeriodicRoutine.cpp:515-534, 현장 관제 PC 코드, 테스트 현장 AMRConfig.ini nDrivingPathIndexGap = 2 → 앞 약 1.4 m 만).
++#   경로가 먼저 끝나면 나머지 칸은 0 (memset). legacy relay 는 경로 전체를 10점으로 솎아 4 m 를 다 보냈다. field 일 때만 쓴다.
++TRAJ_GAP = 2
++FIELD_ABORT_GRACE_SEC = 1.0   # 새 move 직후 이만큼은 직전 goal 의 abort 비트(navigation_manager 가 move 수신 때 지운다)를 무시한다
+ 
+ 
+ def log(msg):
+@@ -105,6 +128,12 @@
+         self._owned = set()                # [10-01] 마지막 move 뒤에 보낸 제어 명령 seq (owns 참고)
+         self._op_repause = False           # [10-02] 관제 pause 중 새 move → ROS 수신 확인 뒤 pause 를 다시 보낸다
+         self._ack_wait_logged = False
++        self._field_abort = False          # [10-06 D26-G] 현장 AutoRecovery 래치 (abort 를 본 뒤 다음 move 까지)
++        self._field_accepted = False       # [10-06 검토] 이번 move 를 Nav2 가 수락했는가 (seq 일치 + activation/driving)
++        self._field_arrived = False        # [10-06 검토] 현장 ARRIVED 4 는 다음 move 까지 남는다 (DC 1203, ExecuteThread 196-210)
++        self._move_t = 0.0                 # [10-06 D26-G] 마지막 move 를 보낸 시각
++        self._op_stopped = False           # [10-06 D26-G] 마지막 move 뒤 관제 STOP 을 보냈나 (현장 phase 미확인 → legacy)
++        self._last_route = None            # [10-06 D26-G] 시나리오 route 의 마지막 결과 (loop until 용)
+ 
+     def acked(self):
+         """[10-02 현장 맞춤] ROS 가 마지막으로 보낸 명령의 seq 를 되돌려 주었나 (현장 현장 관제 PC 코드
+@@ -219,6 +248,12 @@
+     def send_move(self, seq, pts):
+         self.cmd_seq = seq & 0xFF
+         self._owned = {self.cmd_seq}
++        # [10-06 D26-G] 현장 InsertGeneralCmd(DC:323) 는 새 명령마다 상태를 INIT 으로 되돌린다 → AutoRecovery·STOP 래치 해제
++        self._field_abort = False
++        self._field_accepted = False
++        self._field_arrived = False
++        self._op_stopped = False
++        self._move_t = time.time()
+         buf = bytearray(ARG_LEN_DRIVING_CMD)
+         struct.pack_into('<I', buf, 0, len(pts))
+         buf[4] = seq & 0xFF
+@@ -260,6 +295,7 @@
+ 
+     def send_stop(self, seq):
+         """[09-28 OPS] 관제 STOP (DRIVING_STOP 8019, 인자 seq 1 B). send_reset(8039) 과 다르다."""
++        self._op_stopped = True            # [10-06 D26-G] 관제 STOP 뒤 현장 phase 는 미확인 → phase() 가 legacy 매핑을 쓴다
+         return self.send(self.p_general, MSG_DRIVING_STOP, bytes([self._ctl_seq()]))    # [10-01] 현장처럼 새 seq (+1)
+ 
+     # ---------------- 스냅샷 ----------------
+@@ -268,6 +304,63 @@
+             return self.status, self.pose, list(self.path)
+ 
+     def phase(self, st):
++        if PHASE_MAP == 'legacy':
++            return self._phase_legacy(st)
++        return self._phase_field(st)
++
++    def _phase_field(self, st):
++        """[10-06 D26-G] 현장 phase = 보내는 로봇의 Windows DrivingControl.m_StatusSet.byStatus 그대로
++        (현장 관제 PC 코드 → StatusCommon.Status → 현장 관제 PC 코드 이웃 송신 → amhs winros_bridge phase).
++        ACS 는 값을 만들지 않는다. 아래 줄 번호는 현장 관제 PC 코드 (DC).
++          - 부팅 뒤 명령을 한 번도 안 받음 → INIT 0 (DC init() 96)
++          - move 를 ROS 로 보낸 순간 MOVING 3 (DC 2424·2496). ROS 가 그 seq 를 돌려줄 때까지 executeGoTarget 이 957 에서
++            일찍 return 해 3 에 머문다 → **READY (Nav2 goal 수락 전, navigation_manager_cmd_node 1186) 는 3**.
++            그 동안은 pause·obstacle 비트도 보지 않는다.
++          - seq 일치 뒤 (972-1032): 흐름제어 대기 17 > 관제 DrivingPause 15 > obstacle(또는 PLC) 2 > ros_nav_pause 15 > 그 밖 3.
++            BT RECOVERY·PLANNING 은 navigation_manager 가 driving 과 구분해 올리지 않는다 (path_search·recovery 비트 미사용,
++            ros_nav_recovery 를 읽는 Windows 코드 없음) → 3. PATH_SEARCHING 1 은 현장 어디서도 세우지 않는다.
++          - MOVING 에서 is_destination_reached → ARRIVED 4 (DC 1040·1203), 다음 move 까지 유지.
++          - MOVING·WAIT_OBS 에서 driving_abort (seq 검사보다 먼저, DC 941-955) → AutoRecovery → ABORT_PHASE (10 또는 14),
++            다음 move 까지 유지 (READY timeout abort 도 같다).
++          - 관제 STOP 뒤: 현장 값 미확인 → legacy 매핑 그대로."""
++        if st is None or getattr(self, 'cmd_seq', None) is None:
++            return PH_INIT
++        if self._op_stopped:
++            return self._phase_legacy(st)
++        if self._field_abort:
++            return ABORT_PHASE
++        if self._field_arrived:
++            return PH_ARRIVED                   # [10-06 검토] 도착 뒤에는 executeGoTarget 이 안 돌아 pause·obstacle 비트를 보지 않는다
++        # [10-06 검토] seq 일치만으로는 '수락' 이 아니다. sim 하네스는 READY 중에도 관제 pause 를 보내고 navigation_manager
++        #   B2 FIX 가 그 seq 를 돌려준다. 현장 Windows 는 seq 일치 전에는 pause 를 ROS 로 보내지 않으므로 (DC 957 → 972-976,
++        #   JobManager 1028-1045 는 DrivingPause 플래그만) READY 는 관제 pause 중에도 3 이다. → Nav2 수락 (activation/driving) 을 따로 기록.
++        if st.seq == self._seq and (st.activation or st.driving):
++            self._field_accepted = True
++        if not self._field_accepted:            # DC 957: RosNavCmdSeq != ros_nav_cmd_seq_num → 일찍 return
++            p = PH_MOVING                       # READY · 명령 수신 확인 전
++        else:
++            f = FLOW_STATE.get(self.mid)
++            if f is not None and f.get('state') in ('REQUEST', 'WAITING') and f.get('paused'):
++                p = PH_WAIT_FLOW                # DC 1007-1016
++            elif self.mid in OP_HOLD:
++                p = PH_PAUSE                    # 관제 DrivingPause (DC 972-980)
++            elif st.obstacle:
++                p = PH_WAIT_OBS                 # DC 982-987
++            elif st.pause:
++                p = PH_PAUSE                    # DC 989-992
++            elif st.reached:
++                self._field_arrived = True
++                p = PH_ARRIVED                  # DC 1040 → 1203 (다음 move 까지 래치)
++            else:
++                p = PH_MOVING
++        if st.abort and p in (PH_MOVING, PH_WAIT_OBS) and time.time() - self._move_t > FIELD_ABORT_GRACE_SEC:
++            self._field_abort = True            # DC 941: abort 는 MOVING·WAIT_OBS 일 때만 본다
++            log(f'[phase] {self.name} driving_abort → phase {ABORT_PHASE} (다음 move 까지)')
++            return ABORT_PHASE
++        return p
++
++    def _phase_legacy(self, st):
++        """10-06 이전 매핑 (--phase-map legacy)."""
+         if st is None:
+             return PH_INIT
+         if st.pause:
+@@ -364,21 +457,31 @@
+                      q.phase(st), 0, 0, 0)
+     # traj: 로봇이 올려보낸 plan_truncated_short 를 최대 10점으로 솎는다.
+     pts = path
+-    if len(pts) > MAX_TRAJ:
++    if NEIGHBOR_INFO == 'field':
++        pts = [pts[i * TRAJ_GAP] for i in range(MAX_TRAJ) if i * TRAJ_GAP < len(pts)]   # [10-06 재검토] 현장 표본
++    elif len(pts) > MAX_TRAJ:
+         step = len(pts) / MAX_TRAJ
+         pts = [pts[int(i * step)] for i in range(MAX_TRAJ)]
+     # 남는 칸은 마지막 점(경로가 없으면 본체 위치)으로 채운다.
+     # 0,0 으로 두면 지도 밖 격자라 path_validator 의 튜브 검사가 엉뚱한 곳을 본다.
+     tail = (pts[-1][0], pts[-1][1], pts[-1][2]) if pts else (x, y, th)
++    # [10-06 Q33] field: AMR 은 MOVING·MARKING 이 아니면 Traj 를 0 으로 올린다 (raw 0 — 격자 (0,0), 지도 좌표 아님)
++    _no_traj = NEIGHBOR_INFO == 'field' and q.phase(st) not in (PH_MOVING, 5)
+     for k in range(MAX_TRAJ):
++        if _no_traj or (NEIGHBOR_INFO == 'field' and k >= len(pts)):   # field: 경로 끝 뒤 칸은 0 (현장 memset)
++            struct.pack_into('<HHH', b, 19 + k * 6, 0, 0, 0)
++            continue
+         px, py, pth = pts[k] if k < len(pts) else tail
+         tgx, tgy = grid(px, py)
+         struct.pack_into('<HHH', b, 19 + k * 6, tgx, tgy, _deg(pth))
+     # 79: reroute_cur_node(4) reroute_next_node(4) detect_amr_id(2) mode(1)
+-    _det = detect_amr_id_for(q, st, pose) or blocked_by_for(q)   # [V2.8] 출발을 막고 있는 로봇도 지목한다
+-    # [09-23] reroute_cur/next_node 를 실제로 싣는다 — 현장 로봇이 ACS 에 올리는
+-    # RerouteFromNode/RerouteToNode 와 같은 자리다 (amhs winros_bridge).
+-    _rc, _rn = REROUTE_SEG.get(q.mid, (0, 0))
++    if NEIGHBOR_INFO == 'field':
++        _det, _rc, _rn = 0, 0, 0            # [10-06 Q30] AMR 이 올리는 값 그대로 (대입 코드 없음 → 0), ACS 는 그대로 전달
++    else:
++        _det = detect_amr_id_for(q, st, pose) or blocked_by_for(q)   # [V2.8] 출발을 막고 있는 로봇도 지목한다
++        # [09-23] reroute_cur/next_node 를 실제로 싣는다 — 현장 로봇이 ACS 에 올리는
++        # RerouteFromNode/RerouteToNode 와 같은 자리다 (amhs winros_bridge).
++        _rc, _rn = REROUTE_SEG.get(q.mid, (0, 0))
+     struct.pack_into('<IIHB', b, 79, _rc, _rn, _det, NEIGHBOR_MODE_AUTO)
+     # [09-23] area_id / occupancy / transferring / repath_search.
+     # MultiAgentInfo 에 이미 있는 필드인데(=로봇 정책이 읽을 수 있다) 여태 0 으로 보내고 있었다.
+@@ -1511,8 +1614,30 @@
+             return
+ 
+ 
++class ScenarioInvalid(Exception):
++    """[10-06 D26-G] 시나리오가 의도한 상황을 만들지 못했다 (on_timeout: "invalid") — 그 로봇의 시나리오를 멈추고 판을 무효로 표시."""
++
++
++def _mark_invalid(robot, why):
++    log(f'[OPS] {robot.name} scenario_invalid reason={why}')
++    if FLAG_DIR:
++        try:
++            with open(os.path.join(FLAG_DIR, f'scenario_invalid_{robot.mid}'), 'a') as f:
++                f.write(f'{time.strftime("%H:%M:%S")} {why}\n')
++        except OSError:
++            pass
++
++
+ def scenario_runner(robot, steps, stop_evt, start_timeout, goal_timeout):
+-    """[09-28 OPS] --scenario: 로봇별 단계 목록을 차례로 실행한다 (L2·L3 결정적 재현용)."""
++    """[09-28 OPS] --scenario: 로봇별 단계 목록을 차례로 실행한다 (L2·L3 결정적 재현용).
++    [10-06 D26-G] 새 키 (없으면 예전과 똑같이 돈다):
++      loop: "sec" (시간 예산), "until": "success" (마지막 route 가 success 면 끝), "count" 생략 가능 (생략 = 무한),
++            "on_timeout": "invalid" (until 을 못 채우고 끝나면 scenario_invalid). sec·until 이 없으면 예전 count 반복 그대로.
++      wait_pose: "still_sec"·"still_m"(0.05)·"still_after_m"(0) — 대상이 still_after_m 이상 움직인 뒤 still_sec 동안
++            still_m 안에 머물면 통과 (ok_still). "on_timeout": "invalid" 면 시간 초과 때 scenario_invalid 로 멈춘다.
++      wait_ready: "on_timeout": "invalid" (같은 뜻).
++      pin_wp: {"name", "robot", "yaw"(생략 = 그 로봇의 지금 yaw)} — 그 로봇의 **지금 자리**를 waypoint 로 등록 (goal 맞바꿈:
++            상대가 서 있는 자리를 goal 로). 두 로봇 간격을 결과에 남긴다."""
+     def run_steps(steps, path):
+         for i, step in enumerate(steps):
+             if stop_evt.is_set():
+@@ -1521,10 +1646,35 @@
+             tag = f'{path}{i}'
+             log(f'[OPS] {robot.name} step {tag} {k} start {json.dumps(step, ensure_ascii=False)}')
+             res = 'ok'
+-            if k == 'loop':
++            if k == 'loop' and 'sec' not in step and 'until' not in step and 'count' in step:
+                 for n in range(int(step['count'])):
+                     log(f'[OPS] {robot.name} loop {tag} iter={n + 1}/{step["count"]}')
+                     run_steps(step['steps'], f'{tag}.{n + 1}.')
++            elif k == 'loop':
++                # [10-06 D26-G] ACS 같은 goal 재전송 흉내: 시간 예산 동안 (또는 success 까지) 횟수 제한 없이 되풀이
++                cnt = int(step['count']) if 'count' in step else None
++                t_end = time.time() + float(step['sec']) if 'sec' in step else None
++                until = step.get('until')
++                robot._last_route = None
++                n = 0
++                res = 'stopped'
++                while not stop_evt.is_set():
++                    if cnt is not None and n >= cnt:
++                        res = f'count iter={n}'
++                        break
++                    if t_end is not None and time.time() >= t_end:
++                        res = f'sec_elapsed iter={n}'
++                        break
++                    n += 1
++                    log(f'[OPS] {robot.name} loop {tag} iter={n}/{cnt if cnt is not None else "-"}'
++                        + (f' remain={t_end - time.time():.0f}s' if t_end is not None else ''))
++                    run_steps(step['steps'], f'{tag}.{n}.')
++                    if until == 'success' and robot._last_route == 'success':
++                        res = f'until_success iter={n}'
++                        break
++                if until == 'success' and robot._last_route != 'success' and step.get('on_timeout') == 'invalid' \
++                        and not stop_evt.is_set():
++                    raise ScenarioInvalid(f'loop {tag} {res} without success (last={robot._last_route})')
+             elif k == 'route':
+                 seq = robot.next_seq()
+                 side = threading.Thread(target=_route_side_actions,
+@@ -1534,12 +1684,13 @@
+                                         float(step.get('goal_timeout', goal_timeout)),
+                                         lambda n: log(f'[{robot.name}] [OK] {n} (중간 노드 통과)'))
+                 res = f'{r} passed={passed}'
++                robot._last_route = r              # [10-06 D26-G] loop until 용
+                 exp = step.get('expect', 'success')
+                 if exp != 'any' and r != exp:
+                     res += f' UNEXPECTED(expect={exp})'
+                 if r not in ('success', 'op_stop'):
+                     robot.send_reset()
+-                    time.sleep(2.0)
++                    time.sleep(RESEND_DELAY)        # [10-06 Q22]
+             elif k == 'dwell':
+                 sec, dock = float(step['sec']), float(step.get('dock', 0))
+                 t0 = time.time()
+@@ -1565,25 +1716,64 @@
+                 t_end = time.time() + float(step.get('timeout', 300))
+                 who = next((x for x in ALL_ROBOTS if str(x.mid) == str(step['robot'])), None)
+                 res = 'timeout'
++                # [10-06 D26-G] still_sec: 대상이 GB 에 못 오고 그 앞에 서 버리면 (② 2.4·3.0 m 판: 4.2 m 앞 정지) 그 자리에서 진행
++                still_sec = float(step['still_sec']) if 'still_sec' in step else None
++                still_m = float(step.get('still_m', 0.05))
++                after_m = float(step.get('still_after_m', 0.0))
++                origin = anchor = None
++                anchor_t = 0.0
++                moved = after_m <= 0.0
+                 while who is not None and not stop_evt.is_set() and time.time() < t_end:
+                     _st, _pose, _ = who.snap()
+                     if _pose and math.hypot(_pose[0] - float(step['x']), _pose[1] - float(step['y'])) <= float(step.get('r', 0.3)):
+                         res = f'ok ({_pose[0]:.2f},{_pose[1]:.2f})'
+                         break
++                    if still_sec is not None and _pose:
++                        _now = time.time()
++                        if origin is None:
++                            origin = (_pose[0], _pose[1])
++                        if not moved and math.hypot(_pose[0] - origin[0], _pose[1] - origin[1]) >= after_m:
++                            moved = True
++                            anchor = None
++                        if anchor is None or math.hypot(_pose[0] - anchor[0], _pose[1] - anchor[1]) > still_m:
++                            anchor, anchor_t = (_pose[0], _pose[1]), _now
++                        elif moved and _now - anchor_t >= still_sec:
++                            res = (f'ok_still ({_pose[0]:.2f},{_pose[1]:.2f}) still={_now - anchor_t:.1f}s '
++                                   f'to_target={math.hypot(_pose[0] - float(step["x"]), _pose[1] - float(step["y"])):.2f}m')
++                            break
+                     time.sleep(0.1)
++                if res == 'timeout' and step.get('on_timeout') == 'invalid':
++                    raise ScenarioInvalid(f'wait_pose {tag} timeout (robot {step["robot"]})')
+             elif k == 'wait_ready':
+                 # 다른 로봇의 단계 표시(mark)를 기다린다 — 두 대 시나리오의 순서 맞추기
+                 t_end = time.time() + float(step.get('timeout', 900))
+                 while not stop_evt.is_set() and time.time() < t_end and step['name'] not in SCENARIO_MARKS:
+                     time.sleep(0.2)
+                 res = 'ok' if step['name'] in SCENARIO_MARKS else 'timeout'
++                if res == 'timeout' and step.get('on_timeout') == 'invalid' and not stop_evt.is_set():
++                    raise ScenarioInvalid(f'wait_ready {tag} {step["name"]} timeout')
++            elif k == 'pin_wp':
++                # [10-06 D26-G] 다른 로봇의 지금 자리를 waypoint 로 (goal 맞바꿈 ②: r2 의 goal = r1 이 서 있는 자리)
++                who = next((x for x in ALL_ROBOTS if str(x.mid) == str(step['robot'])), None)
++                _pose = who.snap()[1] if who is not None else None
++                if _pose is None or not sane(_pose[0], _pose[1]):
++                    raise ScenarioInvalid(f'pin_wp {tag} robot {step["robot"]} 자세 없음')
++                yaw = float(step['yaw']) if 'yaw' in step else (
++                    math.degrees(_pose[2]) if math.isfinite(_pose[2]) else 0.0)
++                WAYPOINTS[step['name']] = (float(_pose[0]), float(_pose[1]), yaw)
++                _me = robot.snap()[1]
++                gap = math.hypot(_me[0] - _pose[0], _me[1] - _pose[1]) if _me else float('nan')
++                res = f'ok {step["name"]}=({_pose[0]:.2f},{_pose[1]:.2f},{yaw:.0f}) gap={gap:.2f}m'
+             else:
+                 res = 'unknown_step'
+             if k == 'mark':
+                 SCENARIO_MARKS.add(step.get('name', ''))
+             log(f'[OPS] {robot.name} step {tag} {k} end result={res}')
+ 
+-    run_steps(steps, '')
++    try:
++        run_steps(steps, '')
++    except ScenarioInvalid as e:          # [10-06 D26-G] 의도한 상황이 안 만들어졌다 → 이 로봇은 여기서 멈춘다
++        _mark_invalid(robot, str(e))
+     log(f'[OPS] {robot.name} scenario_done')
+ 
+ 
+@@ -1697,7 +1887,7 @@
+             if via:
+                 robot.result['detour'] += 1
+                 log(f'[{robot.name}] [DETOUR] {via} 경유로 노선 재시도 (막힌 구간 회피)')
+-        time.sleep(2.0)
++        time.sleep(RESEND_DELAY)                    # [10-06 Q22]
+ 
+ 
+ def drive_loop(robot, route, loops, start_timeout, goal_timeout, stop_evt):
+@@ -1742,9 +1932,9 @@
+                         robot.result['detour'] += 1
+                         names = [via, goal_name]
+                         log(f'[{robot.name}] [DETOUR] {via} 경유로 {goal_name} 재시도')
+-                    time.sleep(2.0)
++                    time.sleep(RESEND_DELAY)        # [10-06 Q22]
+                     continue
+-                time.sleep(2.0)
++                time.sleep(RESEND_DELAY)
+             prev = goal_name
+             time.sleep(1.0)
+ 
+@@ -1819,10 +2009,25 @@
+                          '주면 --route 대신 이것을 실행한다')
+     ap.add_argument('--reset-first', action='store_true',
+                     help='주행 전에 로봇마다 reset 을 보낸다 (스택은 두고 릴레이만 재기동할 때)')
++    ap.add_argument('--phase-map', choices=('field', 'legacy'), default='legacy',
++                    help='[10-06 D26-G] 이웃 phase 매핑: field = 현장 DrivingControl 흉내 (READY=3 등), legacy = 10-06 이전 relay')
++    ap.add_argument('--abort-phase', type=int, choices=(PH_AUTORECOVERY, PH_ERROR), default=PH_AUTORECOVERY,
++                    help='[10-06 D26-G] field 매핑에서 driving_abort 뒤 phase: 10 = AutoRecovery(bUseReroute=1), 14 = ERROR(bUseReroute=0)')
++    ap.add_argument('--neighbor-info', choices=('field', 'legacy'), default='legacy',
++                    help='[10-06 Q30·Q33] field = AMR 이 올리는 값 그대로 (cross_agent_id·reroute 노드 0, 정지 로봇 경로 없음), legacy = 예전 relay')
++    ap.add_argument('--traj-gap', type=int, default=2,
++                    help='[10-06] field 이웃 경로 표본 간격 nDrivingPathIndexGap (테스트 현장 2)')
++    ap.add_argument('--resend-delay', type=float, default=2.0,
++                    help='[10-06 Q22] abort·시한 실패 뒤 재명령 전 대기 [s] (현장: 1 s 이내)')
+     a = ap.parse_args()
+-    global STUCK_AT_GOAL_SEC, IDLE_ABORT_SEC, FLAG_DIR
++    global STUCK_AT_GOAL_SEC, IDLE_ABORT_SEC, FLAG_DIR, PHASE_MAP, ABORT_PHASE, NEIGHBOR_INFO, RESEND_DELAY, TRAJ_GAP
+     STUCK_AT_GOAL_SEC = a.stuck_at_goal_sec
+     IDLE_ABORT_SEC = a.idle_abort_sec
++    PHASE_MAP = a.phase_map
++    ABORT_PHASE = a.abort_phase
++    log(f'[10-06 D26-G] 이웃 phase 매핑 {PHASE_MAP}' + (f' (abort 뒤 {ABORT_PHASE})' if PHASE_MAP == 'field' else ''))
++    NEIGHBOR_INFO, RESEND_DELAY, TRAJ_GAP = a.neighbor_info, a.resend_delay, max(1, a.traj_gap)
++    log(f'[10-06 Q30·Q22] 이웃 정보 {NEIGHBOR_INFO}, 재명령 대기 {RESEND_DELAY:.1f} s')
+ 
+     with open(a.robots) as f:
+         cfg = json.load(f)

@@ -1,0 +1,5 @@
+# [10-08 pre-field] 3번 Q51 — 장애물 앞 정지 → 관제 pause → resume 즉시 8018, 교착 없음 (fleet yaml 82b76d0a 로 다시) — source op_q45b_obs_then_pause_field_q51, fleet d7b1c7ef/82b76d0a, nav2 9c5f51fd, navmgr f61fdd7e/7c919a44, relay 42006445
+# (PREFIELD_TEST_PLAN_1007.md §2, §0 규칙: #env SIM_BT_THROUGH_POSES·SIM_NAV2_OVERLAY 없음 = amhs nav2_params 그대로, relay FF)
+#env SIM_OPS=1
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_pf_02_q45b 7 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-15.5:3.6:0 -- --wp PE:-5.5:3.6:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/q45_op_pause_at_static_obstacle.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0

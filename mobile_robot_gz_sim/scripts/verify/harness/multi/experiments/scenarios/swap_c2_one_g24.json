@@ -1,0 +1,53 @@
+{
+ "_설명": "[10-06 goal 맞바꿈] ② 한 대만 주행, r2 의 goal G_B 가 r2 앞 2.4 m (r1 이 지날 때 명령)",
+ "robots": {
+  "1": [
+   {
+    "step": "loop",
+    "count": 6,
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "GA"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "step": "wait_pose",
+    "robot": "1",
+    "x": -12.0,
+    "y": 0.4,
+    "r": 0.3,
+    "timeout": 120
+   },
+   {
+    "step": "loop",
+    "count": 6,
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "GB"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ]
+ }
+}

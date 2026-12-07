@@ -1,0 +1,6 @@
+# [10-08 W2-R6] 모서리 뒤 상자 (감속·회전 중, 가려졌다가 보임) + 대조 H1N2 D5. amhs 그대로.
+# 기준 코드: amhs fleet fe840bfb/11621bd6 (v2_enable true), nav2_params 9c5f51fd (obstacle_max_range 3.0), navmgr f61fdd7e, path_validator f0187838/604f8d8e, BT moduler33 b14e209b, relay dd04d27a
+# 기대: 보이는 순간 (모서리 도착·회전 중) PAUSE, 회전 뒤 상자 쪽으로 더 가지 않음. 정지 거리는 가림 때문에 1.8~2.6 m 가 상한.
+#env SIM_OPS=1
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_w2_06_corner 8 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-17.6:1.4:90 -- --wp W_S:-17.60:1.40:90 --wp W_PRE:-17.60:1.90:90 --wp W_NW:-17.60:3.60:90 --wp W_NE:-3.40:3.60:0 --wp W_SE:-3.40:0.40:-90 --wp W_SW:-17.60:0.40:180 --wp T_K2:-6.60:3.60:0 --wp T_K3:-3.40:1.00:-90 --wp T_K1:-17.60:2.30:90 --wp T_H1_m11_3:-11.30:3.60:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/w2_06_corner.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field

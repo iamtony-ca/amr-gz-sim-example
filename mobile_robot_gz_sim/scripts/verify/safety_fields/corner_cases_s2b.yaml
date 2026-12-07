@@ -1,0 +1,113 @@
+# [11-03 corner S2b] 기준선 — 기둥 좌표는 S1 보정 (corner_corner_s1, 6 판) 궤적에서 corner_geom.py place 로 계산 (posts_S1.yaml).
+#   g_nom = 보정 궤적 몸체와 기둥 사이 유클리드 최소 거리 (음수 = 침투). 사용자 현장 사례 = 약 4 cm (gp037 · gp053 이 해당).
+#   OCC = 처음부터 (H1 에서는 코너에 가려 x≈-4.2 에서 보임, 약 1 m), LATE = 로봇 중심이 0.8 m 안일 때 생성,
+#   TIP = 45° 기둥, staging x -7.0 (계획 때 3 m 밖 → global 라이다 층 obstacle_max_range 3.0 로 아직 안 칠해짐), CTRL = 기둥 없음.
+#   지도 0.05 (현장 global costmap 실제값), amhs fleet, roboteq DiffDrive, emu PLC, 참값 위치추정, cap 180.
+- id: S2b_OCC10_gm010
+  staging: [-6.5, 3.6, 0]
+  route: &id001
+  - [-3.0, 4.0, -90]
+  - [-3.4, 1.4, -90]
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+  - {name: P-EXIT, x: -3.6569, y: 2.7, sx: 0.1, sy: 0.1, yaw_deg: 0.0, h: 0.8, appear: start,
+    g_nom: -0.01}
+- id: S2b_OCC10_gp020
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+  - {name: P-EXIT, x: -3.6873, y: 2.7, sx: 0.1, sy: 0.1, yaw_deg: 0.0, h: 0.8, appear: start,
+    g_nom: 0.02}
+- id: S2b_OCC10_gp037
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+  - {name: P-EXIT, x: -3.7041, y: 2.7, sx: 0.1, sy: 0.1, yaw_deg: 0.0, h: 0.8, appear: start,
+    g_nom: 0.0367}
+- id: S2b_OCC10_gp053
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+  - {name: P-EXIT, x: -3.7211, y: 2.7, sx: 0.1, sy: 0.1, yaw_deg: 0.0, h: 0.8, appear: start,
+    g_nom: 0.0533}
+- id: S2b_OCC5_gp020
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 1
+  posts:
+  - {name: P-EXIT, x: -3.6582, y: 2.7, sx: 0.05, sy: 0.05, yaw_deg: 0.0, h: 0.8, appear: start,
+    g_nom: 0.02}
+- id: S2b_OCC5_gp037
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 1
+  posts:
+  - {name: P-EXIT, x: -3.675, y: 2.7, sx: 0.05, sy: 0.05, yaw_deg: 0.0, h: 0.8, appear: start,
+    g_nom: 0.0367}
+- id: S2b_LATE10_gp020
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 1
+  posts:
+  - {name: P-EXIT, x: -3.6873, y: 2.7, sx: 0.1, sy: 0.1, yaw_deg: 0.0, h: 0.8, appear: 'trigger_d:0.8',
+    g_nom: 0.02}
+- id: S2b_LATE10_gp037
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 1
+  posts:
+  - {name: P-EXIT, x: -3.7041, y: 2.7, sx: 0.1, sy: 0.1, yaw_deg: 0.0, h: 0.8, appear: 'trigger_d:0.8',
+    g_nom: 0.0367}
+- id: S2b_LATE10_gp053
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 1
+  posts:
+  - {name: P-EXIT, x: -3.7211, y: 2.7, sx: 0.1, sy: 0.1, yaw_deg: 0.0, h: 0.8, appear: 'trigger_d:0.8',
+    g_nom: 0.0533}
+- id: S2b_TIP10_gm010
+  staging: [-7.0, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+  - {name: P-TIP, x: -3.4517, y: 3.5483, sx: 0.1, sy: 0.1, yaw_deg: 45.0, h: 0.8,
+    appear: start, g_nom: -0.01}
+- id: S2b_TIP10_gp020
+  staging: [-7.0, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+  - {name: P-TIP, x: -3.4883, y: 3.5117, sx: 0.1, sy: 0.1, yaw_deg: 45.0, h: 0.8,
+    appear: start, g_nom: 0.02}
+- id: S2b_CTRL
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 180
+  area: normal
+  repeat: 1
+  posts: []

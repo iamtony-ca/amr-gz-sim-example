@@ -1,0 +1,22 @@
+# [10-05] S8_AB 블록 5 — FIELD 통합 (§3.5). S6.yaml 원문 + K3a 형상
+- id: F1_L008_F
+  obstacles: [{side: L, gap: 0.08, along: 0.0, sx: 1.2, sy: 0.15}]
+  goals: [[1.5, 0, 0], [3.0, 0, 0]]
+  bt: FIELD
+  repeat: 2
+  cap: 150
+- id: F2_L005_UTURN
+  obstacles: [{side: L, gap: 0.05, along: 0.0, sx: 1.2, sy: 0.15}]
+  goals: [[-1.5, 0, 180], [-3.0, 0, 180]]
+  bt: FIELD
+  repeat: 2
+  cap: 150
+- id: F3_DE_F08
+  obstacles:
+  - {side: L, gap: 0.15, along: -0.2, sx: 1.4, sy: 0.15}
+  - {side: R, gap: 0.15, along: -0.2, sx: 1.4, sy: 0.15}
+  - {side: F, gap: 0.08, along: 0.0, sx: 0.15, sy: 1.3}
+  goals: [[-1.5, 0, 180], [-3.0, 0, 180]]
+  bt: FIELD
+  repeat: 2
+  cap: 150

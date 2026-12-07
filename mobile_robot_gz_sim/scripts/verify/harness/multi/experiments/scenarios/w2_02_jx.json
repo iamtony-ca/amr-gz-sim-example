@@ -1,0 +1,207 @@
+{
+ "_설명": "[10-08 W2-R2/R3] 교차로 비우기: 0.6 m 상자 가운데, J 자리 (정상 HIT 자리 = fleet _in_junction 참 — H1V2·H1V3·H2V3·H2V2 교차로 출구, Q45 자리 포함). 바퀴 1 은 모두 D5, 바퀴 2 는 모두 pre. 같은 시나리오를 v2 켬 (op_w2_02) 과 v2 끔 (op_w2_03, amhs_tests/fleet_decision_v2off_1008.yaml = amhs yaml 에 v2_enable 만 false) 으로 돌린다. 1 대, net_grid34 + keepout, 고리 2 바퀴 × 상자 4 개. 분석: experiments/obstacle_stop_report.py <판 폴더> (상자 이름 = <판>_L<바퀴>_<자리>_<가로><크기>_<나타남>). 좋은 동작 = 상자가 센서 거리 (표면 3.0 m) 에 든 뒤 0.7 s 안 HIT·PAUSE, 정지 중심거리 ≥ 2.4 m (0.6 상자).",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "sleep",
+    "sec": 3
+   },
+   {
+    "step": "route",
+    "names": [
+     "W_PRE",
+     "W_NW",
+     "W_NE",
+     "W_SE",
+     "W_SW",
+     "W_S"
+    ],
+    "expect": "any",
+    "start_timeout": 120,
+    "goal_timeout": 420,
+    "box_after_send": [
+     {
+      "op": "add",
+      "name": "j_L1_H1J1_c06_D5",
+      "x": -10.0,
+      "y": 3.6,
+      "size": 0.6,
+      "near_wp": "T_H1_m14_4",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "j_L1_H1J1_c06_D5",
+      "near_wp": "T_H1_m14_4",
+      "delay": 17
+     },
+     {
+      "op": "add",
+      "name": "j_L1_H1J2_c06_D5",
+      "x": -5.0,
+      "y": 3.6,
+      "size": 0.6,
+      "near_wp": "T_H1_m9_4",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "j_L1_H1J2_c06_D5",
+      "near_wp": "T_H1_m9_4",
+      "delay": 17
+     },
+     {
+      "op": "add",
+      "name": "j_L1_H2J1_c06_D5",
+      "x": -10.9,
+      "y": 0.4,
+      "size": 0.6,
+      "near_wp": "T_H2_m6_5",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "j_L1_H2J1_c06_D5",
+      "near_wp": "T_H2_m6_5",
+      "delay": 17
+     },
+     {
+      "op": "add",
+      "name": "j_L1_H2J2_c06_D5",
+      "x": -15.9,
+      "y": 0.4,
+      "size": 0.6,
+      "near_wp": "T_H2_m11_5",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "j_L1_H2J2_c06_D5",
+      "near_wp": "T_H2_m11_5",
+      "delay": 17
+     }
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "j_L1_H1J1_c06_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "j_L1_H1J2_c06_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "j_L1_H2J1_c06_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "j_L1_H2J2_c06_D5"
+   },
+   {
+    "step": "mark",
+    "name": "L1_done"
+   },
+   {
+    "step": "box_add",
+    "name": "j_L2_H1J1_c06_pre",
+    "x": -10.0,
+    "y": 3.6,
+    "size": 0.6
+   },
+   {
+    "step": "box_add",
+    "name": "j_L2_H1J2_c06_pre",
+    "x": -5.0,
+    "y": 3.6,
+    "size": 0.6
+   },
+   {
+    "step": "box_add",
+    "name": "j_L2_H2J1_c06_pre",
+    "x": -10.9,
+    "y": 0.4,
+    "size": 0.6
+   },
+   {
+    "step": "box_add",
+    "name": "j_L2_H2J2_c06_pre",
+    "x": -15.9,
+    "y": 0.4,
+    "size": 0.6
+   },
+   {
+    "step": "route",
+    "names": [
+     "W_PRE",
+     "W_NW",
+     "W_NE",
+     "W_SE",
+     "W_SW",
+     "W_S"
+    ],
+    "expect": "any",
+    "start_timeout": 120,
+    "goal_timeout": 420,
+    "box_after_send": [
+     {
+      "op": "remove",
+      "name": "j_L2_H1J1_c06_pre",
+      "near_wp": "T_H1_m14_4",
+      "delay": 17
+     },
+     {
+      "op": "remove",
+      "name": "j_L2_H1J2_c06_pre",
+      "near_wp": "T_H1_m9_4",
+      "delay": 17
+     },
+     {
+      "op": "remove",
+      "name": "j_L2_H2J1_c06_pre",
+      "near_wp": "T_H2_m6_5",
+      "delay": 17
+     },
+     {
+      "op": "remove",
+      "name": "j_L2_H2J2_c06_pre",
+      "near_wp": "T_H2_m11_5",
+      "delay": 17
+     }
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "j_L2_H1J1_c06_pre"
+   },
+   {
+    "step": "box_remove",
+    "name": "j_L2_H1J2_c06_pre"
+   },
+   {
+    "step": "box_remove",
+    "name": "j_L2_H2J1_c06_pre"
+   },
+   {
+    "step": "box_remove",
+    "name": "j_L2_H2J2_c06_pre"
+   },
+   {
+    "step": "mark",
+    "name": "L2_done"
+   },
+   {
+    "step": "sleep",
+    "sec": 20
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

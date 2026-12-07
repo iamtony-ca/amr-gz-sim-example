@@ -1,0 +1,6 @@
+# [dflt2 11-20, 기준 판] carto 판에서 SIM_CARTO_P2L=1 과 SIM_NAV2_LAUNCH=amhs 가 같이 켜졌을 때 (새 기본 carto 판) 대 둘 다 아닌 판 또는 p2l 만 켠 판.
+#   RUN_INFO 의 carto_p2l 줄과 nav2_launch 줄에 둘 다 field_keys= 토큰이 있다. compare_runs.py run_info_items 는 같은 키의 둘째를 field_keys#2 로 센다.
+#   첫째 (carto_p2l 줄, 현장 키 둘) 는 allow/s9_carto_p2l.txt 가, 둘째 (nav2_launch 줄, 0) 는 이 줄이 받는다. 값은 s9_nav2_launch.txt 의 field_keys=0 과 같다.
+#   근거: isf_scale_n1_d2base_cad_a_carto 대 s9base·s9p2lb·o2dbase carto 에서 실패 1 건 = 이 항목뿐 (docs/history/exec_dflt2/BASELINES.md).
+#   s9_carto_p2l.txt + s9_nav2_launch.txt 와 같이 준다.
+^RUN_INFO\| field_keys#2=0$

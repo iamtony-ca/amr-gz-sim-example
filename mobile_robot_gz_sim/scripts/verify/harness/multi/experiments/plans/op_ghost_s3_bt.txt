@@ -1,0 +1,19 @@
+# [10-11 ghost clear] S3 600x300 m 0.03 (2 억 셀) — 1 대 (서 있음), 40 분. BT recovery 와 같은 요청: ComputePathThroughPoses/RecoveryGridBased1 (moduler33 Maneuver_PlanA). 설명: bigmap_1009/GHOST_CLEAR_TEST.md, CLEAR_TIMING_AUDIT_1011.md
+#   op_ghost_s3 과 같은 모드·지도, 계획 요청만 BT recovery 와 같게. [10-11 06:23 amhs] BT server_timeout 1000 → 지금 BT 는 fast 와 같다 (clear < 1 s), fast@20 = 바꾸기 전 BT.
+#   [10-11 재설계] 첫 판 (op_ghost_s0) 은 11 시행 모두 invalid_no_ghost: 로봇이 상자 옆 (0.71 m) 을 지나며 표시한 칸이, 주차 (5.8 m) 하기 전에
+#     navigation_manager 의 fast_clear (relay 가 구간마다 보내는 새 명령마다) 로 지워졌고 상자가 센서 범위 밖이라 다시 표시되지 않았다.
+#     op_ghost_s3 은 0 시행: 모든 NavigateThroughPoses 가 BT 예외 (Variable not found: cfg_err_no_valid) 로 바로 abort → 로봇이 S 를 못 떠나 주차 dwell 이 안 왔다.
+#   → 잔상을 로봇과 무관하게 만든다: 도구가 /scan_zed_objects_front (global zed_front_object layer, sim 에 진짜 publisher 없음) 에 가짜 LaserScan 을 낸다.
+#     frame ghost_sensor = 도구의 static TF (map 자식, (-10.5, 1.5, 0.3) yaw 90°, block 안쪽). 잔상 (-10.5, 3.6) 0.3 m 정사각형을 채우고,
+#     이어 release scan 이 block 안쪽 sentinel (-10.5, 2.0) 만 칠한다 → 잔상은 char map 에만 남는다 (현장의 잔상과 같은 상태), sentinel 은 release 확인.
+#     stamp = /clock − 30 s (local costmap 은 map→odom 캐시 밖이라 버리고, global 은 static TF 라 받는다).
+#   시나리오 ghost_inject_idle.json: 로봇은 스폰 자리 S (-17.6, 4.0) 에 서 있기만 한다 (잔상까지 7.1 m) → navigation_manager clear·BT 가 없다.
+#     그래도 끼는 clear 는 /rosout 으로 세어 invalid_foreign_clear 로 뺀다. 계획 질의 = (-13.0, 3.6) → (-8.0, 3.6) (잔상을 지나는 H1 직선, use_start true).
+#   결과: <판>/ghost_clear.jsonl, ghost_clear_summary.{json,txt}, ghost_clear_rosout.jsonl, bg1.log. 다시 요약: python3 bigmap_1009/ghost_clear_test.py --summarize <판>/ghost_clear.jsonl
+#   SIM_OPS=1 은 env 를 op_aw1_* 와 같게 두려는 것뿐 (상자는 더 쓰지 않는다).
+#env SIM_OPS=1
+#env AMCL_MAP=@REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml
+#env SIM_NAV2_OVERLAY=@REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/amcl_small_map.yaml
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_ghost_s3_bt 40 v1 @MAPS_BIG@/net_grid34_s3.yaml+@MAPS_BIG@/net_grid34_keepout_s3.yaml world:grid34 - -- --robot 1:-17.6:4.0:0 -- --wp W_NE3:-8.40:3.60:0 --wp W_SE3:-8.40:0.40:-90 --wp G:-10.50:0.40:180 --wp G_PRE:-11.00:0.40:180 --wp W_SW:-17.60:0.40:180 --wp W_NW:-17.60:3.60:90 --wp S:-17.60:4.00:0 --wp S_PRE:-17.10:4.00:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/ghost_inject_idle.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --lane-edge S>S_PRE --lane-edge G>G_PRE --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field
+#bg ROS_DOMAIN_ID=43 python3 @REPO@/mobile_robot_gz_sim/scripts/verify/bigmap_1009/ghost_clear_test.py --run-dir @RUN@ --modes fast@20,fast,fast@20,fast@0 --snaps min --snap-timeout 120 --timeout 2340 --action through_poses --planner-id RecoveryGridBased1

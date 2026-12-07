@@ -1,0 +1,17 @@
+{
+  "names": {
+    "amr_bt_nodes": {
+      "cmake-args": ["-DCMAKE_CXX_FLAGS=-isystem @OPT_DIR@/ref_apt_headers/include"]
+    },
+    "cartographer": {
+      "cmake-args": ["-DProtobuf_INCLUDE_DIR=@OPT_DIR@/protobuf_prefix/usr/include",
+                     "-DProtobuf_LIBRARY=/usr/lib/x86_64-linux-gnu/libprotobuf.so.32",
+                     "-DProtobuf_PROTOC_EXECUTABLE=@OPT_DIR@/protobuf_prefix/bin/protoc"]
+    },
+    "cartographer_ros": {
+      "cmake-args": ["-DProtobuf_INCLUDE_DIR=@OPT_DIR@/protobuf_prefix/usr/include",
+                     "-DProtobuf_LIBRARY=/usr/lib/x86_64-linux-gnu/libprotobuf.so.32",
+                     "-DProtobuf_PROTOC_EXECUTABLE=@OPT_DIR@/protobuf_prefix/bin/protoc"]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# [10-08 pre-field] 17a번 goal 맞바꿈 ③ c3_both_d38 v2 켬 — 안전만, PIBT 경로 연장 현상 관찰 — source op_swap5off_c3_both_d38_r1, fleet d7b1c7ef/82b76d0a, nav2 9c5f51fd, navmgr f61fdd7e/7c919a44, relay 42006445
+# (PREFIELD_TEST_PLAN_1007.md §2, §0 규칙: #env SIM_BT_THROUGH_POSES·SIM_NAV2_OVERLAY 없음 = amhs nav2_params 그대로, relay FF)
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/pfs_18_c3d38_on 8 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-12.4:0.4:0 --robot 2:-8.6:0.4:180 -- --wp P1:-12.400:0.400:0 --wp P2:-8.600:0.400:180 --wp P1b:-13.900:0.400:180 --wp P2b:-7.100:0.400:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/swap2_c3_both_d38.json --stuck-at-goal-sec 90 --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0

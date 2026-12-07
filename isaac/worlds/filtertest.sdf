@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- contact-filter test for the CAD scan band: one static box that ONLY overlaps the band height (z 0.14-0.28):
+     above wheels (top 0.135), casters and the lower contact prism (top 0.10), below the upper prism (from 0.30).
+     A CAD robot driving through it must pass (band filtered from contacts) while its lidars still see it. -->
+<sdf version="1.9">
+  <world name="filtertest">
+    <model name="ground_plane"><static>true</static></model>
+    <model name="band_box">
+      <static>true</static>
+      <pose>1.2 0 0.21 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.3 1.4 0.14</size></box></geometry></collision></link>
+    </model>
+  </world>
+</sdf>

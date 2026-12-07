@@ -1,0 +1,5 @@
+# [10-06 D26-G] 2대 goal 맞바꿈 시험 2판 — ① 둘 다 READY, 중간 goal 맞바꿈 (마지막 goal 은 그 너머 1.5 m), 1.8 m (gen_swap_tests2.py, 교차로 흐름제어 끔, ACS 같은 goal 시간 기반 재전송 480 s·success 까지, 이웃 phase 현장 매핑)
+# [주의] verify/staged_1006/fleet_relay_server.py 를 verify/fleet_relay_server.py 자리에 적용한 뒤에만 돌린다
+#env SIM_BT_THROUGH_POSES=moduler33_wo_agent_layer_replan_in_pause_timeout_pub_goals_rmv_goal_in_recovery_pause_hold_op_pause_gate.xml
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/swap2_c1i_ready_d18 8 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-11.4:0.4:0 --robot 2:-9.6:0.4:180 -- --wp P1:-11.400:0.400:0 --wp P2:-9.600:0.400:180 --wp P1b:-12.900:0.400:180 --wp P2b:-8.100:0.400:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/swap2_c1i_ready_d18.json --stuck-at-goal-sec 90 --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0

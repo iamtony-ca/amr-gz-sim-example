@@ -1,0 +1,51 @@
+# [F29 11-23] SIM_CARTO_TF=field (시뮬레이터 odom TF 끔 + /odom child base_link + carto lua 현장 그대로, delta 없음) 판 대
+#   같은 계획 끔 판 — 허용 구조 차이. 한 줄에 정규식 하나 ("<출처>| <내용>"). code_md5 는 code_md5_allow*.py 가 git 에서 따로 만든다.
+# effective nav2 params·노드 목록·modes 줄·다른 RUN_INFO 토큰은 허용 없음 (같아야 한다).
+# 주의: isaac_args (3.)·Isaac 월드 기동 줄 (5.) 은 A 쪽 값도 걸린다 — 허용된 차이가 A·B 같은 수이고 B 값 = A 값 + ' --no-odom-tf --odom-child-frame base_link'
+#   (dflt2h/tools/summ.py 가 Isaac 짝에서 자동으로 검사, gz 짝에서는 이 두 규칙이 걸리면 FAIL).
+#   gz 만의 규칙 (spawn_robot_md5·phys_urdf_sha256) 은 d2h_carto_tf_field_gz.txt 에 따로 — gz 짝에만 준다 (Isaac 판의 물리 urdf 가 바뀌면 FAIL 로 남는다).
+# 1. RUN_INFO carto_tf 줄 (끔 판에는 없다 — compare_runs 가 shlex 로 따옴표를 뺀 key=value 토큰으로 쪼갠다. gz spawn_robot_md5 는 _gz 파일)
+^RUN_INFO\| carto_tf=field$
+^RUN_INFO\| sim_odom_tf=off$
+^RUN_INFO\| odom_child=base_link$
+^RUN_INFO\| carto_delta=none$
+^RUN_INFO\| field_published_frame=base_link$
+^RUN_INFO\| field_provide_odom_frame=true$
+# 2. RUN_INFO localization 줄: lua_sha (base3 a11df84b76ec4210 = 현장 lua + sim delta + win1 / field 385185867171d5a7 = 현장 lua + 표식 + win1), delta_sha
+^RUN_INFO\| lua_sha=(a11df84b76ec4210|385185867171d5a7)$
+^RUN_INFO\| delta_sha=(6006ec60e72fa185|-)$
+# 3. RUN_INFO isaac_args 의 나머지 토큰 (s5b_odom2d_on.txt 와 같은 꼴 — '=' 없는 토큰이 '.+' 항목이 된다)
+^RUN_INFO\| \.\+ .*--map-offset
+# 4. PREFLIGHT env 줄 (켬 판만 — 끔이면 launch_multi 가 unset 해서 줄이 없다)
+^PREFLIGHT\| INFO env SIM_CARTO_TF=field$
+# 5. launch.log: [F29] 줄, Isaac 월드 기동 줄 (인자), cartographer lua 결과 줄 (lua_sha·delta_sha), 감사 요약 줄 (선언된 차이 로봇마다 +1)
+^launch\.log\| \[<T>\] \[F29\] SIM_CARTO_TF=field: 시뮬레이터 odom TF 끔, /odom child base_link, carto lua 현장 그대로 \(delta 없음\)$
+^launch\.log\| \[<T>\] Isaac 월드 기동 \(
+^launch\.log\| \[<T>\] cartographer lua: RESULT PASS lua_base=amhs lua_sha=(a11df84b76ec4210|385185867171d5a7) base_sha=[0-9a-f]{16} delta_sha=(6006ec60e72fa185|-) hold=\S+$
+^launch\.log\| \[<T>\] amhs 기준 effective 비교 통과 \(\d+ 선언된 차이\)$
+# 6. AMHS_DEVIATION: 로봇마다 DELTA 2 줄이 빠지고 (끔 판에만) DECL 한 줄이 생긴다
+^AMHS_DEVIATION\.txt\| DELTA effective_r\d+/cartographer_effective\.lua options\.published_frame: amhs="base_link" sim="odom"$
+^AMHS_DEVIATION\.txt\| DELTA effective_r\d+/cartographer_effective\.lua options\.provide_odom_frame: amhs=true sim=false$
+^AMHS_DEVIATION\.txt\| DECL  effective_r\d+/cartographer_effective\.lua delta=none \(SIM_CARTO_TF=field\): published_frame="base_link" provide_odom_frame=true = 현장 값; 시뮬레이터 odom TF 끔, /odom child base_link$
+# 7. effective lua 의 삽입 블록 줄 (끔 = sim delta 표식·주석 4 줄·두 문장 / 켬 = delta none 표식) 과 meta.json 의 delta 줄만 (base·extras sha 줄은 같아야 한다)
+^effective_r\d+/cartographer_effective\.lua\| -- ===== \[sim delta\] amhs_overrides/cartographer/localization_sim\.delta\.lua sha256=6006ec60e72fa185 =====$
+^effective_r\d+/cartographer_effective\.lua\| -- ===== \[sim delta\] delta none \(SIM_CARTO_TF=field: 현장 published_frame/provide_odom_frame\) =====$
+^effective_r\d+/cartographer_effective\.lua\| -- \[sim delta\] 현장 cartographer_localization\.lua 에 sim 만 덧붙인다
+^effective_r\d+/cartographer_effective\.lua\| -- scripts/carto_lua\.py 가 현장 lua 의 마지막 `return options` 앞에 이 파일을 넣는다
+^effective_r\d+/cartographer_effective\.lua\| -- sim 은 시뮬레이터 \(gz DiffDrive / Isaac\) 가 odom->base_footprint TF 를 낸다
+^effective_r\d+/cartographer_effective\.lua\| -- 문장은 정확히 2 개여야 한다 \(carto_lua\.py check_delta\)
+^effective_r\d+/cartographer_effective\.lua\| options\.published_frame = "odom"$
+^effective_r\d+/cartographer_effective\.lua\| options\.provide_odom_frame = false$
+^effective_r\d+/cartographer_effective\.meta\.json\|  "delta": \{$
+^effective_r\d+/cartographer_effective\.meta\.json\|  "delta": null,$
+^effective_r\d+/cartographer_effective\.meta\.json\|   "path": "\S+/mobile_robot_gz_sim/amhs_overrides/cartographer/localization_sim\.delta\.lua",$
+^effective_r\d+/cartographer_effective\.meta\.json\|   "rel": "amhs_overrides/cartographer/localization_sim\.delta\.lua",$
+^effective_r\d+/cartographer_effective\.meta\.json\|   "sha256": "6006ec60e72fa1853015a421d9effeffefd762e3fcf9960d63c3e0ceeeef54cb"$
+^effective_r\d+/cartographer_effective\.meta\.json\|  "effective_sha256": "(a11df84b76ec4210|385185867171d5a7)[0-9a-f]{48}",$
+^effective_r\d+/cartographer_effective\.meta\.json\|  "written": "\S+",?$
+^effective_r\d+/cartographer_effective\.meta\.json\|  "delta_mode": "none",$
+^effective_r\d+/cartographer_effective\.meta\.json\|  "field_tf": \{$
+^effective_r\d+/cartographer_effective\.meta\.json\|   "published_frame": "\\"base_link\\"",$
+^effective_r\d+/cartographer_effective\.meta\.json\|   "provide_odom_frame": "true"$
+^effective_r\d+/cartographer_effective\.meta\.json\|  \},?$
+# 8. (gz 만의 규칙은 d2h_carto_tf_field_gz.txt — 이 파일만 주는 Isaac 짝에서는 물리 urdf sha·spawn_robot_md5 차이가 FAIL)

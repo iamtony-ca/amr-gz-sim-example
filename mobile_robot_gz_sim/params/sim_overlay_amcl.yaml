@@ -1,0 +1,70 @@
+# =====================================================================
+# sim_overlay_amcl.yaml — AMCL 트랙 전용 추가 오버레이
+#
+# sim 은 두 트랙으로 돌린다:
+#   1) cartographer 트랙 (기본, 현장과 동일)
+#        현장 nav2_params.yaml + params/sim_overlay.yaml       <- 이 파일 안 씀
+#   2) amcl 트랙 (sim 전용)
+#        현장 nav2_params.yaml + params/sim_overlay.yaml + 이 파일
+#
+# 현장은 cartographer pure-localization 을 쓰므로 현장 nav2_params.yaml 에는
+# amcl 섹션 자체가 없다(현장에 AMCL 이 없으니 당연하다). 그래서 amcl 트랙에만
+# 필요한 값을 여기에 따로 둔다. cartographer 트랙은 이 파일을 읽지 않으므로,
+# 그 트랙의 현장 대비 차이는 sim_overlay.yaml 에 적힌 것뿐이다.
+#
+# amcl 파라미터가 하나도 없으면 set_initial_pose 기본값이 false 라
+# map->odom 이 영영 안 나오고, global_costmap 이 "map" 프레임을 기다리다
+# planner_server 활성화에 실패한다("Failed to activate global_costmap because
+# transform from base_link to map did not become available").
+#
+# 아래 값들은 gz sim 라이다 특성에 맞춰 튜닝된 것으로 현장에 대응되는 값이 없다.
+# initial_pose 는 로봇 스폰 위치(field_stack x_pose·y_pose·yaw / spawn_robot)와
+# 일치해야 한다.
+# =====================================================================
+
+overrides:
+  amcl:
+    ros__parameters:
+      alpha1: 0.4
+      alpha2: 0.4
+      alpha3: 0.4
+      alpha4: 0.4
+      alpha5: 0.1
+      base_frame_id: base_link
+      beam_skip_distance: 0.5
+      beam_skip_error_threshold: 0.9
+      beam_skip_threshold: 0.3
+      do_beamskip: false
+      global_frame_id: map
+      initial_pose:
+        x: 5.86
+        y: 0.17
+        yaw: 0.0
+        z: 0.0
+      lambda_short: 0.1
+      laser_likelihood_max_dist: 2.0
+      laser_max_range: 20.0
+      laser_min_range: -1.0
+      laser_model_type: likelihood_field
+      max_beams: 360
+      max_particles: 5000
+      min_particles: 2000
+      odom_frame_id: odom
+      pf_err: 0.05
+      pf_z: 0.99
+      recovery_alpha_fast: 0.0
+      recovery_alpha_slow: 0.0
+      resample_interval: 1
+      robot_model_type: nav2_amcl::DifferentialMotionModel
+      save_pose_rate: 0.5
+      scan_topic: scan
+      set_initial_pose: true
+      sigma_hit: 0.1
+      tf_broadcast: true
+      transform_tolerance: 1.0
+      update_min_a: 0.05
+      update_min_d: 0.05
+      z_hit: 0.9
+      z_max: 0.05
+      z_rand: 0.1
+      z_short: 0.05

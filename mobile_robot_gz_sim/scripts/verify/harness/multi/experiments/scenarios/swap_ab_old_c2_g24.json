@@ -1,0 +1,53 @@
+{
+ "_설명": "[10-06 goal 맞바꿈] [A/B 예전 감속 대기 0.9/1.2] ② 2.4 m",
+ "robots": {
+  "1": [
+   {
+    "step": "loop",
+    "count": 6,
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "GA"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "step": "wait_pose",
+    "robot": "1",
+    "x": -12.0,
+    "y": 0.4,
+    "r": 0.3,
+    "timeout": 120
+   },
+   {
+    "step": "loop",
+    "count": 6,
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "GB"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ]
+ }
+}

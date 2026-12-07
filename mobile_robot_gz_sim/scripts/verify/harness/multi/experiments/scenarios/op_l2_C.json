@@ -1,0 +1,77 @@
+{
+ "_설명": "[L2 S5+S6] READY(첫 목표 점유) 대기 중 관제 pause → 상자 치움 → pause 로 출발 → resume. 주행 중 관제 STOP 뒤 2 s 만에 새 명령",
+ "robots": {
+  "1": [
+   {
+    "step": "box_add",
+    "name": "g1",
+    "x": -17.6,
+    "y": 2.0,
+    "size": 0.5
+   },
+   {
+    "step": "sleep",
+    "sec": 5
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "start_timeout": 300,
+    "pause_after_send": 10,
+    "pause_dur": 60,
+    "box_remove_after_send": [
+     "g1",
+     40
+    ]
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "stop_after": 10,
+    "expect": "op_stop"
+   },
+   {
+    "step": "sleep",
+    "sec": 2
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

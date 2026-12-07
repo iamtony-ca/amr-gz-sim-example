@@ -1,0 +1,9 @@
+# [10-08 W2 PV-PIP A/B] A = 현재 amhs path_validator (f0187838, bin 9b2ad172, 분모 std::max(1e-12, yj-yi) 버그 그대로) + global costmap probe.
+#   짝: op_w2_02_jx_on_pvB (같은 시나리오, PV_OVERLAY 로 고친 validator). 차이는 PV_OVERLAY 한 줄뿐.
+# [10-08 W2-R2] 교차로 안에서 상자를 잡는 자리 (J) — v2 켬 (amhs 그대로). 원인 후보 2 (교차로 비우기 0.2 m/s, 최대 10 s) 와 3 (교차로 출구 M-6).
+# 기준 코드: amhs fleet fe840bfb/11621bd6 (v2_enable true), nav2_params 9c5f51fd (obstacle_max_range 3.0), navmgr f61fdd7e, path_validator f0187838/604f8d8e, BT moduler33 b14e209b, relay dd04d27a
+# 기대 (설계상): HIT ≈ 2.9 m 뒤 [V2 junction] 비우기로 정지가 교차로 출구까지 밀림 (0.5~2.0 m 더). op_w2_03 과 짝으로 비교.
+#env SIM_OPS=1
+#env GCM_PROBE=1
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_w2_02_jx_on_pvA 8 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-17.6:1.4:90 -- --wp W_S:-17.60:1.40:90 --wp W_PRE:-17.60:1.90:90 --wp W_NW:-17.60:3.60:90 --wp W_NE:-3.40:3.60:0 --wp W_SE:-3.40:0.40:-90 --wp W_SW:-17.60:0.40:180 --wp T_H1_m14_4:-14.40:3.60:0 --wp T_H1_m9_4:-9.40:3.60:0 --wp T_H2_m6_5:-6.50:0.40:180 --wp T_H2_m11_5:-11.50:0.40:180 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/w2_02_jx.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field

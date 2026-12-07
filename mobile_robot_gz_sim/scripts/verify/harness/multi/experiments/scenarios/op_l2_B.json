@@ -1,0 +1,43 @@
+{
+ "_설명": "[L2 S3+S4] 주행 중 관제 pause 360 s, 540 s(>nav_stuck 480 s)",
+ "robots": {
+  "1": [
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "pause_after": 15,
+    "pause_dur": 360
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "pause_after": 15,
+    "pause_dur": 540
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

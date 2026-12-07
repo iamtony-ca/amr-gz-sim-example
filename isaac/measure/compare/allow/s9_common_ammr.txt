@@ -1,0 +1,15 @@
+# [S9 항목 1, 11-20] common_ammr = 현장 default + delta (c1) 뒤 판 대 c1 전 판 — 허용 구조 차이. 한 줄에 정규식 하나 ("<출처>| <내용>").
+# 근거: docs/history/exec_s9/S9_DESIGN.md 1.3절, ITEM1.md. r*/common_ammr.yaml 은 데이터가 같아야 한다 (compare_runs 가 yaml 을 키로 펴서 머리 주석은 안 본다).
+# code_md5 (field_stack.launch.py) 는 code_md5_allow*.py 가 git 에서 따로 만든다. effective_*·노드 목록·modes·isaac_args 는 허용 없음 (같아야 한다).
+# 1. RUN_INFO common_ammr 줄 (c1 전 판에는 없다 — compare_runs 가 key=value 토큰으로 쪼갠다)
+^RUN_INFO\| common_ammr\.src=compose$
+^RUN_INFO\| common_ammr\.base=common_ammr_default\.yaml$
+^RUN_INFO\| common_ammr\.base_sha=[0-9a-f]{16}$
+^RUN_INFO\| common_ammr\.base_at_write=same$
+^RUN_INFO\| common_ammr\.delta=amhs_overrides/common_ammr/robots_sim\.yaml$
+^RUN_INFO\| common_ammr\.delta_sha=[0-9a-f]{16}$
+^RUN_INFO\| common_ammr\.out_sha=43ce4e591688269d$
+^RUN_INFO\| common_ammr\.site=same$
+^RUN_INFO\| common_ammr\.keys=18$
+# 2. AMHS_DEVIATION 로봇마다 DELTA 한 줄 (예전 감사는 로봇 등록을 보지 않았다)
+^AMHS_DEVIATION\.txt\| DELTA r\d+/common_ammr\.yaml robots_sim: base=common_ammr_default\.yaml keys=18 \(robot_ids 11→22, \+AMMR_2P_TRAY7\.\.20, -robot_001,robot_002,warehouse_bot_A\) delta_sha=[0-9a-f]{16} base_at_write=same site=same$

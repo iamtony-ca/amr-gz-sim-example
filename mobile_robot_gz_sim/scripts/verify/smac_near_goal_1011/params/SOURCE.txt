@@ -1,0 +1,4 @@
+src=~/volume/work/v2_ws/src/amhs/software/navigation/amr_navigation2/amr_bringup/params/nav2_params.yaml
+md5=a10462331a390a54e011d4f2dd700bad
+removed_global_costmap_layers=['nvblox_layer', 'zed_front_object', 'zed_front_layer', 'zed_rear_layer', 'zed_right_layer', 'zed_left_layer', 'denoise_layer', 'obstacle_layer', 'agent_layer', 'fast_clear', 'diff_publisher']
+removed_static_costmap_layers=[]

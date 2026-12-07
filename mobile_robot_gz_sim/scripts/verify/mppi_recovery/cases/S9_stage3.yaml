@@ -1,0 +1,21 @@
+# [10-06] S9 — fleet V2 recovery 3단계 (recovery_planner_b = RecoveryGridBased2Plain) 발동 확인. 현장 BT 전체 + amhs fleet (v2 켬)
+#   3단계 조건: BT 오류 ≥4 / 12 s + 0.3 m 안 ≥12 s 무진전, 단계마다 cooldown 25 s → 막힘이 약 60 s 넘게 이어져야 한다.
+#   S7/S6 (v2 끔) 원자료로 이 조건을 70 s 넘게 채운 형상만 골랐다.
+- id: ST3_F010_box_F          # 노선 막힘 (앞 상자 10 cm) — 경로 자체가 없음
+  obstacles: [{side: F, gap: 0.10, along: 0.0, sx: 0.3, sy: 0.3}]
+  goals: [[1.5, 0, 0], [3.0, 0, 0]]
+  bt: FIELD
+  repeat: 2
+  cap: 180
+- id: ST3_B015_UTURN          # 노선 막힘 (뒤 상자 15 cm, 돌아서 가야 함)
+  obstacles: [{side: B, gap: 0.15, along: 0.0, sx: 0.3, sy: 0.3}]
+  goals: [[-1.5, 0, 180], [-3.0, 0, 180]]
+  bt: FIELD
+  repeat: 2
+  cap: 180
+- id: ST3_L003_F              # 옆 3 cm (D18) — 경로는 있으나 출발 footprint 가 LETHAL
+  obstacles: [{side: L, gap: 0.03, along: 0.0, sx: 1.2, sy: 0.15}]
+  goals: [[1.5, 0, 0], [3.0, 0, 0]]
+  bt: FIELD
+  repeat: 2
+  cap: 180

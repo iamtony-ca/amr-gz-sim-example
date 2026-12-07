@@ -1,0 +1,277 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "mobile_robot"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "mobile_robot"
+{
+    over "Geometry"
+    {
+        over "base_footprint"
+        {
+            over "base_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [1.050832913, 2.344165729, 2.7483322339999994, 0, 0, 0]
+                bool newton:selfCollisionEnabled = 0
+                point3f physics:centerOfMass = (-0.012354, 0, 0.15)
+                float3 physics:diagonalInertia = (1.0508329, 2.3441658, 2.7483323)
+                float physics:mass = 97
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                over "front_laser_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.009708329449999999, 0.0097601627626, 0.0080601634426, 0, 0, 0]
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.008060164, 0.009708329, 0.009760163)
+                    float physics:mass = 2
+                    quatf physics:principalAxes = (-0.5, 0.5, 0.5, 0.5)
+                }
+
+                over "back_laser_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.009708329449999999, 0.0097601627626, 0.0080601634426, 0, 0, 0]
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.008060164, 0.009708329, 0.009760163)
+                    float physics:mass = 2
+                    quatf physics:principalAxes = (-0.5, 0.5, 0.5, 0.5)
+                }
+
+                over "left_wheel_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0019265825627000003, 0.0036125000000000007, 0.0019265825627000003, 0, 0, -3.743488713014998e-19]
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.0019265825, 0.0019265825, 0.0036125)
+                    float physics:mass = 1
+                    quatf physics:principalAxes = (0.70710677, 0.70710677, 0, 0)
+
+                    over "cylinder_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "right_wheel_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0019265825627000003, 0.0036125000000000007, 0.0019265825627000003, 0, 0, -3.743488713014998e-19]
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.0019265825, 0.0019265825, 0.0036125)
+                    float physics:mass = 1
+                    quatf physics:principalAxes = (0.70710677, 0.70710677, 0, 0)
+
+                    over "cylinder_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "fl_caster_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0002, 0.0002, 0.0002, 0, 0, 0]
+                    float3 physics:diagonalInertia = (0.0002, 0.0002, 0.0002)
+                    float physics:mass = 0.5
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "sphere_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "fr_caster_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0002, 0.0002, 0.0002, 0, 0, 0]
+                    float3 physics:diagonalInertia = (0.0002, 0.0002, 0.0002)
+                    float physics:mass = 0.5
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "sphere_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "bl_caster_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0002, 0.0002, 0.0002, 0, 0, 0]
+                    float3 physics:diagonalInertia = (0.0002, 0.0002, 0.0002)
+                    float physics:mass = 0.5
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "sphere_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "br_caster_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0002, 0.0002, 0.0002, 0, 0, 0]
+                    float3 physics:diagonalInertia = (0.0002, 0.0002, 0.0002)
+                    float physics:mass = 0.5
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+
+                    over "sphere_1" (
+                        prepend apiSchemas = ["NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+                }
+
+                over "box_1" (
+                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "left_wheel_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 174.53293
+            float drive:angular:physics:maxForce = 250
+            float drive:angular:physics:stiffness = 0
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 1145.9156
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </mobile_robot/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </mobile_robot/Geometry/base_footprint/base_link/left_wheel_link>
+            point3f physics:localPos0 = (0, 0.222604, 0.085)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            custom float urdf:limit:effort = 250
+        }
+
+        def PhysicsRevoluteJoint "right_wheel_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 174.53293
+            float drive:angular:physics:maxForce = 250
+            float drive:angular:physics:stiffness = 0
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 1145.9156
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </mobile_robot/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </mobile_robot/Geometry/base_footprint/base_link/right_wheel_link>
+            point3f physics:localPos0 = (0, -0.222604, 0.085)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            custom float urdf:limit:effort = 250
+        }
+
+        def PhysicsFixedJoint "base_link_to_front_laser_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </mobile_robot/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </mobile_robot/Geometry/base_footprint/base_link/front_laser_link>
+            point3f physics:localPos0 = (0.218, -0.218, 0.19)
+            point3f physics:localPos1 = (6.5687183e-16, -1.7763568e-15, 1.7763568e-15)
+            quatf physics:localRot0 = (6.123234e-17, 0.9238795, -0.38268343, -2.1851026e-17)
+            quatf physics:localRot1 = (0.042378757, 0.021189379, 0.7063126, -0.7063126)
+        }
+
+        def PhysicsFixedJoint "base_link_to_back_laser_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </mobile_robot/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </mobile_robot/Geometry/base_footprint/base_link/back_laser_link>
+            point3f physics:localPos0 = (-0.218, 0.218, 0.19)
+            point3f physics:localPos1 = (-3.0478273e-16, -8.881784e-16, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0.38268343, 0.9238795, 5.924551e-17)
+            quatf physics:localRot1 = (0.042378757, 0.021189379, 0.7063126, -0.7063126)
+        }
+
+        def PhysicsFixedJoint "fl_caster_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </mobile_robot/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </mobile_robot/Geometry/base_footprint/base_link/fl_caster_link>
+            point3f physics:localPos0 = (0.21, 0.21, 0.05)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "fr_caster_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </mobile_robot/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </mobile_robot/Geometry/base_footprint/base_link/fr_caster_link>
+            point3f physics:localPos0 = (0.21, -0.21, 0.05)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "bl_caster_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </mobile_robot/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </mobile_robot/Geometry/base_footprint/base_link/bl_caster_link>
+            point3f physics:localPos0 = (-0.21, 0.21, 0.05)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "br_caster_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </mobile_robot/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </mobile_robot/Geometry/base_footprint/base_link/br_caster_link>
+            point3f physics:localPos0 = (-0.21, -0.21, 0.05)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+

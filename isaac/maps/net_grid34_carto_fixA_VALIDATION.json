@@ -1,0 +1,40 @@
+{
+ "ref": "/isaac-sim/volume/work/v2_ws/src/amr-gz-sim-example/mobile_robot_gz_sim/maps/net_grid34.yaml",
+ "test": "/isaac-sim/volume/work/v2_ws/src/amr_sim_private/history/measure_layout/dflt2h/mapfix/render_A.yaml",
+ "n_test_occ": 3078,
+ "n_ref_occ": 7812,
+ "n_ref_face": 2336,
+ "note": "dt = distance to ref wall-face cells (occupied & touching free); iou on full occupied cells",
+ "as_is": {
+  "mean_dt_m": 0.014265610581128208,
+  "median_dt_m": 0.009152000000000273,
+  "p95_dt_m": 0.05075999999999965,
+  "frac_within_1cell": 0.9460688758934372,
+  "iou_strict": 0.2742803650830798,
+  "precision_1cell": 1.0,
+  "recall_1cell": 0.5952380952380952
+ },
+ "T_corr": {
+  "yaw": 0.0,
+  "yaw_deg": 0.0,
+  "tx": -0.009000000000000001,
+  "ty": 0.001
+ },
+ "best": {
+  "mean_dt_m": 0.012518221134079105,
+  "median_dt_m": 0.00024000000000086176,
+  "p95_dt_m": 0.050239999999999445,
+  "frac_within_1cell": 1.0,
+  "iou_strict": 0.2742803650830798,
+  "precision_1cell": 1.0,
+  "recall_1cell": 0.5952380952380952
+ },
+ "test_grid_phase_m": [
+  0.009152000000000271,
+  -0.0007599999999998275
+ ],
+ "T_corr_minus_phase_cells": [
+  0.003,
+  0.005
+ ]
+}

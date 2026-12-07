@@ -1,0 +1,28 @@
+<!--
+  moduler30 이 FollowShort 에 새로 씌운 <Timeout> 데코레이터의 "배선" 만 확인하는 트리.
+
+  검증하려는 주장 (moduler30 주석):
+    "Timeout 은 자식을 halt 하므로 FollowPath 액션에 cancel 이 전달되어
+     controller_server 가 로봇을 정지시킨다."
+
+  방법: 충분히 먼 목표까지 경로를 만든 뒤 FollowPath 를 Timeout(3초)로 감싼다.
+  3초면 절대 도착하지 못하므로 Timeout 이 반드시 만료된다. 이때
+    - FollowPath 가 halt 되어 로봇이 멈추는가 (cmd_vel -> 0)
+    - 트리가 FAILURE 로 끝나 액션이 ABORTED 로 반환되는가
+  를 본다. msec 만 3000 으로 줄였을 뿐 구조는 moduler30 과 같다.
+
+  주의: sim 전용 검증 자산이다. 현장 트리가 아니다.
+-->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="TimeoutWiringSeq">
+      <ComputePathThroughPoses name="ComputeFar" goals="{goals}" path="{path}"
+            planner_id="GridBased" error_code_id="{compute_path_error_code}" />
+      <Timeout msec="3000" name="FollowTimeout3s">
+        <FollowPath name="FollowLong" path="{path}" controller_id="FollowPath"
+              goal_checker_id="relaxed_goal_checker" progress_checker_id="progress_checker"
+              error_code_id="{follow_path_error_code}" />
+      </Timeout>
+    </Sequence>
+  </BehaviorTree>
+</root>

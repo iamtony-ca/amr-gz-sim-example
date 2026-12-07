@@ -1,0 +1,95 @@
+{
+ "_설명": "[L3 S10+S13 재설계 2] op_l3_A 에서는 격자 지도라 B(r1)가 V2→H2→V3 으로 A 를 돌아갔다(fleet 'blocker stopped, I have priority → go around'). 그래서 우회로를 상자로 막는다: V2 남쪽(-13.0, 2.3) 1.2 m 상자는 처음부터 두고, B 가 r1_H1E 를 지나고 3 s 뒤 B 뒤(-16.4, 4.0)에 1.2 m 상자를 놓는다 → B 는 A 앞에 갇힌다. A(r2) 가 H1 가운데(-10.5, 4.0)에 dwell 600 s(도킹 400 s). B 대기 20 s 째 관제 pause 300 s → 해제. 기대: A 변위·기동 0(밀어내기 포함), B 관제 pause 동안 변위·fleet 개입 0, 해제 순간 한꺼번에 STOP·replan·goal 제거 0. A 는 dwell 뒤 서쪽(B·상자 쪽)이 아니라 V3 남쪽 r2_V3S(-8.4, 1.5)로 빠진다",
+ "robots": {
+  "2": [
+   {
+    "step": "route",
+    "names": [
+     "r2_park"
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "A_parked"
+   },
+   {
+    "step": "dwell",
+    "sec": 600,
+    "dock": 400
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V3S"
+    ],
+    "expect": "any"
+   },
+   {
+    "step": "mark",
+    "name": "A_done"
+   }
+  ],
+  "1": [
+   {
+    "step": "box_add",
+    "name": "v2block",
+    "x": -13.0,
+    "y": 2.3,
+    "size": 1.2
+   },
+   {
+    "step": "wait_ready",
+    "name": "A_parked",
+    "timeout": 300
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "expect": "any",
+    "goal_timeout": 1200,
+    "pause_on_fleet_pause": {
+     "after": 20,
+     "dur": 300
+    },
+    "box_after_send": [
+     {
+      "op": "add",
+      "name": "behind",
+      "x": -16.4,
+      "y": 4.0,
+      "size": 1.2,
+      "near_wp": "r1_H1E",
+      "delay": 3
+     }
+    ]
+   },
+   {
+    "step": "wait_ready",
+    "name": "A_done",
+    "timeout": 1200
+   },
+   {
+    "step": "box_remove",
+    "name": "behind"
+   },
+   {
+    "step": "box_remove",
+    "name": "v2block"
+   },
+   {
+    "step": "mark",
+    "name": "B_done"
+   }
+  ]
+ }
+}

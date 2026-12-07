@@ -1,0 +1,215 @@
+{
+ "_설명": "[10-08 W2-R4] 가로 위치·크기: 모두 D5 (센서 밖에서 생김), N 자리. c04 = 0.4 가운데, w03 = 0.3 벽 쪽 가장자리 (벽에서 2 cm, 차체와 ~0.13 m 겹침 — op_l2_D graze 와 같은 꼴), o04/o06 = 0.4/0.6 열린 쪽 (keepout 쪽) 가장자리 (차체와 0.10/0.12 m 겹침). 바퀴 1: H1N1 c04, H1N2 w03, H2N1 o04, H2N2 o06 / 바퀴 2: H1N1 o06, H1N2 o04, H2N1 w03, H2N2 c04. 1 대, net_grid34 + keepout, 고리 2 바퀴 × 상자 4 개. 분석: experiments/obstacle_stop_report.py <판 폴더> (상자 이름 = <판>_L<바퀴>_<자리>_<가로><크기>_<나타남>). 좋은 동작 = 상자가 센서 거리 (표면 3.0 m) 에 든 뒤 0.7 s 안 HIT·PAUSE, 정지 중심거리 ≥ 2.4 m (0.6 상자).",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "sleep",
+    "sec": 3
+   },
+   {
+    "step": "route",
+    "names": [
+     "W_PRE",
+     "W_NW",
+     "W_NE",
+     "W_SE",
+     "W_SW",
+     "W_S"
+    ],
+    "expect": "any",
+    "start_timeout": 120,
+    "goal_timeout": 420,
+    "box_after_send": [
+     {
+      "op": "add",
+      "name": "l_L1_H1N1_c04_D5",
+      "x": -11.8,
+      "y": 3.6,
+      "size": 0.4,
+      "near_wp": "T_H1_m16_2",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "l_L1_H1N1_c04_D5",
+      "near_wp": "T_H1_m16_2",
+      "delay": 14
+     },
+     {
+      "op": "add",
+      "name": "l_L1_H1N2_w03_D5",
+      "x": -6.9,
+      "y": 3.27,
+      "size": 0.3,
+      "near_wp": "T_H1_m11_3",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "l_L1_H1N2_w03_D5",
+      "near_wp": "T_H1_m11_3",
+      "delay": 14
+     },
+     {
+      "op": "add",
+      "name": "l_L1_H2N1_o04_D5",
+      "x": -9.6,
+      "y": -0.015,
+      "size": 0.4,
+      "near_wp": "T_H2_m5_2",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "l_L1_H2N1_o04_D5",
+      "near_wp": "T_H2_m5_2",
+      "delay": 14
+     },
+     {
+      "op": "add",
+      "name": "l_L1_H2N2_o06_D5",
+      "x": -14.6,
+      "y": -0.095,
+      "size": 0.6,
+      "near_wp": "T_H2_m10_2",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "l_L1_H2N2_o06_D5",
+      "near_wp": "T_H2_m10_2",
+      "delay": 14
+     }
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "l_L1_H1N1_c04_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "l_L1_H1N2_w03_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "l_L1_H2N1_o04_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "l_L1_H2N2_o06_D5"
+   },
+   {
+    "step": "mark",
+    "name": "L1_done"
+   },
+   {
+    "step": "route",
+    "names": [
+     "W_PRE",
+     "W_NW",
+     "W_NE",
+     "W_SE",
+     "W_SW",
+     "W_S"
+    ],
+    "expect": "any",
+    "start_timeout": 120,
+    "goal_timeout": 420,
+    "box_after_send": [
+     {
+      "op": "add",
+      "name": "l_L2_H1N1_o06_D5",
+      "x": -11.8,
+      "y": 4.095,
+      "size": 0.6,
+      "near_wp": "T_H1_m16_2",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "l_L2_H1N1_o06_D5",
+      "near_wp": "T_H1_m16_2",
+      "delay": 14
+     },
+     {
+      "op": "add",
+      "name": "l_L2_H1N2_o04_D5",
+      "x": -6.9,
+      "y": 4.015,
+      "size": 0.4,
+      "near_wp": "T_H1_m11_3",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "l_L2_H1N2_o04_D5",
+      "near_wp": "T_H1_m11_3",
+      "delay": 14
+     },
+     {
+      "op": "add",
+      "name": "l_L2_H2N1_w03_D5",
+      "x": -9.6,
+      "y": 0.73,
+      "size": 0.3,
+      "near_wp": "T_H2_m5_2",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "l_L2_H2N1_w03_D5",
+      "near_wp": "T_H2_m5_2",
+      "delay": 14
+     },
+     {
+      "op": "add",
+      "name": "l_L2_H2N2_c04_D5",
+      "x": -14.6,
+      "y": 0.4,
+      "size": 0.4,
+      "near_wp": "T_H2_m10_2",
+      "delay": 0
+     },
+     {
+      "op": "remove",
+      "name": "l_L2_H2N2_c04_D5",
+      "near_wp": "T_H2_m10_2",
+      "delay": 14
+     }
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "l_L2_H1N1_o06_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "l_L2_H1N2_o04_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "l_L2_H2N1_w03_D5"
+   },
+   {
+    "step": "box_remove",
+    "name": "l_L2_H2N2_c04_D5"
+   },
+   {
+    "step": "mark",
+    "name": "L2_done"
+   },
+   {
+    "step": "sleep",
+    "sec": 20
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

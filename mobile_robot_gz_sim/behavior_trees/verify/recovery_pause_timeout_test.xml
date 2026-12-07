@@ -1,0 +1,41 @@
+<!--
+  "회복 구간에서 관제 pause 가 걸린 채 Timeout 이 만료되는가" 를 재현한다.
+
+  moduler30 의 실제 구조:
+      RecoveryNode NavigateRecovery
+      ├─ child0: ... FollowWithPauseAndRecoverySubtree   <- PauseBranch 가 여기 있다
+      └─ child1: IntelligentRecoverySubtree
+                   └─ ManeuverSubtree
+                        └─ Timeout msec=30000 > FollowPath FollowShort
+
+  RecoveryNode 는 child0 이 FAILURE 면 child0 을 halt 하고 이후 child1 만 tick 한다
+  (nav2_behavior_tree/plugins/control/recovery_node.cpp). 따라서 회복 중에는
+  PauseBranch 가 평가되지 않는다. 그런데 관제 pause 는 BT 가 아니라
+  controller_server 레벨(nav_pause_flag)이라 로봇은 멈춘다.
+  이때 BT.CPP 의 Timeout 은 실시간 타이머라 pause 중에도 계속 센다.
+
+  여기서는 child0 을 즉시 실패시켜 곧바로 회복 분기로 들어가고,
+  msec 만 30000 -> 8000 으로 줄여 같은 조합을 짧게 재현한다.
+-->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="1" name="MimicNavigateRecovery">
+
+      <!-- child0: 실제로는 주행+PauseBranch 가 들어있는 가지. 즉시 실패시켜
+           회복으로 넘긴다 (현장에서 주행이 실패했을 때와 같은 상태). -->
+      <AlwaysFailure name="ForceIntoRecovery" />
+
+      <!-- child1: 회복 분기. moduler30 의 Maneuver 와 같은 모양이다. -->
+      <Sequence name="MimicRecovery">
+        <ComputePathThroughPoses name="ComputeRecoveryPath" goals="{goals}" path="{path}"
+              planner_id="GridBased" error_code_id="{compute_path_error_code}" />
+        <Timeout msec="8000" name="FollowShortTimeout">
+          <FollowPath name="FollowShort" path="{path}" controller_id="FollowPath"
+                goal_checker_id="relaxed_goal_checker" progress_checker_id="progress_checker"
+                error_code_id="{follow_path_error_code}" />
+        </Timeout>
+      </Sequence>
+
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

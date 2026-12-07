@@ -1,0 +1,117 @@
+# [10-30 이식] 보관한 계획 — 지금은 어느 PC 에서도 그대로 돌릴 수 없다 (참조 파일·패키지가 지워졌거나 저장소 밖에 있었다).
+# 원인 (plan_precheck.py 첫 줄). 다시 쓰려면 원인을 고친 뒤 plans/ 로 옮길 것. 사본·overlay 원본은 ~/volume/work/sim_cleanup_bk_261030/*.tar.gz (이 PC).
+
+collision_backup                         없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_smoke.yaml
+collision_backup_10hz                    없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_smoke.yaml
+collision_backup_s1                      없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_smoke.yaml
+collision_curve                          없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_smoke_hooks.yaml
+dense_base                               없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+dense_curve                              없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229h.yaml
+dense_curve2                             없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229i.yaml
+dense_curve_hz10                         없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229i.yaml
+dense_curve_s1                           없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229i.yaml
+dense_gate                               없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229g.yaml
+dense_gate2                              없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229h.yaml
+dense_hz3                                없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+dense_hz3_v229c                          없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229.yaml
+grid_base                                없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+grid_curve                               없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229h.yaml
+grid_curve2                              없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229i.yaml
+grid_curve_hz10                          없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229i.yaml
+grid_hz3                                 없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+grid_hz3_v229c                           없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229.yaml
+op_abpf_off_w0_r1                        PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w0_ws/install
+op_abpf_off_w0_r2                        PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w0_ws/install
+op_abpf_on_w0_r1                         PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w0_ws/install
+op_abpf_on_w0_r2                         PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w0_ws/install
+op_c1_block                              없음 @REPO@/mobile_robot_gz_sim/params/mppi_recov/rgb2_sim_escape_on.yaml
+op_c2_dense                              없음 @REPO@/mobile_robot_gz_sim/params/mppi_recov/rgb2_sim_escape_on.yaml
+op_c3_fault                              없음 @REPO@/mobile_robot_gz_sim/params/mppi_recov/rgb2_sim_escape_on.yaml
+op_c5_v2on_imp                           없음 @REPO@/mobile_robot_gz_sim/params/mppi_recov/rgb2_sim_escape_on.yaml
+op_c7_v2on_imp2                          없음 @REPO@/mobile_robot_gz_sim/params/mppi_recov/rgb2_sim_escape_on.yaml
+op_c7_v2on_imp3                          없음 @REPO@/mobile_robot_gz_sim/params/mppi_recov/rgb2_sim_escape_on.yaml
+op_d14_v2on_lane2_q40                    없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/nav2_overlay_q40_samespot.yaml
+op_d14c_corner_r23_q40                   없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/nav2_overlay_q40_samespot.yaml
+op_d15_v2on_lane2_q40                    없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/nav2_overlay_q40_samespot.yaml
+op_pvB_13_lane_dense                     PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_fix_ws/install
+op_q62_c_bug_r1                          PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_bug_ws/install
+op_q62_c_bug_r2                          PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_bug_ws/install
+op_q62_c_bug_r3                          PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_bug_ws/install
+op_swap3_c1_ready_d12                    없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap3_c1_ready_d18                    없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap3_c1_ready_d26                    없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap3_c1i_ready_d18                   없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap3_c2_one_g24                      없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap3_c2_one_g30                      없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap3_c3_both_d32                     없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap3_c3_both_d38                     없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap3_c3_both_d45                     없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d12_r1               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d12_r2               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d12_r3               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d18_r1               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d18_r2               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d18_r3               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d26_r1               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d26_r2               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1_ready_d26_r3               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1i_ready_d18_r1              없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1i_ready_d18_r2              없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c1i_ready_d18_r3              없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d32_r1                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d32_r2                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d32_r3                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d38_r1                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d38_r2                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d38_r3                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d45_r1                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d45_r2                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap4on_c3_both_d45_r3                없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_ab_on.yaml
+op_swap_ab_old_c1_d18                    없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_oldslow.yaml
+op_swap_ab_old_c1_d18_r2                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_oldslow.yaml
+op_swap_ab_old_c2_g24                    없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_oldslow.yaml
+op_swap_ab_old_c2_g24_r2                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_oldslow.yaml
+op_swap_ab_old_c3_d38                    없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_oldslow.yaml
+op_swap_ab_old_c3_d38_r2                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/amhs_tests/fleet_decision_oldslow.yaml
+op_w1b_lc_w5                             없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w1b_lc_w6                             없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w1u_s0                                PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w1_ws/install
+op_w1u_s2                                PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w1_ws/install
+op_w1u_s3                                PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w1_ws/install
+op_w1v_s0                                PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w2_ws/install
+op_w1v_s2                                PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w2_ws/install
+op_w1v_s3                                PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_w2_ws/install
+op_w2L_i_bug                             PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_bug_ws/install
+op_w2L_ii_bug                            PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_bug_ws/install
+op_w2L_iii_c_bug                         PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_bug_ws/install
+op_w2L_iii_g_bug                         PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_bug_ws/install
+op_w2_02_jx_on_pvB                       PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_fix_ws/install
+op_w2_04_lateral_pvB                     PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_fix_ws/install
+op_w2_05_tight_pvB                       PV_OVERLAY setup.bash 없음 @OVERLAYS@/pv_fix_ws/install
+op_w4_pf13                               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w4_s0                                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w4_s2                                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w4_s3                                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w5_pf13                               없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w5_s0                                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w5_s2                                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w5_s3                                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w7_s0                                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+op_w7_s3                                 없음 @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/global_costmap_diff_publisher.yaml
+ring_crowded_base                        없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+ring_crowded_curve                       없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229h.yaml
+ring_crowded_curve2                      없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229i.yaml
+ring_crowded_fix                         없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229f.yaml
+ring_crowded_gate                        없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229g.yaml
+ring_crowded_gate2                       없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229h.yaml
+ring_crowded_hz3                         없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+ring_crowded_hz3_v229                    없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229.yaml
+ring_crowded_hz3_v229c                   없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229.yaml
+ring_crowded_yield_need                  없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229n.yaml
+ring_crowded_yield_need2                 없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v229n.yaml
+ring_spread_base                         없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+ring_spread_escape                       없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+ring_spread_hz3                          없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_v221.yaml
+smoke_yield_top                          없음 @REPO@/fleet_policy_v2/multi_agent_behavior_v2/config/fleet_decision_smoke.yaml
+op_plc_emu_chain.txt  [11-02] 강제 OSSD 끊김이 시나리오 관제 pause 와 겹쳐 BT 반응 분리 불가 → op_plc_emu_chain3
+op_plc_emu_chain2.txt [11-02] 시나리오를 빼서 관제 명령이 안 나감 (IDLE) → op_plc_emu_chain3

@@ -1,0 +1,6 @@
+# [10-08 W2-R1] 나타나는 거리 5·4·3 m·출발 전 (0.6 m 상자, 차선 가운데, 교차로 아닌 벽 구간에서 HIT). amhs 그대로 (v2 켬).
+# 원인 후보 1 (센서 3.0 m 상한)·7 (지연)·3 (M-6 masking, 벽 구간) 을 본다. 기준 코드: amhs fleet fe840bfb/11621bd6 (v2_enable true), nav2_params 9c5f51fd (obstacle_max_range 3.0), navmgr f61fdd7e, path_validator f0187838/604f8d8e, BT moduler33 b14e209b, relay dd04d27a
+# 기대: D5·D4·pre 는 HIT 중심 ≈ 2.9 m·정지 ≈ 2.5 m (같아야 함), D3 은 생긴 뒤 ≤ 1 s 안 HIT. LATE (중심 < 2.5 m 첫 HIT) 이면 ctx M6 확인.
+#env SIM_OPS=1
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_w2_01_dist 8 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-17.6:1.4:90 -- --wp W_S:-17.60:1.40:90 --wp W_PRE:-17.60:1.90:90 --wp W_NW:-17.60:3.60:90 --wp W_NE:-3.40:3.60:0 --wp W_SE:-3.40:0.40:-90 --wp W_SW:-17.60:0.40:180 --wp T_H1_m16_2:-16.20:3.60:0 --wp T_H1_m10_3:-10.30:3.60:0 --wp T_H2_m7_2:-7.20:0.40:180 --wp T_H2_m10_2:-10.20:0.40:180 --wp T_H1_m14_2:-14.20:3.60:0 --wp T_H1_m11_3:-11.30:3.60:0 --wp T_H2_m5_2:-5.20:0.40:180 --wp T_H2_m11_2:-11.20:0.40:180 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/w2_01_dist.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field

@@ -1,0 +1,70 @@
+# [10-05] S8_AB 블록 3 — 공칭·NavFn path·정적 지도 형상 (§3.3). J = (-13.0, 0, 180)
+- id: N1_open_F
+  obstacles: []
+  goals: [[1.5, 0, 0], [3.0, 0, 0]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: N4_open_SHIFT
+  obstacles: []
+  goals: [[1.5, 0.4, 0], [3.0, 0.4, 0]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: N5_J_ROT90
+  staging: [-13.0, 0.0, 180]
+  obstacles: []
+  goals: [[0, 0, 90], [0, 1.5, 90]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: P1_NAVFN_UTURN
+  obstacles: []
+  goals: [[-1.5, 0, 180], [-3.0, 0, 180]]
+  bt: B
+  repeat: 3
+  cap: 75
+- id: G1_LC135
+  staging: [-11.6, -0.45, 180]
+  obstacles: []
+  goals_map: [[-13.0, -1.6, -90], [-13.0, -3.0, -90]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: G2_LC085
+  staging: [-11.6, -0.50, 180]
+  obstacles: []
+  goals_map: [[-13.0, -1.6, -90], [-13.0, -3.0, -90]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: G3a_HDG195_F
+  staging: [-10.5, -0.45, 195]
+  obstacles: []
+  goals_map: [[-12.0, 0, 180], [-13.5, 0, 180]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: G4_PIL_SWING
+  obstacles: [{side: FL, gap: 0.03, gap_y: 0.03, sx: 0.15, sy: 0.15}]
+  goals: [[-1.5, 0, 180], [-3.0, 0, 180]]
+  bt: AB
+  repeat: 2
+  cap: 75
+- id: G5_PIL_BYPASS
+  staging: [-13.0, 0.0, 180]
+  obstacles: [{side: FL, gap: 0.15, gap_y: -0.10, sx: 0.2, sy: 0.2}]
+  goals: [[1.5, 0, 0], [3.0, 0, 0]]
+  bt: AB
+  repeat: 3
+  cap: 75
+- id: G8_PEN_ROT
+  staging: [-13.0, 0.0, 180]
+  obstacles:
+  - {side: F, gap: 0.17, along: 0.0, sx: 0.15, sy: 1.2}
+  - {side: B, gap: 0.17, along: 0.0, sx: 0.15, sy: 1.2}
+  - {side: R, gap: 0.17, along: 0.0, sx: 1.2, sy: 0.15}
+  goals_map: [[-13.0, -1.6, -90], [-13.0, -3.0, -90]]
+  bt: AB
+  repeat: 3
+  cap: 75

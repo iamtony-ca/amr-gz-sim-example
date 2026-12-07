@@ -1,0 +1,11 @@
+# [10-05 S8 E0] D17 RecoveryFollowPath1 OLD(nav2_params_bk261005.yaml) / NEW(amhs nav2_params.yaml) 8개 값
+node: /controller_server
+params:
+  RecoveryFollowPath1.inversion_xy_tolerance: {old: 0.05, new: 0.15, type: double}
+  RecoveryFollowPath1.inversion_yaw_tolerance: {old: 0.06, new: 0.2, type: double}
+  RecoveryFollowPath1.GoalCritic.threshold_to_consider: {old: 1.4, new: 0.3, type: double}
+  RecoveryFollowPath1.CostCritic.near_goal_distance: {old: 1.0, new: 0.2, type: double}
+  RecoveryFollowPath1.PathAlignCritic.threshold_to_consider: {old: 0.5, new: 0.15, type: double}
+  RecoveryFollowPath1.PathAlignCritic.offset_from_furthest: {old: 20, new: 3, type: integer}
+  RecoveryFollowPath1.PathFollowCritic.threshold_to_consider: {old: 1.4, new: 0.3, type: double}
+  RecoveryFollowPath1.PathAngleCritic.threshold_to_consider: {old: 0.5, new: 0.15, type: double}

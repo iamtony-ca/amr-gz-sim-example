@@ -1,0 +1,14 @@
+# [isaac_fleet_ws] odom_relay 기본 파라미터 (선택 노드, 기본 꺼짐).
+# 원본: prev_sim config/odom_relay.yaml (sha256 4db60d01…): input /sim/diff_drive/odom, child base_link.
+# Isaac 은 /odom + TF odom->base_footprint 를 직접 낸다 → 이 노드를 쓰려면 Isaac 출력을 /odom_raw 로 돌려야 하고,
+# Isaac 이 TF 를 계속 내는 한 publish_tf 는 false 로 둔다 (같은 간선이 둘이 된다).
+odom_relay:
+  ros__parameters:
+    use_sim_time: true
+    input_topic: /odom_raw
+    output_topic: /odom
+    frame_id: odom
+    child_frame_id: base_footprint
+    publish_tf: false
+    override_covariance: true     # 필드 driver_dev.cpp:590-609 공분산
+    input_reliability: reliable

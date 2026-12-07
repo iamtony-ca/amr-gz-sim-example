@@ -1,0 +1,5 @@
+# [10-08 W2-L] 사용자 원래 상황 롱런 재현 (gen_w2L.py). 순서: i_bug, i_fix, ii_bug, ii_fix
+op_w2L_i_bug
+op_w2L_i_fix
+op_w2L_ii_bug
+op_w2L_ii_fix

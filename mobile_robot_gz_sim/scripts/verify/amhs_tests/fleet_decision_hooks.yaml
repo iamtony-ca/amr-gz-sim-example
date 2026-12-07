@@ -1,0 +1,9 @@
+# [11-03 감사 B3] amhs fleet_decision.yaml 에 대한 delta (scripts/fleet_cfg_delta.py). 옛 전체 사본은 *_bk261103.yaml
+__delta__: true
+__why__: v2 켬 + 시험 hook
+__allow_new__:
+- test_hooks_enable
+fleet_decision_node:
+  ros__parameters:
+    v2_enable: true
+    test_hooks_enable: true

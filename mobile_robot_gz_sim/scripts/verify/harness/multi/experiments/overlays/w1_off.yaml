@@ -1,0 +1,37 @@
+# [10-10 W1 A/B 대조군] amhs 에 W1 이 반영된 뒤, sim 에서 "W1 없음" (반영 전 동작) 을 재현하는 Nav2 overlay.
+#   기록: scripts/verify/w1_records/pv_w0_ws/W1_AB_CONTROL.md (10-30 pv_w0_ws 에서 옮김)
+#
+# 반드시 셋을 같이 준다 (계획 파일 #env):
+#   PV_OVERLAY=~/volume/work/pv_w0_ws/install        ← replan_monitor·multi_agent_nav2 의 W1 이전 판 (+ PV-SEGV clamp 만)
+#   SIM_NAV2_OVERLAY=<이 파일 절대경로>
+#   SIM_BT_THROUGH_POSES=<amhs>/amr_bringup/behavior_trees/moduler33_..._op_pause_gate_bk261010.xml   ← ClearGlobal_Pair 가 표준 서비스
+#
+# 하는 일 (amhs nav2_params.yaml (cec92e38) → 반영 전 nav2_params_bk261010.yaml (9c5f51fd) 과 같은 동작):
+#   1. global_costmap plugins 에서 fast_clear·diff_publisher 를 뺀다.
+#      [주의] 현장 반영 전 목록 그대로 (nvblox_layer 포함) 를 쓰면 안 된다. field_stack.launch.py 는 SIM_NAV2_OVERLAY 를
+#      make_sim_params.build(extra_overrides=...) 로 넘기고, 그것은 sim_overlay.yaml 의 remove_costmap_plugins: [nvblox_layer]
+#      (목록·설정 블록 삭제) **뒤에** deep-merge 된다 (list 는 통째로 교체). 현장 목록을 쓰면 설정 블록 없는 nvblox_layer 가
+#      되살아나 global_costmap configure 가 plugin type 을 못 찾아 실패한다. 그래서 기준 = 반영 전 nav2_params 의 sim 병합 결과
+#      (make_sim_params.build(source=nav2_params_bk261010.yaml)) 의 목록 = 현장 반영 전 목록 - nvblox_layer.
+#   2. smoother_server.costmap_topic 을 표준 토픽으로 (반영 전 nav2_params 에는 이 키가 없었다 = code 기본값과 같은 값).
+#   3. navigation_manager 의 global clear 를 표준 서비스로 (field_stack 이 이 블록을 navigation_manager_node 에 넘긴다).
+#
+# 지우지 못하는 키 (overlay 는 키를 지울 수 없다) — 남아도 문제없음 (W1_AB_CONTROL.md 3 절):
+#   global_costmap.fast_clear.*, global_costmap.diff_publisher.* : plugins 목록에 없으면 Costmap2DROS 가 읽지 않는다.
+#     nav2_util::LifecycleNode 는 allow_undeclared_parameters / automatically_declare_parameters_from_overrides 를 켜지 않으므로
+#     선언되지 않은 override 는 rcl 에 남아 있을 뿐 오류·경고가 없다.
+#   global/local agent_layer.full_mask_publish: false : W1 이전 AgentLayer (pv_w0 libmulti_agent_nav2.so) 는 이 param 을
+#     선언하지 않는다 → 무시되고 매 사이클 full (반영 전과 같음). launch_multi.sh PV_INFO 는 mask_mode=full 로 적는다
+#     (.so 에 full_mask_publish 문자열 없음). true 로 덮지 않은 것은 의도 — 판정이 .so 기준으로 되는지 PV_INFO 로 보이게.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      plugins: ['static_layer', 'lane_filter', 'zed_front_object', 'zed_front_layer', 'zed_rear_layer', 'zed_right_layer', 'zed_left_layer', 'denoise_layer', 'obstacle_layer', 'agent_layer', 'inflation_layer']
+
+smoother_server:
+  ros__parameters:
+    costmap_topic: "global_costmap/costmap_raw"
+
+navigation_manager_node:
+  ros__parameters:
+    global_costmap_clear_service: "/global_costmap/clear_entirely_global_costmap"

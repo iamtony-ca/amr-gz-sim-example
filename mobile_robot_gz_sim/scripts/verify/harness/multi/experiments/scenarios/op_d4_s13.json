@@ -1,0 +1,37 @@
+{
+ "_설명": "[10-01 D4 = S13 재설계 3] H1 복도 V2~V3 구간 중앙선(y=4.0)에서 r1(-11.8, 동향)·r2(-9.2, 서향)가 2.6 m 마주 보고 서로를 지나가는 목표를 받는다. 상자 없이(플래너 경로는 정상) fleet 만 서로를 감지해 agent 대기(pause)에 들어가게 한다. r1 이 fleet pause 비트 15 s 이어지면 관제 pause 400 s → 해제. 기대: r1 관제 pause 동안 변위·fleet 기동·BT 경로계산 0, 해제 때 '대기 시계 N개를 이어서 센다', 해제 직후 STOP·replan·goal 제거·옛 시계 자기 구출 몰림 없음, 두 대 모두 끝내 도착. 교차로 흐름제어는 끈다(--junction 없음).",
+ "robots": {
+  "1": [
+   {
+    "step": "route",
+    "names": [
+     "d4_r1_goal"
+    ],
+    "expect": "any",
+    "goal_timeout": 1500,
+    "pause_on_fleet_pause": {
+     "after": 15,
+     "dur": 400
+    }
+   },
+   {
+    "step": "mark",
+    "name": "r1_done"
+   }
+  ],
+  "2": [
+   {
+    "step": "route",
+    "names": [
+     "d4_r2_goal"
+    ],
+    "expect": "any",
+    "goal_timeout": 1500
+   },
+   {
+    "step": "mark",
+    "name": "r2_done"
+   }
+  ]
+ }
+}

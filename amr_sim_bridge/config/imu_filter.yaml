@@ -1,0 +1,9 @@
+# [isaac_fleet_ws] imu_filter 기본 파라미터 (선택 노드, 기본 꺼짐). 원본 prev_sim 은 yaml 없이 코드 기본값(/sim/imu_raw, 100 Hz).
+# 쓰려면 Isaac 이 /imu 대신 /imu_raw 를 내야 한다 (run_fleet.py 에 아직 인자 없음 — 이전 sim 메모 (비공개)).
+imu_filter:
+  ros__parameters:
+    use_sim_time: true
+    input_topic: /imu_raw
+    output_topic: /imu
+    cutoff_hz: 5.0          # 2차 Butterworth, 선가속도만 (각속도·자세·공분산·header 그대로)
+    sample_hz: 50.0         # Isaac run_fleet --imu-hz (기본 50)

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>amr_sim_bridge</name>
+  <version>0.1.0</version>
+  <description>
+    [isaac_fleet_ws] prev_sim amr_sim_bridge 의 일부를 Isaac fleet 하네스(로봇마다 ROS 도메인 150+i,
+    winros 6101+10i, netns isfleet)에 맞게 가져온 것: sim_monitor, fake_windows_client(+winros_proto),
+    imu_filter, odom_relay, plc_proto(시험용), winros_bridge 전용 PATH shim(sim_bin)과 도메인 한정
+    kill_cartographer.sh. netredirect(LD_PRELOAD), clock_throttle, safety_plc_emulator, base_safety_gate,
+    zed_sim_adapter, sim_preflight, net_audit, wait_tcp 는 가져오지 않았다 (이전 sim 메모 (비공개)).
+    필드 코드는 수정하지 않는다.
+  </description>
+  <maintainer email="sim@example.invalid">isaac_fleet_ws (from prev_sim)</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>tf2_msgs</exec_depend>
+  <!-- 선택 (없으면 해당 검사만 생략): nav2_msgs, safety_plc_monitoring_msgs, sick_msgs.
+       sick_msgs 는 이 워크스페이스에서 빌드하지 않으므로 의존성으로 적지 않는다. -->
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>safety_plc_monitoring_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,58 @@
+# [11-02 SAFE2 B0] 기준선. 현장 격자 0.03 (r003), ideal 라이다, goal 은 벽 끝(f 3.4)을 지난 f 4.2 (벽 옆이 아님).
+#   B0s_* : PLC_MODE=stub (planner·controller 만 분리), B0e_* : PLC_MODE=emu (현장 PLC 와 함께)
+#   B0e_*_link : 11-02 원래 구성 (goal f 3.0 = 벽 옆, cap 90) — 0.05 격자 결과와 연결
+- {id: B0s_L020_S_r1, side: L, gap: 0.02, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L030_S_r1, side: L, gap: 0.03, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L030_S_r2, side: L, gap: 0.03, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L030_S_r3, side: L, gap: 0.03, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L040_S_r1, side: L, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L040_S_r2, side: L, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L040_S_r3, side: L, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L050_S_r1, side: L, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L050_S_r2, side: L, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L050_S_r3, side: L, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L060_S_r1, side: L, gap: 0.06, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_L080_S_r1, side: L, gap: 0.08, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R020_S_r1, side: R, gap: 0.02, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R030_S_r1, side: R, gap: 0.03, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R030_S_r2, side: R, gap: 0.03, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R030_S_r3, side: R, gap: 0.03, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R040_S_r1, side: R, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R040_S_r2, side: R, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R040_S_r3, side: R, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R050_S_r1, side: R, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R050_S_r2, side: R, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R050_S_r3, side: R, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R060_S_r1, side: R, gap: 0.06, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0s_R080_S_r1, side: R, gap: 0.08, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_L040_S_r1, side: L, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_L040_S_r2, side: L, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_L040_S_r3, side: L, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_L050_S_r1, side: L, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_L050_S_r2, side: L, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_L050_S_r3, side: L, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_L030_N_r1, side: L, gap: 0.03, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_L030_N_r2, side: L, gap: 0.03, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_L030_N_r3, side: L, gap: 0.03, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_L040_N_r1, side: L, gap: 0.04, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_L040_N_r2, side: L, gap: 0.04, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_L040_N_r3, side: L, gap: 0.04, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_L040_S_link, side: L, gap: 0.04, area: normal, mode: nav, goal_x: 3.0,
+  cap: 90}
+- {id: B0e_R040_S_r1, side: R, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_R040_S_r2, side: R, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_R040_S_r3, side: R, gap: 0.04, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_R050_S_r1, side: R, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_R050_S_r2, side: R, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_R050_S_r3, side: R, gap: 0.05, area: normal, mode: nav, goal_x: 4.2}
+- {id: B0e_R030_N_r1, side: R, gap: 0.03, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_R030_N_r2, side: R, gap: 0.03, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_R030_N_r3, side: R, gap: 0.03, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_R040_N_r1, side: R, gap: 0.04, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_R040_N_r2, side: R, gap: 0.04, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_R040_N_r3, side: R, gap: 0.04, area: narrow, mode: nav, goal_x: 4.2}
+- {id: B0e_R040_S_link, side: R, gap: 0.04, area: normal, mode: nav, goal_x: 3.0,
+  cap: 90}
+# 대조 (벽 멀리) — goal 도달 가능 여부 확인용
+- {id: CTRL_L500, side: L, gap: 0.5, area: normal, mode: nav, goal_x: 4.2}
+- {id: CTRL_L500_y04, side: L, gap: 0.5, area: normal, mode: nav, goal_x: 4.2, staging: [-10.5, 0.4, 180]}

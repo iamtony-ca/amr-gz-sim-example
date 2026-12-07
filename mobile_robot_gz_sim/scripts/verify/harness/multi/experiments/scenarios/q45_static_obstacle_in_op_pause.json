@@ -1,0 +1,16 @@
+{
+ "_설명": "[10-07 Q45-2] 관제 pause 중 경로에 정적 장애물 → 관제 resume. 현장 Windows 는 obstacle·pause 비트가 꺼질 때까지 8018 을 안 보낸다 (DC 993-1000) — ROS 관제 pause 가 남아 BT replan 이 멈춰 있으므로 상자를 치울 때까지 교착인지 본다. PA 통과 순간 관제 pause 40 s, PA 근처 5 s 뒤 약 2 m 앞 상자, 140 s 뒤 상자 치움.",
+ "robots": {
+  "1": [
+   {"step": "mark", "name": "r1_up"},
+   {"step": "sleep", "sec": 3},
+   {"step": "route", "names": ["PA", "PE"], "expect": "any", "start_timeout": 120, "goal_timeout": 600,
+    "pause_at_node": {"node": 1, "dur": 40},
+    "box_after_send": [
+     {"op": "add", "name": "q45b", "x": -9.8, "y": 3.6, "size": 0.6, "near_wp": "PA", "delay": 5},
+     {"op": "remove", "name": "q45b", "near_wp": "PA", "delay": 140}
+    ]},
+   {"step": "sleep", "sec": 60}
+  ]
+ }
+}

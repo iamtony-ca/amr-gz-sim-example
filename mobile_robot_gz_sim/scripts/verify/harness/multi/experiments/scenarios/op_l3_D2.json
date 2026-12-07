@@ -1,0 +1,71 @@
+{
+ "_설명": "[L3 S5 재설계 2] op_l3_D 에서는 A(r2)가 B(r1) 노선 밖(출발 차선 1.4 m 앞)에 서서 B 가 반대 차선으로 돌아 나갔다 → READY 가 1.5 s 뿐. READY 출발 점검은 남은 목표(waypoint)가 3 m 안 이웃에 점유됐을 때 붙잡는다. 그래서 B 노선의 첫 목표를 A 가 서는 자리(-16.9, 0.4)로 둔다: A 주차 → B 명령 → READY 대기 → 10 s 째 관제 pause(보류, 래치만) → 45 s 에 A 가 비킨다 → B goal 이 pause 인 채 나간다 → 70 s 에 resume → 출발. 기대: READY·pause 동안 B 변위·기동 0(밀어내기 포함), 종료 상태 A 변위 0, /nav_pause_flag 1, resume 전 출발 0",
+ "robots": {
+  "2": [
+   {
+    "step": "route",
+    "names": [
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_park2"
+    ],
+    "expect": "any"
+   },
+   {
+    "step": "mark",
+    "name": "A_parked2"
+   },
+   {
+    "step": "sleep",
+    "sec": 45
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_out"
+    ],
+    "expect": "any"
+   },
+   {
+    "step": "mark",
+    "name": "A_done"
+   }
+  ],
+  "1": [
+   {
+    "step": "wait_ready",
+    "name": "A_parked2",
+    "timeout": 300
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2Wp",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "expect": "any",
+    "start_timeout": 300,
+    "goal_timeout": 900,
+    "pause_after_send": 10,
+    "pause_dur": 60
+   },
+   {
+    "step": "wait_ready",
+    "name": "A_done",
+    "timeout": 300
+   },
+   {
+    "step": "mark",
+    "name": "B_done"
+   }
+  ]
+ }
+}

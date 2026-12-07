@@ -1,0 +1,9 @@
+free_thresh: 0.196
+image: depot_carto_corridor.pgm
+negate: 0
+occupied_thresh: 0.65
+origin:
+- -13.314467
+- -8.237445
+- 0.0
+resolution: 0.05

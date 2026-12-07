@@ -1,0 +1,112 @@
+#!/bin/bash
+# [isaac_fleet_ws] sim_bin/gnome-terminal : winros_bridge 노드 전용 PATH shim (sim 전용).
+# 원본: prev_sim ws/src/sim/amr_sim_bridge/sim_bin/gnome-terminal (sha256 653a6ea4…).
+#
+# winros_bridge(amhs winros_bridge) 가 부르는 경로:
+#   8002 RELOCALIZATION_ONLY: sh $MY_AMR_BATCH/kill_cartographer.sh; 5 s 뒤
+#        gnome-terminal -e 'ros2 launch mobile_robot_bringup mobile_robot_localization_norviz.launch.py
+#                           map_file_name:=$AMR_MAP use_init_pose:=true init_x:=X init_y:=Y init_yaw:=YAW'
+#   8282 REBOOT: gnome-terminal -- echo <암호> | sudo -S reboot   (sudo 는 sim_bin/sudo 가 막는다)
+# 컨테이너에는 gnome-terminal 이 없다. 이 shim 은 명령을 해석해서:
+#   - mobile_robot_localization 재기동 명령만 받는다. 그 밖의 모든 명령(8282 의 'echo 1' 포함)은 기록만 하고 실행하지 않는다.
+#   - SIM_LOCALIZATION (harness 와 같은 값)에 따라
+#       amcl (기본)   : cartographer 재기동 대신 같은 자세를 /initialpose 로 AMCL 에 준다 (prev_sim 과 같은 sim 편차).
+#       truth         : 무시 (map->odom 은 참값 truth_localizer 가 낸다).
+#       cartographer  : 필드 launch 는 쓰지 않는다 (필드 lua 는 published_frame base_link·provide_odom_frame true 라
+#                       Isaac 의 odom->base_footprint 와 TF 가 겹친다). 대신 ISF_CARTO_RELOC_LAUNCH (하네스가 주는
+#                       우리 cartographer localization launch 경로) 를 use_init_pose:=true init_x/y/yaw 와
+#                       use_sim_time:=true, ISF_CARTO_RELOC_ARGS 를 붙여 띄운다. 없으면 막는다.
+#   - setsid 로 분리 실행 (popen 이 EOF 를 기다리므로 stdin/stdout/stderr 를 끊는다). 환경(ISF_RUN 표식 포함)을
+#     그대로 물려주므로 하네스 stop 스크립트가 표식으로 정리한다. PID 는 $ISF_RUN/winros_shim_d<도메인>.pids.
+#   - ISF_SHIM_DRYRUN=1 (또는 원본의 AMR_SIM_GNOME_TERMINAL_DRYRUN=1) 이면 기록만 한다 (시험용).
+set -u
+DOM="${ROS_DOMAIN_ID:-x}"
+RUN_DIR="${ISF_RUN:-${AMR_SIM_RUN_DIR:-${ISF_SHIM_LOGDIR:-/tmp/isf_winros_shim_$(id -u)}}}"
+mkdir -p "$RUN_DIR" 2>/dev/null || true
+LOG="$RUN_DIR/winros_shim_d$DOM.log"
+PIDF="$RUN_DIR/winros_shim_d$DOM.pids"
+MODE=$(printf '%s' "${SIM_LOCALIZATION:-amcl}" | sed 's/#.*//' | tr -d ' \t' | tr 'A-Z' 'a-z')
+DRY=0
+[[ "${ISF_SHIM_DRYRUN:-0}" == "1" || "${AMR_SIM_GNOME_TERMINAL_DRYRUN:-0}" == "1" ]] && DRY=1
+ts() { date '+%Y-%m-%dT%H:%M:%S.%3N'; }
+log() { echo "$(ts) [gnome-terminal d$DOM mode=$MODE] $*" >>"$LOG"; }
+
+title=""; wait_child=0; cmd_str=""; argv=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --title=*) title="${1#--title=}"; shift ;;
+    -t|--title) title="${2:-}"; shift 2 ;;
+    --wait) wait_child=1; shift ;;
+    -e) cmd_str="${2:-}"; shift 2 ;;
+    --command=*) cmd_str="${1#--command=}"; shift ;;
+    -x|--execute|--) shift; argv=("$@"); break ;;
+    --*) shift ;;                       # 기타 옵션(--tab, --window, --geometry=…) 무시
+    *) argv=("$@"); break ;;
+  esac
+done
+
+if [[ -n "$cmd_str" ]]; then
+  final="$cmd_str"
+elif [[ ${#argv[@]} -gt 0 ]]; then
+  if [[ "${argv[0]}" == "bash" && "${argv[1]:-}" == "-c" ]]; then
+    final="${argv[2]:-}"
+    final="${final%; exec bash}"
+  else
+    q=""; for a in "${argv[@]}"; do q+=" $(printf '%q' "$a")"; done
+    final="${q# }"
+  fi
+else
+  log "no command (title=$title)"
+  exit 0
+fi
+
+if [[ "$final" != *"ros2 launch"*"mobile_robot_localization"* ]]; then
+  log "BLOCKED (localization 재기동이 아님): $final"
+  exit 0
+fi
+
+num() { printf '%s' "$final" | sed -nE "s/.*$1:=([-+0-9.eE]+).*/\\1/p"; }
+ix=$(num init_x); ix=${ix:-0}
+iy=$(num init_y); iy=${iy:-0}
+iyaw=$(num init_yaw); iyaw=${iyaw:-0}
+
+case "$MODE" in
+  amcl)
+    yaml=$(python3 -B -c "import math,sys; x,y,t=map(float,sys.argv[1:4]); c=[0.0]*36; c[0]=c[7]=0.25; c[35]=0.0685
+print('{header: {frame_id: map}, pose: {pose: {position: {x: %r, y: %r, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: %r, w: %r}}, covariance: %s}}' % (x, y, math.sin(t/2), math.cos(t/2), c))" "$ix" "$iy" "$iyaw") || { log "BLOCKED (자세 해석 실패): $final"; exit 0; }
+    log "AMCL-MODE relocalization -> /initialpose x=$ix y=$iy yaw=$iyaw (cartographer 재기동 대신)"
+    final="timeout 30 ros2 topic pub --once -w 1 /initialpose geometry_msgs/msg/PoseWithCovarianceStamped '$yaml'"
+    ;;
+  truth)
+    log "IGNORED (truth 모드: map->odom 은 참값) x=$ix y=$iy yaw=$iyaw"
+    exit 0
+    ;;
+  cartographer)
+    if [[ -z "${ISF_CARTO_RELOC_LAUNCH:-}" ]]; then
+      log "BLOCKED (ISF_CARTO_RELOC_LAUNCH 없음) x=$ix y=$iy yaw=$iyaw: $final"
+      exit 0
+    fi
+    final="ros2 launch ${ISF_CARTO_RELOC_LAUNCH} use_init_pose:=true init_x:=$ix init_y:=$iy init_yaw:=$iyaw use_sim_time:=true ${ISF_CARTO_RELOC_ARGS:-}"
+    final="${final% }"
+    log "CARTO-MODE relocalization -> $final"
+    ;;
+  *)
+    log "BLOCKED (알 수 없는 SIM_LOCALIZATION=$MODE): $final"
+    exit 0
+    ;;
+esac
+
+if [[ $DRY -eq 1 ]]; then
+  log "DRYRUN title=$title cmd=$final"
+  exit 0
+fi
+
+out="$RUN_DIR/winros_shim_d${DOM}_$(date +%s%N).log"
+setsid bash -c "$final" </dev/null >>"$out" 2>&1 &
+pid=$!
+echo "$pid" >>"$PIDF"
+log "SPAWN pid=$pid title=$title log=$out cmd=$final"
+if [[ $wait_child -eq 1 ]]; then
+  wait "$pid"
+fi
+exit 0

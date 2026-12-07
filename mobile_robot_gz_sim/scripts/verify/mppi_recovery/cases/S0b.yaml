@@ -1,0 +1,9 @@
+# [10-03] S0b — S0 의 두 이상 모양 다시 (경로·cmd 기록 추가판), 각 3회
+- id: L010_F
+  obstacles: [{side: L, gap: 0.10, along: 0.0, sx: 1.2, sy: 0.15}]
+  goals: [[1.5, 0.0, 0], [3.0, 0.0, 0]]
+  repeat: 3
+- id: F010_box_F
+  obstacles: [{side: F, gap: 0.10, along: 0.0, sx: 0.3, sy: 0.3}]
+  goals: [[1.5, 0.0, 0], [3.0, 0.0, 0]]
+  repeat: 3

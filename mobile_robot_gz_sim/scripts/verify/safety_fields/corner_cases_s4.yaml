@@ -1,0 +1,967 @@
+# [11-03 corner S4] 재현 탐색 sweep (사용자: "언급한 상황이 재현되게끔 찾아줘").
+#   첫 /plan 직후 0.5 s, 계획 경로의 회전 구간 (교차로 근처, near (-3.4, 3.6) 반경 1.5 m) 에서 heading 0/-30/-60/-85° 자세를 골라,
+#   몸체 옆 (R = 회전 안쪽, L = 바깥) 실제 간격 3/4 cm 에 10×10 기둥. along +0.2 = 앞쪽 절반 옆, 0 = 중앙, -0.2 = 뒤쪽 절반 옆.
+#   목표 재현: PLC 한 번 정지 → Narrow → 다시 출발 → 그 자리에서 local 막힘 → recovery → global 0.05 겹침 305 → stuck (STO 없음).
+#   지도 0.05, amhs fleet, roboteq, emu PLC, 참값 위치추정, 이상적 라이다, cap 150.
+- id: S4_R_y00_ap20_g3
+  staging: [-6.5, 3.6, 0]
+  route: &id001
+  - [-3.0, 4.0, -90]
+  - [-3.4, 1.4, -90]
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: 0.2
+- id: S4_R_y00_ap20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: 0.2
+- id: S4_R_y00_a000_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: 0.0
+- id: S4_R_y00_a000_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: 0.0
+- id: S4_R_y00_am20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: -0.2
+- id: S4_R_y00_am20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: -0.2
+- id: S4_R_y30_ap20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: 0.2
+- id: S4_R_y30_ap20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: 0.2
+- id: S4_R_y30_a000_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: 0.0
+- id: S4_R_y30_a000_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: 0.0
+- id: S4_R_y30_am20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: -0.2
+- id: S4_R_y30_am20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: -0.2
+- id: S4_R_y60_ap20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: 0.2
+- id: S4_R_y60_ap20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: 0.2
+- id: S4_R_y60_a000_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: 0.0
+- id: S4_R_y60_a000_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: 0.0
+- id: S4_R_y60_am20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: -0.2
+- id: S4_R_y60_am20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: -0.2
+- id: S4_R_y85_ap20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: 0.2
+- id: S4_R_y85_ap20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: 0.2
+- id: S4_R_y85_a000_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: 0.0
+- id: S4_R_y85_a000_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: 0.0
+- id: S4_R_y85_am20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: -0.2
+- id: S4_R_y85_am20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: R
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: -0.2
+- id: S4_L_y00_ap20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: 0.2
+- id: S4_L_y00_ap20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: 0.2
+- id: S4_L_y00_a000_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: 0.0
+- id: S4_L_y00_a000_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: 0.0
+- id: S4_L_y00_am20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: -0.2
+- id: S4_L_y00_am20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: 0
+      along: -0.2
+- id: S4_L_y30_ap20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: 0.2
+- id: S4_L_y30_ap20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: 0.2
+- id: S4_L_y30_a000_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: 0.0
+- id: S4_L_y30_a000_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: 0.0
+- id: S4_L_y30_am20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: -0.2
+- id: S4_L_y30_am20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -30
+      along: -0.2
+- id: S4_L_y60_ap20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: 0.2
+- id: S4_L_y60_ap20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: 0.2
+- id: S4_L_y60_a000_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: 0.0
+- id: S4_L_y60_a000_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: 0.0
+- id: S4_L_y60_am20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: -0.2
+- id: S4_L_y60_am20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -60
+      along: -0.2
+- id: S4_L_y85_ap20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: 0.2
+- id: S4_L_y85_ap20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: 0.2
+- id: S4_L_y85_a000_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: 0.0
+- id: S4_L_y85_a000_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: 0.0
+- id: S4_L_y85_am20_g3
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.03, 0.03]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: -0.2
+- id: S4_L_y85_am20_g4
+  staging: [-6.5, 3.6, 0]
+  route: *id001
+  cap: 150
+  area: normal
+  repeat: 1
+  posts:
+  - name: P-SWEEP
+    sx: 0.1
+    sy: 0.1
+    h: 0.8
+    appear: on_path:0.5
+    on_path:
+      near: [-3.4, 3.6]
+      radius: 1.5
+      side: L
+      gap_range: [0.04, 0.04]
+      target_overlap: [0, 99]
+      path_yaw_deg: -85
+      along: -0.2

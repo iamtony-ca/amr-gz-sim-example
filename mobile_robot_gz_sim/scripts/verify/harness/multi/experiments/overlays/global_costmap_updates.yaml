@@ -1,0 +1,6 @@
+# [10-10 W1 1단계] global costmap 을 갱신분 전송으로 (전체는 시작·크기 변경 때만, 그 밖에는 costmap_raw_updates).
+#   path_validator 는 pv_w1_ws overlay (갱신분 merge) 와 같이 써야 한다 — amhs path_validator 는 갱신분을 안 받는다.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      always_send_full_costmap: false

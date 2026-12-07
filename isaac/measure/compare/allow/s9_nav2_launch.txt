@@ -1,0 +1,22 @@
+# [S9 항목 4, 11-20] SIM_NAV2_LAUNCH=amhs 판 대 같은 계획 copy (기본) 판 — 허용 구조 차이. 한 줄에 정규식 하나 ("<출처>| <내용>").
+# 근거: docs/history/exec_s9/S9_DESIGN.md 4.5절, ITEM4.md. code_md5 는 code_md5_allow*.py 가 git 에서 따로 만든다.
+# effective params·노드 목록·modes·isaac_args 는 허용 없음 (같아야 한다). controller_server 환경 (LD_PRELOAD) 차이는 구조 비교 밖 — maps_diff.py 로 본다.
+# 1. RUN_INFO nav2_launch 줄 (copy 판에는 없다 — compare_runs 가 key=value 토큰으로 쪼갠다)
+^RUN_INFO\| nav2_launch=amhs$
+^RUN_INFO\| nav2_launch_sha=0a4d6894e662$
+^RUN_INFO\| nav2_launch_path=\S+/amr_bringup/launch/navigation_launch\.py$
+^RUN_INFO\| copy_sha=[0-9a-f]{12}$
+^RUN_INFO\| preload=none$
+^RUN_INFO\| ldd_core=\S+/install/nav2_controller/lib/libcontroller_server_core\.so$
+^RUN_INFO\| ldd_core_sha=[0-9a-f]{16}$
+^RUN_INFO\| ldd_pgc=(\S+/install/nav2_controller/lib/libposition_goal_checker\.so|none)$
+^RUN_INFO\| field_keys=0$
+# 2. PREFLIGHT env 줄
+^PREFLIGHT\| INFO env SIM_NAV2_LAUNCH=amhs$
+# 3. launch.log 하네스 줄
+^launch\.log\| \[<T>\] \[S9\] SIM_NAV2_LAUNCH=amhs: Nav2 = amhs navigation_launch\.py include \(sha 0a4d6894e662\), controller_server LD_PRELOAD 없음, core = \S+/install/nav2_controller/lib/libcontroller_server_core\.so$
+# 4. AMHS_DEVIATION 로봇마다 DECL 한 줄과 기록 파일
+^AMHS_DEVIATION\.txt\| DECL  effective_r\d+/nav2_launch\.json nav2_launch=amhs amhs navigation_launch\.py include \(sha 0a4d6894e662, use_composition False\), 사본만의 것 빠짐: controller_server additional_env LD_PRELOAD=<nav2_controller>/lib/libcontroller_server_core\.so:libposition_goal_checker\.so, 현장 값 키 0$
+^files\| effective_r\d+/nav2_launch\.json$
+# 5. 감사 요약 줄 (선언된 차이 = DECL 줄 수: 로봇마다 +1 — 수는 손으로 본다)
+^launch\.log\| \[<T>\] amhs 기준 effective 비교 통과 \(\d+ 선언된 차이\)$

@@ -1,0 +1,75 @@
+{
+ "_설명": "[10-06 D26-G goal 맞바꿈 2판] ① 둘 다 READY, 중간 goal 맞바꿈 (마지막 goal 은 그 너머 1.5 m), 1.8 m",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_up",
+    "timeout": 120
+   },
+   {
+    "step": "loop",
+    "sec": 480,
+    "until": "success",
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "P2",
+       "P2b"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 0
+     }
+    ]
+   },
+   {
+    "step": "sleep",
+    "sec": 480
+   }
+  ],
+  "2": [
+   {
+    "step": "mark",
+    "name": "r2_up"
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_up",
+    "timeout": 120
+   },
+   {
+    "step": "loop",
+    "sec": 480,
+    "until": "success",
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "P1",
+       "P1b"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 0
+     }
+    ]
+   },
+   {
+    "step": "sleep",
+    "sec": 480
+   }
+  ]
+ }
+}

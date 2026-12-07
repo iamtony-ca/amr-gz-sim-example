@@ -1,0 +1,50 @@
+{
+ "_설명": "[L2 S7 사전 탐색] H1 동행 차선(y 3.6) 아래 벽에 붙은 상자(y 3.1~3.4) — 몸체 0.1 m 겹침. 정적 replan 이 나는지 2바퀴로 본다",
+ "robots": {
+  "1": [
+   {
+    "step": "box_add",
+    "name": "graze",
+    "x": -10.5,
+    "y": 3.25,
+    "size": 0.3
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ]
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "graze"
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+# [11-04 corner S6] S5 에서 현장 형태 (PAUSED·STO 없는 stall, global 겹침) 1/40 = S5C_R_ap20_g045_ph0_r1 (gap 2.4 cm 에서 34 s).
+#   같은 팔 C 의 나머지는 1.1–2.0 cm 까지 다가가 Narrow 옆 필드 (R 0.9–1.9 cm) 로 STO → 설계 간격을 넓혀 stall 간격을 2.5–4 cm 로 굳힌다.
+#   S5C 와 같은 출발 (y 3.6 = 원래 격자 위상), route, 기둥, on_path 배치 — gap_range 만 다르다.
+- {id: S6C_R_ap20_g050_ph0, staging: [-6.5, 3.6, 0], route: &r [[-3.0, 4.0, -90], [-3.4, 1.4, -90]], cap: 150, area: normal, repeat: 3, posts: [{name: P-SWEEP, sx: 0.1, sy: 0.1, h: 0.8, appear: 'on_path:0.5', on_path: {near: [-3.4, 3.6], radius: 1.5, side: R, gap_range: [0.05, 0.05], target_overlap: [0, 0], path_yaw_deg: 0, along: 0.2}}]}
+- {id: S6C_R_ap20_g055_ph0, staging: [-6.5, 3.6, 0], route: *r, cap: 150, area: normal, repeat: 3, posts: [{name: P-SWEEP, sx: 0.1, sy: 0.1, h: 0.8, appear: 'on_path:0.5', on_path: {near: [-3.4, 3.6], radius: 1.5, side: R, gap_range: [0.055, 0.055], target_overlap: [0, 0], path_yaw_deg: 0, along: 0.2}}]}
+- {id: S6C_R_ap20_g060_ph0, staging: [-6.5, 3.6, 0], route: *r, cap: 150, area: normal, repeat: 3, posts: [{name: P-SWEEP, sx: 0.1, sy: 0.1, h: 0.8, appear: 'on_path:0.5', on_path: {near: [-3.4, 3.6], radius: 1.5, side: R, gap_range: [0.06, 0.06], target_overlap: [0, 0], path_yaw_deg: 0, along: 0.2}}]}
+- {id: S6C_R_ap20_g065_ph0, staging: [-6.5, 3.6, 0], route: *r, cap: 150, area: normal, repeat: 3, posts: [{name: P-SWEEP, sx: 0.1, sy: 0.1, h: 0.8, appear: 'on_path:0.5', on_path: {near: [-3.4, 3.6], radius: 1.5, side: R, gap_range: [0.065, 0.065], target_overlap: [0, 0], path_yaw_deg: 0, along: 0.2}}]}

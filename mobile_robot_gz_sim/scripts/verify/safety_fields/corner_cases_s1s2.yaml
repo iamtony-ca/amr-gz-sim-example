@@ -1,0 +1,212 @@
+# [11-03 corner_stuck S1·S2] 코너 늦은 장애물 재현 — corner_rig.py 판 목록 (설계 ../corner_stuck_1103/simtest.md §1–3).
+#   지도 grid34 0.05 (map = gz world, MAP_OFFSET 0 0). 코너 = H1 동행 → V4 남행 우회전. H1 y∈[3.1, 4.9], V4 x∈[−3.9, −2.1],
+#   안쪽 모서리 C = (−3.9, 3.1). 동행 차선 y 3.6, 남행 차선 x −3.4, 교차로 노드 J = (−3.0, 4.0, −90°) (build_network.py:274-344).
+#   route 는 NavigateThroughPoses 한 번 (현장 BT): staging (−6.5, 3.6, 0) → J → (−3.4, 1.4, −90).
+#   격자 위상: staging y + 0 / 0.0167 / 0.0333 (0.05 칸의 1/3 씩, B1 과 같은 방식) → id 끝 _p1/_p2/_p3.
+#
+# S1 보정 (기둥 없음): 3 위상 × 2 반복 = 6 판. 출력 = 기둥 근처 몸체 궤적 (corner_rig.py --envelope 로 g_nom → 기둥 좌표).
+# S2 기준선 (amhs 그대로, 참값 위치추정, emu PLC, cap 180):
+#   M-OCC  : P-EXIT 10×10 h0.8, V4 서쪽 벽 쪽, 안쪽 모서리 바로 지나 (중심 y 2.7) — H1 에서는 모서리 벽에 가려 안 보인다. appear start.
+#   M-LATE : 같은 P-EXIT, 로봇 참값 중심이 기둥 중심 1.5 m 안에 들면 생성 (trigger_d:1.5).
+#   P-TIP  : 10×10, 45° 돌림, 중심 = C (모서리 끝에 걸침, 북·동 꼭짓점만 통로로 나온다), 첫 /plan + 0.5 s 에 생성.
+#   ※ P-EXIT x 는 **잠정값 (PROVISIONAL)**: 차선 기준 x = −3.4 − 0.315 − g − 0.05 (g = 차선 위 몸체 서쪽 면 → 기둥 동쪽 면).
+#     교차로 노드 J 를 지나는 실제 경로는 차선을 그대로 따르지 않으므로, S1 뒤 --envelope 결과로 바꾼다 (simtest §1 g_nom).
+#     g −0.01 / 0.02 / 0.05 → 기둥 동쪽 면 x −3.705 / −3.735 / −3.765. global 0.05 격자에서 그 면이 든 LETHAL 칸은 면보다
+#     로봇 쪽 (동쪽) 으로 0.5 / 3.5 / 1.5 cm 더 나온다 → padding 0.02 footprint 기준 global 상 간격 −3.5 / −3.5 / +1.5 cm
+#     (g 와 격자 위상이 함께 바뀐다 — shot.json grid_phase 에 기록).
+#   합계 6 + 9 + 9 + 6 = 30 판. 판 순서는 corner_rig --seed 로 섞는다.
+
+- id: S1_cal_p1
+  staging: [-6.5, 3.6, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  repeat: 2
+  posts: []
+
+- id: S1_cal_p2
+  staging: [-6.5, 3.6167, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  repeat: 2
+  posts: []
+
+- id: S1_cal_p3
+  staging: [-6.5, 3.6333, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  repeat: 2
+  posts: []
+
+- id: S2_OCC_gm001_p1
+  staging: [-6.5, 3.6, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.755, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: -0.01}
+
+- id: S2_OCC_gm001_p2
+  staging: [-6.5, 3.6167, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.755, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: -0.01}
+
+- id: S2_OCC_gm001_p3
+  staging: [-6.5, 3.6333, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.755, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: -0.01}
+
+- id: S2_OCC_g002_p1
+  staging: [-6.5, 3.6, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.785, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: 0.02}
+
+- id: S2_OCC_g002_p2
+  staging: [-6.5, 3.6167, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.785, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: 0.02}
+
+- id: S2_OCC_g002_p3
+  staging: [-6.5, 3.6333, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.785, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: 0.02}
+
+- id: S2_OCC_g005_p1
+  staging: [-6.5, 3.6, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.815, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: 0.05}
+
+- id: S2_OCC_g005_p2
+  staging: [-6.5, 3.6167, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.815, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: 0.05}
+
+- id: S2_OCC_g005_p3
+  staging: [-6.5, 3.6333, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.815, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'start', g_lane: 0.05}
+
+- id: S2_LATE_gm001_p1
+  staging: [-6.5, 3.6, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.755, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: -0.01}
+
+- id: S2_LATE_gm001_p2
+  staging: [-6.5, 3.6167, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.755, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: -0.01}
+
+- id: S2_LATE_gm001_p3
+  staging: [-6.5, 3.6333, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.755, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: -0.01}
+
+- id: S2_LATE_g002_p1
+  staging: [-6.5, 3.6, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.785, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: 0.02}
+
+- id: S2_LATE_g002_p2
+  staging: [-6.5, 3.6167, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.785, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: 0.02}
+
+- id: S2_LATE_g002_p3
+  staging: [-6.5, 3.6333, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.785, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: 0.02}
+
+- id: S2_LATE_g005_p1
+  staging: [-6.5, 3.6, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.815, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: 0.05}
+
+- id: S2_LATE_g005_p2
+  staging: [-6.5, 3.6167, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.815, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: 0.05}
+
+- id: S2_LATE_g005_p3
+  staging: [-6.5, 3.6333, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  posts:
+    - {name: P-EXIT, x: -3.815, y: 2.7, sx: 0.10, sy: 0.10, yaw_deg: 0, h: 0.8, appear: 'trigger_d:1.5', g_lane: 0.05}
+
+- id: S2_TIP_p1
+  staging: [-6.5, 3.6, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+    - {name: P-TIP, x: -3.9, y: 3.1, sx: 0.10, sy: 0.10, yaw_deg: 45, h: 0.8, appear: 'after_plan:0.5'}
+
+- id: S2_TIP_p2
+  staging: [-6.5, 3.6167, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+    - {name: P-TIP, x: -3.9, y: 3.1, sx: 0.10, sy: 0.10, yaw_deg: 45, h: 0.8, appear: 'after_plan:0.5'}
+
+- id: S2_TIP_p3
+  staging: [-6.5, 3.6333, 0]
+  route: [[-3.0, 4.0, -90], [-3.4, 1.4, -90]]
+  cap: 180
+  area: normal
+  repeat: 2
+  posts:
+    - {name: P-TIP, x: -3.9, y: 3.1, sx: 0.10, sy: 0.10, yaw_deg: 45, h: 0.8, appear: 'after_plan:0.5'}

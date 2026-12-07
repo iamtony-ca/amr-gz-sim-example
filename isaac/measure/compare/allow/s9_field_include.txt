@@ -1,0 +1,20 @@
+# [S9 항목 3, 11-20] SIM_FIELD_INCLUDE=1|ac (7f16537..b0e325d 에서는 빈값 = ac. [dflt2 11-20] 빈값 = 0 으로 되돌림) 판 대 재선언 판 (0, S9 전) — 허용 구조 차이. 한 줄에 정규식 하나 ("<출처>| <내용>").
+# 근거: docs/history/exec_s9/S9_DESIGN.md 3.5절, ITEM3.md. code_md5 는 code_md5_allow*.py 가 git 에서 따로 만든다.
+# effective_* 의 다른 파일·키, 노드 이름 목록, modes, isaac_args 는 허용 없음 (같아야 한다 — include 는 현장 값 키를 바꾸지 않는다).
+# 1. RUN_INFO field_include 줄 (재선언 판에는 없다 — compare_runs 가 key=value 토큰으로 쪼갠다)
+^RUN_INFO\| field_include=(1|ac)$
+^RUN_INFO\| include=scan_merger,velocity_modifier,navigation_manager,nav_safety_manager,robot_status_manager,roi_range_manager,fleet_decision,winros_bridge,nav_stuck_manager$
+^RUN_INFO\| include=scan_merger,navigation_manager,nav_safety_manager,robot_status_manager,roi_range_manager,fleet_decision,nav_stuck_manager$
+^RUN_INFO\| redeclare=(none|velocity_modifier:groupB,winros_bridge:groupB)$
+^RUN_INFO\| shas=scan_merger:d36db9b595bd,(velocity_modifier:273c3a05dcc4,)?navigation_manager:55fc5d98a744,nav_safety_manager:ab0c2b1b772e,robot_status_manager:397ac44143e5,roi_range_manager:b3016ef59a6e,fleet_decision:5c828cf4459d,(winros_bridge:9e27c712e69c,)?nav_stuck_manager:64bc4f3b305f$
+^RUN_INFO\| set_parameter=use_sim_time$
+^RUN_INFO\| changed_keys=0$
+# 2. PREFLIGHT env 줄 (env 를 준 판만)
+^PREFLIGHT\| INFO env SIM_FIELD_INCLUDE=(1|ac)$
+# 3. launch.log 하네스 줄
+^launch\.log\| \[<T>\] \[S9\] SIM_FIELD_INCLUDE=(1|ac|빈값): field_include=(1|ac) include=\S+ redeclare=\S+ set_parameter=use_sim_time changed_keys=0$
+# 4. AMHS_DEVIATION: 로봇마다 DECL 한 줄 (현장 값 키 0 — 줄어드는 SIM 줄은 없다)
+^AMHS_DEVIATION\.txt\| DECL  effective_r\d+/field_include\.json field_include=(1|ac) amhs launch include (9|7) \(\S+\), use_sim_time 만 SetParameter, 재선언 (0 \(none\)|2 \(velocity_modifier:groupB,winros_bridge:groupB\)), 현장 값 키 0$
+# 5. 기록 파일과 감사 요약 줄 (선언된 차이 = DECL 줄 수: 로봇마다 +1 — 수는 손으로 본다)
+^files\| effective_r\d+/field_include\.json$
+^launch\.log\| \[<T>\] amhs 기준 effective 비교 통과 \(\d+ 선언된 차이\)$

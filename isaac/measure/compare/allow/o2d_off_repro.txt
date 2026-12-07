@@ -1,0 +1,4 @@
+# [odom2d 기본 켬 11-19] 옛 판 재현 (SIM_ODOM_2D=0 을 준 판) 대 옛 판 (기본 끔 시절): 준 env 의 기록 한 줄만 허용.
+#   isaac_args·modes 줄·DRY_CMDS 는 같아야 한다 (허용 없음). code_md5 는 code_md5_allow*.py 가 git 에서 따로 만든다.
+#   근거: dry d_o2dd_c12off 대 d_cons_c12 = code_md5 + 이 줄뿐 (docs/history/exec_odom2d/DEFAULT_ON.md 2장).
+^PREFLIGHT\| INFO env SIM_ODOM_2D=0$

@@ -1,0 +1,89 @@
+# [10-30 이식] amr-gz-sim-example — 판 결과·생성물은 저장소 밖 ${SIM_RUNS:-<워크스페이스 부모>/sim_runs} 에 둔다.
+#   백업 파일 (*_bk*, *.bk*) 은 일부러 무시하지 않는다 — 기록 문서가 재현 조건으로 인용한다.
+
+# Python / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# editor / OS / process leftovers
+*.swp
+*~
+.vscode/
+.idea/
+*.pid
+nohup.out
+
+# colcon output if built from inside the repo by mistake
+/build/
+/install/
+/log/
+
+# one-off compiled test binaries (rebuild: g++ -O2 -std=c++17 -o pip_test pip_test.cpp, PIP_UNIT_RESULT.md)
+mobile_robot_gz_sim/scripts/verify/pv_pip_unit_1008/**/pip_test
+
+# smac_near_goal_1011 raw run data (moved to ${SIM_RUNS}/smac_near_goal_1011_data/from_repo on 10-30)
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/runs/**
+!mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/runs/**/
+!mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/runs/*/analysis/**
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/rootcause/runs/
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/rootcause/*.console
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/replay/
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/harness/run_*/
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/cases_net_grid34.tsv
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/fail_files.txt
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/episodes*.tsv
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/fail_all.tsv
+mobile_robot_gz_sim/scripts/verify/smac_near_goal_1011/raw_fail.txt
+
+# pv_pip_unit_1008 dumps (moved to ${SIM_RUNS}/pv_pip_unit_1008_data on 10-30)
+mobile_robot_gz_sim/scripts/verify/pv_pip_unit_1008/gcm_live/
+mobile_robot_gz_sim/scripts/verify/pv_pip_unit_1008/**/sweep_yaw.csv
+mobile_robot_gz_sim/scripts/verify/pv_pip_unit_1008/**/*.log
+mobile_robot_gz_sim/scripts/verify/pv_pip_unit_1008/**/*.err
+
+# generated big maps (bigmap_1009/make_big_maps.sh writes them to ${SIM_MAPS_BIG}); never commit (s3 = 200 MB)
+sim_maps_big/
+net_grid34*_s2.pgm
+net_grid34*_s3.pgm
+
+# [11-05 이식] 판 결과를 실수로 저장소 안에 쓴 경우 (SIM_RUNS 를 저장소 안으로 잡거나 도구를 저장소 안에서 돌렸을 때)
+/sim_runs/
+res_monitor.log
+res_monitor.log.json
+proc_watch.csv
+proc_watch.out
+
+# [11-05 이식] agent 분석 scratch (덤프·일회용 스크립트, 이 PC 절대경로가 들어 있다) — 판·빌드에 안 쓰여 이 PC 에만 둔다.
+#   gc003_plan_1103/check.md 가 인용하는 sim_amhs_audit_1103/amhs_res1/scratch/race.py·scan.py 두 개만 넣는다.
+#   기록으로 다 넣으려면 아래 네 줄을 지운다.
+mobile_robot_gz_sim/scripts/verify/**/scratch/**
+mobile_robot_gz_sim/scripts/verify/**/scratch_collmodel/**
+!mobile_robot_gz_sim/scripts/verify/sim_amhs_audit_1103/amhs_res1/scratch/race.py
+!mobile_robot_gz_sim/scripts/verify/sim_amhs_audit_1103/amhs_res1/scratch/scan.py
+
+# [S4h 11-17] D3 — CAD 와 CAD 파생물은 git 에 넣지 않는다. 판은 SIM_CAD_DIR (기본 SIM_PRIV_DIR = v2_ws/src/amr_sim_private, git 아님) 에서 뜬다 (isaac/ws/sync_src.sh).
+#   isaac/assets/robot_cad = CAD fleet USD·scanband (build_report.json 의 출처가 assets/amr_cad), /assets = CAD 메시.
+/isaac/assets/robot_cad/
+/assets/
+# Isaac 쪽 판·도구 생성물 (IFW 에서 옮긴 isaac/ 아래)
+/isaac/logs/
+/isaac/**/logs/
+/isaac/carto/runs/
+# [정리 11-18] docs/history = 옛 작업 공간 문서 사본 (텍스트만). 큰 파일·바이너리·CAD 파생은 amr_sim_private/history 로 (docs/history/README.md)
+/docs/history/**/*.usd
+/docs/history/**/*.usda
+/docs/history/**/*.usdc
+/docs/history/**/*.usdz
+/docs/history/**/*.npy
+/docs/history/**/*.stl
+/docs/history/**/*.STL
+/docs/history/**/*.obj
+/docs/history/**/*.dae
+/docs/history/**/*.png
+/docs/history/**/*.jpg
+/docs/history/**/*.pbstream
+/docs/history/**/*.bag
+/docs/history/**/*.deb
+/docs/history/**/*.db3
+/docs/history/**/*.mcap

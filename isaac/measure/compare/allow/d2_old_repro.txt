@@ -1,0 +1,9 @@
+# [dflt2 11-20] 옛 판 재현 (SIM_RSP=sim SIM_NAV2_LAUNCH=copy SIM_CARTO_P2L=0 을 준 판, 7f16537..b0e325d 판 재현이면 + SIM_FIELD_INCLUDE=ac)
+#   대 옛 판 (기본 sim·copy·끔 시절): 준 env 의 기록 줄만 허용. 인자·RUN_INFO·launch.log 는 같아야 한다 (허용 없음).
+#   code_md5 는 code_md5_allow*.py 가 git 에서 따로 만든다. odom2d 전 판은 allow/o2d_off_repro.txt 도 같이 준다.
+#   근거: dry d_d2n_old 대 d_d2b_old = code_md5 뿐, d_d2n_oldac 대 d_d2b_none = code_md5 + 이 줄 + field_include:=ac 인자·launch.log 한 줄
+#   (docs/history/exec_dflt2/DEFAULTS.md 2장). SIM_FIELD_INCLUDE=ac 판 재현의 launch.log 줄은 allow/s9_field_include.txt 의 3 번이 받는다.
+^PREFLIGHT\| INFO env SIM_RSP=sim$
+^PREFLIGHT\| INFO env SIM_NAV2_LAUNCH=copy$
+^PREFLIGHT\| INFO env SIM_CARTO_P2L=0$
+^PREFLIGHT\| INFO env SIM_FIELD_INCLUDE=ac$

@@ -1,0 +1,14 @@
+{
+ "_설명": "[10-07 Q45-2 2차] 장애물 앞에 이미 멈춘 로봇 (obstacle 비트 켜짐, phase 2) 에 관제 pause → 관제 resume. 현장 Windows 는 비트가 꺼질 때까지 8018 을 안 보낸다 — ROS 관제 pause 가 남아 fleet·BT 가 우회를 못 하면 상자를 치울 때까지 교착. 출발 전 약 5.7 m 앞에 상자, STATUS pause 비트 3 s 이어지면 관제 pause 30 s, 보낸 뒤 150 s 에 상자 치움.",
+ "robots": {
+  "1": [
+   {"step": "mark", "name": "r1_up"},
+   {"step": "box_add", "name": "q45c", "x": -9.8, "y": 3.6, "size": 0.6},
+   {"step": "sleep", "sec": 3},
+   {"step": "route", "names": ["PE"], "expect": "any", "start_timeout": 120, "goal_timeout": 600,
+    "pause_on_fleet_pause": {"after": 3, "dur": 30},
+    "box_after_send": [{"op": "remove", "name": "q45c", "sec": 150}]},
+   {"step": "sleep", "sec": 60}
+  ]
+ }
+}

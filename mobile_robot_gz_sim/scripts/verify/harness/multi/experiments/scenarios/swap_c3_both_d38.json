@@ -1,0 +1,63 @@
+{
+ "_설명": "[10-06 goal 맞바꿈] ③ 둘 다 주행, 마지막 goal 맞바꿈, 출발 간격 3.8 m",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_up",
+    "timeout": 120
+   },
+   {
+    "step": "loop",
+    "count": 6,
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "P2"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "step": "mark",
+    "name": "r2_up"
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_up",
+    "timeout": 120
+   },
+   {
+    "step": "loop",
+    "count": 6,
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "P1"
+      ],
+      "expect": "any",
+      "goal_timeout": 300
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ]
+ }
+}

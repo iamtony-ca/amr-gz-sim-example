@@ -1,0 +1,47 @@
+# =====================================================================
+# sim_overlay.yaml — 현장 Nav2 params 위에 얹는 sim 공통 차이
+#
+# 소스는 언제나 현장 원본이다:
+#   $(find-pkg-share amr_bringup)/params/nav2_params.yaml
+# sim 은 그 파일을 복사하지 않고, 이 파일에 적힌 차이만 launch 시점에 덮어쓴다.
+# (scripts/make_sim_params.py 가 병합한다)
+#
+# sim 은 두 트랙으로 돌린다:
+#   1) cartographer 트랙 (기본, 현장과 동일한 pure-localization)
+#        현장 nav2_params.yaml + 이 파일
+#   2) amcl 트랙 (sim 전용 비교/디버깅용)
+#        현장 nav2_params.yaml + 이 파일 + params/sim_overlay_amcl.yaml
+# 이 파일은 두 트랙 공통이다. AMCL 에만 필요한 것은 여기 넣지 말 것.
+#
+# [원칙] 이 파일에는 "sim 에서 물리적으로 불가능한 것" 만 적는다.
+#        항목이 늘어나는 것은 그만큼 현장과 어긋난다는 뜻이므로, 추가하기 전에
+#        현장 쪽 값을 그대로 쓸 방법이 정말 없는지 먼저 확인할 것.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# [1] 이 환경에서 로드할 수 없는 costmap 레이어 제거
+#
+# nvblox_layer -> "nvblox::nav2::NvbloxCostmapLayer" (isaac_ros_nvblox/nvblox_nav2)
+#   isaac_ros_nvblox 는 CUDA 가 필요해 이 컨테이너에 빌드되어 있지 않다
+#   (src/amhs/software/isaac_ros_nvblox/isaac_ros_nvblox/COLCON_IGNORE, nvcc 없음).
+#   남겨두면 costmap configure 가 pluginlib 에러로 실패하고 controller_server /
+#   planner_server 가 unconfigured 로 남아 Nav2 bringup 전체가 죽는다.
+#
+# agent_layer 는 제거하지 않는다. multi_agent_nav2 는 CUDA 가 필요없고 소스가
+# 워크스페이스에 있으므로 그냥 빌드하면 현장과 똑같이 쓸 수 있다.
+#   colcon build --symlink-install --packages-select multi_agent_nav2
+#
+# zed_front_object / zed_front_layer / zed_rear_layer / zed_right_layer /
+# zed_left_layer 도 제거하지 않는다. 전부 평범한 nav2_costmap_2d::ObstacleLayer 라
+# 플러그인 로드는 정상이고, sim 에 ZED 가 없어 데이터만 안 들어올 뿐이다.
+# ---------------------------------------------------------------------
+remove_costmap_plugins:
+  - nvblox_layer
+
+# ---------------------------------------------------------------------
+# [2] sim 에 존재하지 않는 센서 토픽 치환 — [S9 항목 2, 11-20] 두 파일로 옮겼다 (값은 그대로):
+#   sim_overlay_scan.yaml  두 costmap obstacle_layer.scan_points2.topic → /scan
+#   sim_overlay_cm.yaml    collision_monitor laser_scan_source → scan /scan
+# make_sim_params.overlays_for() 가 이 파일 → scan → cm (→ amcl) 순서로 얹는다 (병합 결과는 예전 한 파일일 때와 같다).
+# SIM_CARTO_P2L=1|cm (carto 판, 기본 끔) 이면 scan (cm 이면 cm 도) 을 빼고 현장 값 (/scan_laserscan, pointcloud /scan_matched_points2) 을 쓴다.
+# ---------------------------------------------------------------------

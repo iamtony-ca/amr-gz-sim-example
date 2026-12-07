@@ -1,0 +1,15 @@
+# [S5b 11-18] SIM_ODOM_2D 켬 (B) 대 끔 (A) 비교의 허용 구조 차이 — 설계 S5B_DESIGN.md 5.2절. 한 줄에 정규식 하나 ("<출처>| <내용>").
+# code_md5 는 code_md5_allow_s5.py 가 git 에서 따로 만든다. effective_*·AMHS_DEVIATION·노드 목록은 허용 없음 (같아야 한다).
+# 주의: mode_args·isaac_args 줄은 A 쪽 값도 걸린다. 판정 때 손으로 본다: 허용된 차이가 A·B 한 건씩이고 B 값 = A 값 + ' --odom-2d'.
+# 1. RUN_INFO modes 줄: odom_2d=1 (B 만), mode_args 에 --odom-2d
+^RUN_INFO\| modes\.odom_2d=1$
+^RUN_INFO\| modes\.mode_args=
+# 2. RUN_INFO isaac_args 의 나머지 토큰 (shlex 로 '=' 없는 토큰이 '.+' 항목이 된다)
+^RUN_INFO\| \.\+ .*--map-offset
+# 3. gz: RUN_INFO odom_2d=1 odom_2d_src=gz_diffdrive (B 만)
+^RUN_INFO\| odom_2d(_src)?=
+# 4. PREFLIGHT: SIM_ODOM_2D env 줄 (B 만)
+^PREFLIGHT\| INFO env SIM_ODOM_2D=1$
+# 5. launch.log: modes 줄, Isaac 월드 기동 줄 (인자에 --odom-2d)
+^launch\.log\| \[<T>\] modes robot=
+^launch\.log\| \[<T>\] Isaac 월드 기동 \(

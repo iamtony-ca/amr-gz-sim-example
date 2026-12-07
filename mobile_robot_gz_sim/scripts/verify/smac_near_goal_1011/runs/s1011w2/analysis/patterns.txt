@@ -1,0 +1,140 @@
+# FAIL_DUBINS_FEASIBLE 분포 (값 = 해당 범주 수 / 같은 조건에서 보낸 수)
+
+
+## grid34_r003 / dyn: 보낸 3063, FAIL_DUBINS_FEASIBLE 10
+  dist[m]                      0.0-0.5:1/472, 0.5-1.0:1/888, 1.0-1.5:1/618, 1.5-2.0:3/398, 2.0-2.5:1/359, 2.5-3.0:3/328
+  bearing(start 기준)            back:0/412, back-left:1/343, back-right:0/339, front:3/417, front-left:2/367, front-right:0/334, left:1/401, right:3/450
+  goal yaw - start yaw         135-180:2/779, 15-45:0/388, 45-90:2/733, 90-135:2/730, |dyaw|<15:4/433
+  area                         corner:0/239, corridor:3/804, dead_end:3/735, junction:2/772, near_wall:2/513
+  goal_clear_insc[m]           <0.1:5/202, <0.2:1/434, <0.3:1/498, <0.5:2/1152, <1.0:1/777
+  start_clear_insc[m]          <0.1:2/316, <0.2:0/197, <0.3:1/292, <0.5:5/1468, <1.0:2/790
+  bin_class((gbin-sbin)%inc)   0/4:2/774, 1/4:2/711, 2/4:5/756, 3/4:1/822
+  dubins_shortest_free         False:3/1651, True:7/1412
+  ae_len_ok(Dubins최단<=1.5m)    False:9/2667, True:1/396
+  yaw_sampling                 axis/axis:5/888, axis/unif:1/765, unif/axis:0/757, unif/unif:4/653
+  error_name(wall>=4.5s)      NO_VALID_PATH:1, START_OCCUPIED:1, TIMEOUT:8
+  feasible_by                 curve:10
+
+## grid34_r003 / static: 보낸 3063, FAIL_DUBINS_FEASIBLE 10
+  dist[m]                      0.0-0.5:1/472, 0.5-1.0:1/888, 1.0-1.5:1/618, 1.5-2.0:3/398, 2.0-2.5:1/359, 2.5-3.0:3/328
+  bearing(start 기준)            back:0/412, back-left:1/343, back-right:0/339, front:3/417, front-left:2/367, front-right:0/334, left:1/401, right:3/450
+  goal yaw - start yaw         135-180:2/779, 15-45:0/388, 45-90:2/733, 90-135:2/730, |dyaw|<15:4/433
+  area                         corner:0/239, corridor:3/804, dead_end:3/735, junction:2/772, near_wall:2/513
+  goal_clear_insc[m]           <0.1:5/202, <0.2:1/434, <0.3:1/497, <0.5:2/1153, <1.0:1/777
+  start_clear_insc[m]          <0.1:2/316, <0.2:0/197, <0.3:1/292, <0.5:5/1468, <1.0:2/790
+  bin_class((gbin-sbin)%inc)   0/4:2/774, 1/4:2/711, 2/4:5/756, 3/4:1/822
+  dubins_shortest_free         False:3/1651, True:7/1412
+  ae_len_ok(Dubins최단<=1.5m)    False:9/2667, True:1/396
+  yaw_sampling                 :10/3063
+  error_name(wall>=4.5s)      NO_VALID_PATH:1, START_OCCUPIED:1, TIMEOUT:8
+  feasible_by                 curve:10
+
+## grid34_r005 / dyn: 보낸 3233, FAIL_DUBINS_FEASIBLE 20
+  dist[m]                      0.0-0.5:0/439, 0.5-1.0:7/921, 1.0-1.5:5/638, 1.5-2.0:5/440, 2.0-2.5:2/414, 2.5-3.0:1/381
+  bearing(start 기준)            back:1/463, back-left:2/354, back-right:1/341, front:4/422, front-left:2/372, front-right:2/351, left:2/466, right:6/464
+  goal yaw - start yaw         135-180:8/815, 15-45:1/418, 45-90:4/794, 90-135:4/758, |dyaw|<15:3/448
+  area                         corner:1/245, corridor:8/888, dead_end:2/792, junction:4/878, near_wall:5/430
+  goal_clear_insc[m]           <0.1:5/31, <0.2:6/329, <0.3:2/484, <0.5:3/1215, <1.0:4/1174
+  start_clear_insc[m]          <0.1:1/44, <0.2:4/170, <0.3:5/598, <0.5:5/1178, <1.0:5/1243
+  bin_class((gbin-sbin)%inc)   0/6:4/572, 1/6:4/540, 2/6:6/528, 3/6:1/464, 4/6:2/551, 5/6:3/578
+  dubins_shortest_free         False:2/1743, True:18/1490
+  ae_len_ok(Dubins최단<=1.5m)    False:17/2819, True:3/414
+  yaw_sampling                 axis/axis:4/865, axis/unif:6/783, unif/axis:5/838, unif/unif:5/747
+  error_name(wall>=4.5s)      START_OCCUPIED:3, NO_VALID_PATH:17
+  feasible_by                 curve:20
+
+## grid34_r005 / static: 보낸 3233, FAIL_DUBINS_FEASIBLE 20
+  dist[m]                      0.0-0.5:0/439, 0.5-1.0:7/921, 1.0-1.5:5/638, 1.5-2.0:5/440, 2.0-2.5:2/414, 2.5-3.0:1/381
+  bearing(start 기준)            back:1/463, back-left:2/354, back-right:1/341, front:4/422, front-left:2/372, front-right:2/351, left:2/466, right:6/464
+  goal yaw - start yaw         135-180:8/815, 15-45:1/418, 45-90:4/794, 90-135:4/758, |dyaw|<15:3/448
+  area                         corner:1/245, corridor:8/888, dead_end:2/792, junction:4/878, near_wall:5/430
+  goal_clear_insc[m]           <0.1:5/31, <0.2:6/329, <0.3:2/484, <0.5:3/1216, <1.0:4/1173
+  start_clear_insc[m]          <0.1:1/44, <0.2:4/170, <0.3:5/598, <0.5:5/1178, <1.0:5/1243
+  bin_class((gbin-sbin)%inc)   0/6:4/572, 1/6:4/540, 2/6:6/528, 3/6:1/464, 4/6:2/551, 5/6:3/578
+  dubins_shortest_free         False:2/1743, True:18/1490
+  ae_len_ok(Dubins최단<=1.5m)    False:17/2819, True:3/414
+  yaw_sampling                 :20/3233
+  error_name(wall>=4.5s)      START_OCCUPIED:3, NO_VALID_PATH:17
+  feasible_by                 curve:20
+
+# 실패 범주별: 점 로봇(center cost<253) Dubins r=0.3 곡선 존재 수 / 실패 수  (= 사람이 "회전 반경 곡선이 들어갈 공간이 있다" 고 볼 만한 경우)
+  grid34_r003/dyn: DUBINS_FEASIBLE:10/10, RS_ONLY_FEASIBLE:134/484, NO_FEASIBLE_FOUND:50/122
+  grid34_r003/static: DUBINS_FEASIBLE:10/10, RS_ONLY_FEASIBLE:134/479, NO_FEASIBLE_FOUND:50/127
+  grid34_r005/dyn: DUBINS_FEASIBLE:20/20, RS_ONLY_FEASIBLE:210/524, NO_FEASIBLE_FOUND:74/125
+  grid34_r005/static: DUBINS_FEASIBLE:20/20, RS_ONLY_FEASIBLE:210/524, NO_FEASIBLE_FOUND:74/125
+
+# INTUITIVE 실패 분포 (RS_ONLY/NO_FEASIBLE 중 점 로봇 Dubins 곡선이 있는 것; 값 = 수/보낸 수)
+
+## grid34_r003 / dyn: 보낸 3063, INTUITIVE 184
+  dist[m]                      0.0-0.5:28/472, 0.5-1.0:62/888, 1.0-1.5:35/618, 1.5-2.0:23/398, 2.0-2.5:21/359, 2.5-3.0:15/328
+  bearing(start 기준)            back:26/412, back-left:29/343, back-right:21/339, front:18/417, front-left:19/367, front-right:23/334, left:26/401, right:22/450
+  goal yaw - start yaw         135-180:45/779, 15-45:21/388, 45-90:48/733, 90-135:41/730, |dyaw|<15:29/433
+  area                         corner:22/239, corridor:39/804, dead_end:57/735, junction:27/772, near_wall:39/513
+  goal_clear_insc[m]           <0.1:17/202, <0.2:36/434, <0.3:32/498, <0.5:75/1152, <1.0:24/777
+  start_clear_insc[m]          <0.1:37/316, <0.2:2/197, <0.3:17/292, <0.5:104/1468, <1.0:24/790
+  bin_class((gbin-sbin)%inc)   0/4:53/774, 1/4:37/711, 2/4:50/756, 3/4:44/822
+  error_name                  NO_VALID_PATH:68, TIMEOUT:96, START_OCCUPIED:20
+
+## grid34_r003 / static: 보낸 3063, INTUITIVE 184
+  dist[m]                      0.0-0.5:28/472, 0.5-1.0:62/888, 1.0-1.5:35/618, 1.5-2.0:23/398, 2.0-2.5:21/359, 2.5-3.0:15/328
+  bearing(start 기준)            back:26/412, back-left:29/343, back-right:21/339, front:18/417, front-left:19/367, front-right:23/334, left:26/401, right:22/450
+  goal yaw - start yaw         135-180:45/779, 15-45:21/388, 45-90:48/733, 90-135:41/730, |dyaw|<15:29/433
+  area                         corner:22/239, corridor:39/804, dead_end:57/735, junction:27/772, near_wall:39/513
+  goal_clear_insc[m]           <0.1:17/202, <0.2:36/434, <0.3:32/497, <0.5:75/1153, <1.0:24/777
+  start_clear_insc[m]          <0.1:37/316, <0.2:2/197, <0.3:17/292, <0.5:104/1468, <1.0:24/790
+  bin_class((gbin-sbin)%inc)   0/4:53/774, 1/4:37/711, 2/4:50/756, 3/4:44/822
+  error_name                  NO_VALID_PATH:68, TIMEOUT:96, START_OCCUPIED:20
+
+## grid34_r005 / dyn: 보낸 3233, INTUITIVE 284
+  dist[m]                      0.0-0.5:34/439, 0.5-1.0:88/921, 1.0-1.5:56/638, 1.5-2.0:42/440, 2.0-2.5:36/414, 2.5-3.0:28/381
+  bearing(start 기준)            back:48/463, back-left:31/354, back-right:42/341, front:24/422, front-left:29/372, front-right:20/351, left:44/466, right:46/464
+  goal yaw - start yaw         135-180:68/815, 15-45:35/418, 45-90:67/794, 90-135:77/758, |dyaw|<15:37/448
+  area                         corner:37/245, corridor:78/888, dead_end:45/792, junction:57/878, near_wall:67/430
+  goal_clear_insc[m]           <0.1:18/31, <0.2:18/329, <0.3:43/484, <0.5:129/1215, <1.0:76/1174
+  start_clear_insc[m]          <0.1:20/44, <0.2:34/170, <0.3:62/598, <0.5:116/1178, <1.0:52/1243
+  bin_class((gbin-sbin)%inc)   0/6:43/572, 1/6:47/540, 2/6:47/528, 3/6:41/464, 4/6:54/551, 5/6:52/578
+  error_name                  NO_VALID_PATH:255, START_OCCUPIED:29
+
+## grid34_r005 / static: 보낸 3233, INTUITIVE 284
+  dist[m]                      0.0-0.5:34/439, 0.5-1.0:87/921, 1.0-1.5:56/638, 1.5-2.0:43/440, 2.0-2.5:36/414, 2.5-3.0:28/381
+  bearing(start 기준)            back:48/463, back-left:31/354, back-right:42/341, front:23/422, front-left:29/372, front-right:20/351, left:44/466, right:47/464
+  goal yaw - start yaw         135-180:68/815, 15-45:35/418, 45-90:67/794, 90-135:77/758, |dyaw|<15:37/448
+  area                         corner:36/245, corridor:78/888, dead_end:45/792, junction:58/878, near_wall:67/430
+  goal_clear_insc[m]           <0.1:18/31, <0.2:17/329, <0.3:44/484, <0.5:129/1216, <1.0:76/1173
+  start_clear_insc[m]          <0.1:20/44, <0.2:34/170, <0.3:63/598, <0.5:116/1178, <1.0:51/1243
+  bin_class((gbin-sbin)%inc)   0/6:43/572, 1/6:47/540, 2/6:47/528, 3/6:41/464, 4/6:55/551, 5/6:51/578
+  error_name                  NO_VALID_PATH:255, START_OCCUPIED:29
+
+# 전체 실패 범주별 error_name
+  grid34_r003/dyn: DUBINS_FEASIBLE:NO_VALID_PATH=1, DUBINS_FEASIBLE:START_OCCUPIED=1, DUBINS_FEASIBLE:TIMEOUT=8, NO_FEASIBLE_FOUND:NO_VALID_PATH=31, NO_FEASIBLE_FOUND:START_OCCUPIED=41, NO_FEASIBLE_FOUND:TIMEOUT=50, RS_ONLY_FEASIBLE:NO_VALID_PATH=186, RS_ONLY_FEASIBLE:START_OCCUPIED=53, RS_ONLY_FEASIBLE:TIMEOUT=245
+  grid34_r003/static: DUBINS_FEASIBLE:NO_VALID_PATH=1, DUBINS_FEASIBLE:START_OCCUPIED=1, DUBINS_FEASIBLE:TIMEOUT=8, NO_FEASIBLE_FOUND:NO_VALID_PATH=34, NO_FEASIBLE_FOUND:START_OCCUPIED=41, NO_FEASIBLE_FOUND:TIMEOUT=52, RS_ONLY_FEASIBLE:NO_VALID_PATH=183, RS_ONLY_FEASIBLE:START_OCCUPIED=53, RS_ONLY_FEASIBLE:TIMEOUT=243
+  grid34_r005/dyn: DUBINS_FEASIBLE:NO_VALID_PATH=17, DUBINS_FEASIBLE:START_OCCUPIED=3, NO_FEASIBLE_FOUND:NO_VALID_PATH=86, NO_FEASIBLE_FOUND:START_OCCUPIED=39, RS_ONLY_FEASIBLE:NO_VALID_PATH=480, RS_ONLY_FEASIBLE:START_OCCUPIED=44
+  grid34_r005/static: DUBINS_FEASIBLE:NO_VALID_PATH=17, DUBINS_FEASIBLE:START_OCCUPIED=3, NO_FEASIBLE_FOUND:NO_VALID_PATH=86, NO_FEASIBLE_FOUND:START_OCCUPIED=39, RS_ONLY_FEASIBLE:NO_VALID_PATH=480, RS_ONLY_FEASIBLE:START_OCCUPIED=44
+
+# flip 표본: 원래 질의 결과(OK/FAIL) 와 다른 결과가 나온 변형이 있는 case 수
+  grid34_r003: 원래 OK 234건 중 섭동으로 실패가 나온 case 5 (변형 11/1868); 원래 FAIL 66건 중 섭동으로 성공이 나온 case 7 (변형 17/521)
+    FAIL_RS_ONLY_FEASIBLE    s=(-12.802,2.523,359.25) g=(-12.823,2.179,47.20) d=0.34 err=NO_VALID_PATH -> sx-0.01:OK/NONE
+    FAIL_NO_FEASIBLE_FOUND   s=(-8.513,1.608,268.07) g=(-7.920,1.048,-17.74) d=0.82 err=NO_VALID_PATH -> syaw+1.25:OK/NONE, syaw+2.5:OK/NONE, syaw-2.5:OK/NONE, sx+0.01:OK/NONE
+    FAIL_NO_FEASIBLE_FOUND   s=(-8.518,1.617,267.48) g=(-8.002,0.163,-130.42) d=1.54 err=NO_VALID_PATH -> syaw-1.25:OK/NONE, syaw+2.5:OK/NONE, syaw-2.5:OK/NONE
+    FAIL_NO_FEASIBLE_FOUND   s=(-10.818,3.432,1.86) g=(-10.184,4.391,86.12) d=1.15 err=START_OCCUPIED -> syaw-1.25:OK/NONE, syaw-2.5:OK/NONE
+    OK                       s=(-17.161,0.289,268.60) g=(-17.506,-0.450,127.53) d=0.82 err=NONE -> syaw+1.25:RS_ONLY_FEASIBLE/TIMEOUT, syaw+2.5:RS_ONLY_FEASIBLE/TIMEOUT, syaw-2.5:RS_ONLY_FEASIBLE/TIMEOUT
+    FAIL_NO_FEASIBLE_FOUND   s=(-6.506,3.438,182.97) g=(-7.579,3.483,87.64) d=1.07 err=START_OCCUPIED -> syaw-2.5:OK/NONE
+    OK                       s=(-13.543,-1.922,85.51) g=(-11.988,-3.903,176.43) d=2.52 err=NONE -> syaw+1.25:NO_FEASIBLE_FOUND/START_OCCUPIED, syaw+2.5:NO_FEASIBLE_FOUND/START_OCCUPIED, sx-0.01:NO_FEASIBLE_FOUND/START_OCCUPIED
+    FAIL_RS_ONLY_FEASIBLE    s=(-12.797,2.527,-3.53) g=(-10.427,4.095,87.23) d=2.84 err=NO_VALID_PATH -> syaw-1.25:OK/NONE, syaw-2.5:OK/NONE, sx-0.01:OK/NONE
+    FAIL_RS_ONLY_FEASIBLE    s=(-8.524,1.628,91.75) g=(-7.977,4.051,-178.88) d=2.48 err=NO_VALID_PATH -> syaw-1.25:OK/NONE, syaw+2.5:OK/NONE, syaw-2.5:OK/NONE
+    OK                       s=(-12.804,2.529,-4.72) g=(-13.997,3.536,167.12) d=1.56 err=NONE -> sx+0.01:NO_FEASIBLE_FOUND/NO_VALID_PATH
+    OK                       s=(-16.516,-0.498,-1.81) g=(-18.362,-2.115,-88.51) d=2.45 err=NONE -> sy-0.01:NO_FEASIBLE_FOUND/NO_VALID_PATH
+    OK                       s=(-13.546,-1.913,269.39) g=(-12.586,-2.099,-86.71) d=0.98 err=NONE -> syaw-1.25:NO_FEASIBLE_FOUND/START_OCCUPIED, syaw+2.5:NO_FEASIBLE_FOUND/START_OCCUPIED, syaw-2.5:NO_FEASIBLE_FOUND/START_OCCUPIED
+  grid34_r005: 원래 OK 242건 중 섭동으로 실패가 나온 case 4 (변형 9/1927); 원래 FAIL 58건 중 섭동으로 성공이 나온 case 8 (변형 20/460)
+    FAIL_NO_FEASIBLE_FOUND   s=(-13.415,4.516,2.92) g=(-12.843,3.312,-177.12) d=1.33 err=NO_VALID_PATH -> sy-0.01:OK/NONE
+    FAIL_NO_FEASIBLE_FOUND   s=(-3.518,-2.391,93.35) g=(-5.379,-3.999,-90.92) d=2.46 err=NO_VALID_PATH -> syaw-2.5:OK/NONE
+    FAIL_NO_FEASIBLE_FOUND   s=(-17.920,-3.833,313.91) g=(-17.575,-4.546,-2.47) d=0.79 err=NO_VALID_PATH -> syaw-1.25:OK/NONE, syaw+2.5:OK/NONE, syaw-2.5:OK/NONE, sx+0.01:OK/NONE, sy+0.01:OK/NONE, sx-0.01:OK/NONE, sy-0.01:OK/NONE
+    FAIL_RS_ONLY_FEASIBLE    s=(-8.539,0.549,111.71) g=(-7.949,-0.895,-99.53) d=1.56 err=NO_VALID_PATH -> syaw+2.5:OK/NONE, sx+0.01:OK/NONE, sy-0.01:OK/NONE
+    FAIL_NO_FEASIBLE_FOUND   s=(-9.814,-4.540,179.49) g=(-9.317,-3.624,1.21) d=1.04 err=NO_VALID_PATH -> syaw-1.25:OK/NONE, syaw-2.5:OK/NONE
+    FAIL_NO_FEASIBLE_FOUND   s=(-9.849,-4.549,180.18) g=(-8.044,-3.458,-85.59) d=2.11 err=NO_VALID_PATH -> syaw-2.5:OK/NONE
+    OK                       s=(-9.816,-4.526,1.50) g=(-9.170,-4.220,-89.34) d=0.71 err=NONE -> syaw-1.25:NO_FEASIBLE_FOUND/NO_VALID_PATH, syaw-2.5:NO_FEASIBLE_FOUND/NO_VALID_PATH
+    OK                       s=(-9.841,-4.514,2.13) g=(-9.955,-4.102,64.13) d=0.43 err=NONE -> syaw-1.25:NO_FEASIBLE_FOUND/NO_VALID_PATH, syaw-2.5:NO_FEASIBLE_FOUND/NO_VALID_PATH
+    OK                       s=(-18.210,0.622,181.80) g=(-16.661,0.284,176.28) d=1.59 err=NONE -> syaw-1.25:RS_ONLY_FEASIBLE/NO_VALID_PATH, syaw-2.5:RS_ONLY_FEASIBLE/NO_VALID_PATH, sx-0.01:RS_ONLY_FEASIBLE/NO_VALID_PATH
+    FAIL_DUBINS_FEASIBLE     s=(-15.906,-0.387,231.06) g=(-17.921,0.622,16.04) d=2.25 err=NO_VALID_PATH -> syaw-2.5:OK/NONE, sy+0.01:OK/NONE
+    FAIL_NO_FEASIBLE_FOUND   s=(-4.093,-4.507,184.53) g=(-3.963,-4.010,94.50) d=0.51 err=NO_VALID_PATH -> syaw-1.25:OK/NONE, syaw-2.5:OK/NONE, sy+0.01:OK/NONE
+    OK                       s=(-3.539,-2.355,269.49) g=(-2.954,-3.074,-92.13) d=0.93 err=NONE -> syaw-1.25:NO_FEASIBLE_FOUND/NO_VALID_PATH, syaw-2.5:NO_FEASIBLE_FOUND/NO_VALID_PATH

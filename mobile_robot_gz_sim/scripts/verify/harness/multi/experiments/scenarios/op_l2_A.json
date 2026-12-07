@@ -1,0 +1,78 @@
+{
+ "_설명": "[L2 S1+S2] 이적재 흉내 600 s(도킹 300 s) 뒤 새 명령 → 옛 시계 기동 0. 제자리 회전 +90/-90/+180, 600 s dwell 직후 회전",
+ "robots": {
+  "1": [
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ]
+   },
+   {
+    "step": "dwell",
+    "sec": 600,
+    "dock": 300
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ]
+   },
+   {
+    "step": "yaw",
+    "deg": 90
+   },
+   {
+    "step": "yaw",
+    "deg": -90
+   },
+   {
+    "step": "yaw",
+    "deg": 180
+   },
+   {
+    "step": "dwell",
+    "sec": 600
+   },
+   {
+    "step": "yaw",
+    "deg": 90
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

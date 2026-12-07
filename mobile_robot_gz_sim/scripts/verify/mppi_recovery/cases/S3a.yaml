@@ -1,0 +1,249 @@
+# [10-03] S3a — S1(F·open) + S1b(B·L·FL) 전체를 개선 변형으로 (끼임 자세 제외, C 후순위)
+- id: open_F
+  obstacles: []
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: open_REV
+  obstacles: []
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: open_UTURN
+  obstacles: []
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: open_SHIFT
+  obstacles: []
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+- id: F005_F
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: F005_REV
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: F005_UTURN
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: F005_SHIFT
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+- id: F015_F
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: F015_REV
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: F015_UTURN
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: F015_SHIFT
+  obstacles:
+  - {side: F, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+- id: B005_F
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: B005_REV
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: B005_UTURN
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: B005_SHIFT
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+- id: B015_F
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: B015_REV
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: B015_UTURN
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: B015_SHIFT
+  obstacles:
+  - {side: B, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, 0.4, 0]
+  - [3.0, 0.4, 0]
+  repeat: 2
+- id: L005_F
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: L005_REV
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: L005_UTURN
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: L005_SHIFT
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.05, along: 0.0}
+  goals:
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2
+- id: L015_F
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: L015_REV
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.15, along: 0.0}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: L015_UTURN
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.15, along: 0.0}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: L015_SHIFT
+  obstacles:
+  - {side: L, sx: 1.2, sy: 0.15, gap: 0.15, along: 0.0}
+  goals:
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2
+- id: FL005_F
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0, gap_y: 0.05}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: FL005_REV
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0, gap_y: 0.05}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: FL005_UTURN
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0, gap_y: 0.05}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: FL005_SHIFT
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.05, along: 0.0, gap_y: 0.05}
+  goals:
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2
+- id: FL015_F
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0, gap_y: 0.15}
+  goals:
+  - [1.5, 0, 0]
+  - [3.0, 0, 0]
+  repeat: 2
+- id: FL015_REV
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0, gap_y: 0.15}
+  goals:
+  - [-1.5, 0, 0]
+  - [-3.0, 0, 0]
+  repeat: 2
+- id: FL015_UTURN
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0, gap_y: 0.15}
+  goals:
+  - [-1.5, 0, 180]
+  - [-3.0, 0, 180]
+  repeat: 2
+- id: FL015_SHIFT
+  obstacles:
+  - {side: FL, sx: 0.3, sy: 0.3, gap: 0.15, along: 0.0, gap_y: 0.15}
+  goals:
+  - [1.5, -0.4, 0]
+  - [3.0, -0.4, 0]
+  repeat: 2

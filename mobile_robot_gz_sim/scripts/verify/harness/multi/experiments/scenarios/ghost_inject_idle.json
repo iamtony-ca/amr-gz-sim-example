@@ -1,0 +1,9 @@
+{
+ "_설명": "[10-11 ghost clear 재설계] bigmap_1009/ghost_clear_test.py 와 짝 (설명 bigmap_1009/GHOST_CLEAR_TEST.md). 로봇은 스폰 자리 S (-17.6, 4.0) 에 서 있기만 한다 — 이동 명령이 없으니 navigation_manager 의 명령마다 fast_clear 도, BT 도 없다. 잔상은 도구가 가짜 LaserScan (/scan_zed_objects_front, frame ghost_sensor) 으로 (-10.5, 3.6) 에 만든다 (로봇에서 7.1 m). dwell 3000 s 는 40 분 판보다 길다 (판이 끝날 때까지 서 있음). 예전 상자 시나리오 ghost_clear_grid34.json 은 ghost_clear_grid34.json.bk261011 로만 남겼다.",
+ "robots": {
+  "1": [
+   {"step": "mark", "name": "r1_up"},
+   {"step": "dwell", "sec": 3000, "name": "ghost_idle"}
+  ]
+ }
+}

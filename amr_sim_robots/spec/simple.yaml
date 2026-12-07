@@ -1,0 +1,112 @@
+# [S6, D5] sim 로봇 B (simple) 사양 — 단일 원천. gz urdf/simple.urdf.xacro (xacro.load_yaml) 와 Isaac isaac/simple_usd.py 가 읽는다.
+#   숫자는 A (CAD fleet 로봇) 에서 tools/measure_cad_ref.py 로 쟀다. 측정 원자료 (단면 프로파일 등) 는 PRIV 에만 (D3, git 밖).
+#   좌표 base_link (= base_footprint, 바닥 중앙, x 앞). 단위 m, kg, kg·m², rad (따로 적은 것 빼고).
+#   바꾸면 tools/check_spec.py 를 다시 돌린다 (자기 hit 각, 접촉 상자 z, 질량 합, 라이다 자세, 단면 대조).
+schema: 1
+name: simple
+measure_ref:
+  path: PRIV/history/measure_layout/s6/measure/261119_s6m1/robot_b_measure.json
+  sha256: ab7bbf6880aaa898129f18429fa38a97bfb6401d383fb608a2aa84a764096cdf
+  tool: amr_sim_robots/tools/measure_cad_ref.py
+
+# 몸체 = A base_link (고정 링크 17 개를 합친 값: 몸체·로커·캐스터·팔·그리퍼). 출처 CAD/isaac/assets/robot_cad/amr_cad_fleet_fixed.usda /amr/base_link MassAPI
+base:
+  mass: 220.9457
+  com: [-0.004537631, -0.0017983419, 0.6401715]
+  # Isaac MassAPI 표현 (A 와 같은 수): 주관성 + 주축 (w, x, y, z)
+  diag: [13.285726, 47.37062, 48.258083]
+  pax_wxyz: [0.6390768, -0.2836452, -0.6611321, -0.27208555]
+  # gz URDF 표현: 몸체 축 텐서 (COM 기준) = R(pax) diag Rᵀ. check_spec.py 가 두 표현이 같은지 본다 (1e-6)
+  inertia: {ixx: 47.77709266, ixy: -0.42204449, ixz: 0.77951683, iyy: 47.80826057, iyz: -0.95199026, izz: 13.32907577}
+
+# 구동 바퀴 = A 바퀴 (충돌 구). 출처 fixed usda /amr/{left,right}_wheel_link, build_report.json wheel_r·wheel_sep, CAD urdf 관성
+wheel:
+  radius: 0.0675
+  y: 0.263          # left +y, right -y. 간격 0.526
+  z: 0.067493
+  width: 0.050      # visual 원통만 (CAD left_wheel_link_gz.usdc bbox y 폭, pxr). 충돌은 구
+  mass: 1.5072
+  left:
+    com: [-0.000006, -0.000228, 0.000003]
+    diag: [0.002284821, 0.002285489, 0.00403202]
+    pax_wxyz: [0.693333, -0.6933326, 0.13888593, 0.13888803]
+    inertia: {ixx: 0.00228492, ixy: -4.89006e-09, ixz: 2.37555e-07, iyy: 0.00403202, iyz: 2.03375e-09, izz: 0.00228539}
+  right:
+    com: [0.000003, 0.000228, -0.000006]
+    diag: [0.002284821, 0.002285489, 0.00403202]
+    pax_wxyz: [-0.3920533, 0.39205152, 0.58846766, 0.58846885]
+    inertia: {ixx: 0.00228539, ixy: -2.03375e-09, ixz: 2.37555e-07, iyy: 0.00403202, iyz: 4.89006e-09, izz: 0.00228492}
+
+# 캐스터 = A 의 고정 무마찰 구 (중심 높이 = 반지름, 바닥에 닿음). 출처 build_report.json caster_r·casters_xy, fixed usda collisions/caster_*
+caster:
+  radius: 0.0375
+  z: 0.0375
+  xy:
+    fl: [0.187, 0.187]
+    fr: [0.187, -0.187]
+    bl: [-0.187, 0.187]
+    br: [-0.187, -0.187]
+
+# 바퀴 관절 drive·articulation 솔버 = A (Isaac). 출처 fixed usda /amr/joints/*_wheel_joint, /amr/base_link
+drive:
+  damping: 1000.0
+  max_force: 50.0
+  stiffness: 0.0
+  max_joint_velocity_deg_s: 1800.0
+  joint_friction: 0.0
+solver:
+  position_iterations: 32
+  velocity_iterations: 1
+  sleep_threshold: 0.0
+  stabilization_threshold: 0.0
+  self_collisions: false
+
+# 라이다·IMU = amhs v5 실물 TF (AM/mobile_robot/mobile_robot_description/urdf/include/mobile_robot_v5.urdf.xacro:123-134,
+#   legacy xacro·run_fleet LIDARS 와 같음). 빔은 legacy gz 블록 그대로 (스캔 A).
+lidars:
+  front: {link: front_laser_link, topic: f_scan, xyz: [0.218, -0.218, 0.190], rpy: [3.141592653589793, 0.0, -0.7853981633974483]}
+  back: {link: back_laser_link, topic: b_scan, xyz: [-0.218, 0.218, 0.190], rpy: [3.141592653589793, 0.0, 2.356194490192345]}
+  samples: 541
+  half_fov: 2.31
+  update_rate: 12.5
+  range: [0.10, 20.0]
+imu: {link: imu_link, xyz: [0.0, 0.0, 0.0], update_rate: 50}
+
+# 다른 로봇 라이다가 보는 형상 (gz: visual, Isaac: 접촉 없는 lidar-only 충돌체). CAD 단면 (scanband_gz_tris.npy) 에서 잼:
+#   z 0.190 코어 반폭 0.2100 (면 거리 0.2097–0.2103), 슬롯 z 0.165–0.215 (r(0°) < 0.25), 셸 반폭 0.295 (z 0.150).
+#   라이다 쪽 두 모서리는 코어가 잘려 있다 (노치: 앞 x > 0.133 이고 y < −0.113, 뒤 x < −0.133 이고 y > 0.113; 측정 0.1330/0.1130,
+#   0.1328/0.1130). 그 안에 nanoScan3 하우징 = 라이다 원점 중심 원 r 0.038 (측정 중앙 0.0380, 0.0378–0.0380).
+#   그래서 코어 = 상자 셋 (가운데 + 노치를 뺀 양옆), 하우징 = 원기둥 둘. 상자 하나 (노치 없음) 는 단면 p95 22 mm·최대 75 mm 라 쓰지 않는다.
+scanband:
+  boxes:
+    shell_lower: {x: [-0.295, 0.295], y: [-0.295, 0.295], z: [0.035, 0.165]}
+    core_mid: {x: [-0.133, 0.133], y: [-0.210, 0.210], z: [0.165, 0.215]}
+    core_back: {x: [-0.210, -0.133], y: [-0.210, 0.113], z: [0.165, 0.215]}
+    core_front: {x: [0.133, 0.210], y: [-0.113, 0.210], z: [0.165, 0.215]}
+    shell_upper: {x: [-0.295, 0.295], y: [-0.295, 0.295], z: [0.215, 0.642]}
+  cylinders:
+    housing_f: {xy: [0.218, -0.218], radius: 0.038, z: [0.165, 0.215]}
+    housing_b: {xy: [-0.218, 0.218], radius: 0.038, z: [0.165, 0.215]}
+
+# 접촉 외형 (D5: 상자 ±0.315 근사). A 의 hull_lower/upper (build_report.json contact_prisms: xy ±0.315, z 0.035–0.10 / 0.30–0.642)
+#   와 같은 z. 스캔면 구간 (z 0.10–0.30) 에는 접촉체가 없다 (A 와 같은 규칙). A 의 상부 상자 6 개 (z ≥ 0.64, 선반·벽·안테나) 는 넣지 않는다.
+contact:
+  boxes:
+    contact_lower: {x: [-0.315, 0.315], y: [-0.315, 0.315], z: [0.035, 0.100]}
+    contact_upper: {x: [-0.315, 0.315], y: [-0.315, 0.315], z: [0.300, 0.642]}
+
+# 구동 한계 (몸체 축, legacy xacro dd_* = 현장 roboteq 값)
+limits: {max_v: 1.0, max_w: 2.0, acc_v: 0.5, dec_v: 2.1, acc_w: 1.90, dec_w: 7.98}
+
+# gz 전용 (legacy xacro 의 같은 블록 값)
+gz:
+  # DiffDrive 명령 간격. 처음은 기하값 (2·wheel.y). legacy 는 기하 0.445 대신 0.41 (scrub 보정) 을 썼다 — 회전 시험 (S6.md) 으로 정한다
+  diffdrive_wheel_separation: 0.526
+  wheel_joint: {effort: 250.0, velocity: 31.4159}   # effort = legacy, velocity = A maxJointVelocity 1800 °/s
+  wheel_surface: {mu: 1.5, mu2: 0.5, fdir1: "1 0 0", min_depth: 0.001}
+  caster_surface: {mu: 0.0, mu2: 0.0, kp: 1000000.0, kd: 1.0, min_depth: 0.001}
+  imu_stdev: 0.00017
+
+# 참고 (읽기만, B 가 바꾸지 않음): amhs footprint. local [[0.32, 0.315], [0.32, -0.315], [-0.315, -0.315], [-0.315, 0.315]],
+#   global·path_validator 0.315 사각 (measure JSON footprint).
+footprint_margin: 0.005   # check_spec: 접촉 상자 ⊂ footprint + 이 값

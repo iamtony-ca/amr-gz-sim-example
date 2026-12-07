@@ -1,0 +1,318 @@
+<?xml version="1.0"?>
+<!--
+  [S6, D5] sim 로봇 B (simple) — gz sim (Harmonic) URDF. 메시 0 (CAD 메시·STL 을 쓰지 않는다).
+  숫자는 모두 spec/simple.yaml (xacro.load_yaml) 에서 온다. 여기에 숫자를 다시 적지 않는다.
+  legacy (mobile_robot_gz_sim/urdf/mobile_robot_gz.urdf.xacro, 동결) 와 다른 것: 몸체 visual·collision, 바퀴, 캐스터, 질량·관성,
+    DiffDrive wheel_separation·wheel_radius. 센서 (IMU·라이다 둘)·플러그인 (DiffDrive·JointStatePublisher·PosePublisher) 블록과
+    링크·관절 이름은 legacy 와 같다 — tools/check_spec.py urdf 대조가 확인한다 (허용 차이 wheel_separation·wheel_radius 두 값).
+  인자: gz_prefix·lidar_noise·lidar_res (legacy 와 같은 이름·기본값), spec_file (기본 이 패키지의 spec/simple.yaml).
+  구동 한계는 spec limits (legacy 의 dd_* 인자 기본값과 같은 값; dd_* 인자를 넘기는 곳은 없다).
+-->
+<robot name="mobile_robot" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:arg name="gz_prefix" default=""/>
+  <xacro:arg name="odom_child_frame" default="base_footprint"/>
+  <xacro:arg name="lidar_noise" default="0.01"/>
+  <xacro:arg name="lidar_res" default="0.01"/>
+  <xacro:arg name="spec_file" default="$(find amr_sim_robots)/spec/simple.yaml"/>
+  <!-- [O45 12-07] 접촉 몸체 반폭 (m). 빈값 (기본) = 예전 그대로 (spec 상자 ±0.315 / CAD hull). 값 (0.30–0.34, 실측 0.32) 이면
+       접촉 외형의 x·y 만 그 반폭으로 (상자 = ±값, CAD hull = 값/0.315 배). 다른 로봇 라이다가 보는 형상 (scanband) 은 그대로.
+       launch (spawn_robot) 가 env SIM_BODY_HALF 로 넘긴다. -->
+  <xacro:arg name="body_half" default=""/>
+
+  <xacro:property name="spec" value="${xacro.load_yaml('$(arg spec_file)')}"/>
+  <xacro:property name="lim" value="${spec['limits']}"/>
+
+  <xacro:include filename="$(find mobile_robot_description)/urdf/include/common_properties.urdf.xacro" />
+
+  <xacro:property name="wh" value="${spec['wheel']}"/>
+  <xacro:property name="cs" value="${spec['caster']}"/>
+  <xacro:property name="sb" value="${spec['scanband']}"/>
+  <xacro:property name="ct" value="${spec['contact']}"/>
+  <xacro:property name="body_half_v" value="$(arg body_half)"/>
+  <xacro:if value="${body_half_v != '' and not (0.30 &lt;= float(body_half_v) &lt;= 0.34)}">${xacro.fatal('body_half:=$(arg body_half) (빈값 또는 0.30–0.34 m)')}</xacro:if>
+  <xacro:property name="gzs" value="${spec['gz']}"/>
+  <xacro:property name="imu_stdev" value="${gzs['imu_stdev']}"/>
+
+  <!-- 상자 (spec 의 x/y/z 범위) 하나를 visual 또는 collision 으로 -->
+  <xacro:macro name="range_box" params="kind b">
+    <xacro:element xacro:name="${kind}">
+      <origin xyz="${(b['x'][0] + b['x'][1]) / 2} ${(b['y'][0] + b['y'][1]) / 2} ${(b['z'][0] + b['z'][1]) / 2}" rpy="0 0 0" />
+      <geometry>
+        <box size="${b['x'][1] - b['x'][0]} ${b['y'][1] - b['y'][0]} ${b['z'][1] - b['z'][0]}" />
+      </geometry>
+      <xacro:if value="${kind == 'visual'}">
+        <xacro:insert_block name="material_light_grey" />
+      </xacro:if>
+    </xacro:element>
+  </xacro:macro>
+  <!-- [O45] 접촉 상자: body_half 가 있으면 x·y 를 ±body_half 로 (z 는 spec 그대로) -->
+  <xacro:macro name="contact_box" params="b">
+    <xacro:if value="${body_half_v == ''}">
+      <xacro:range_box kind="collision" b="${b}" />
+    </xacro:if>
+    <xacro:unless value="${body_half_v == ''}">
+      <xacro:range_box kind="collision" b="${dict(x=[-float(body_half_v), float(body_half_v)], y=[-float(body_half_v), float(body_half_v)], z=b['z'])}" />
+    </xacro:unless>
+  </xacro:macro>
+  <xacro:macro name="housing_cyl" params="c">
+    <visual>
+      <origin xyz="${c['xy'][0]} ${c['xy'][1]} ${(c['z'][0] + c['z'][1]) / 2}" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="${c['radius']}" length="${c['z'][1] - c['z'][0]}" />
+      </geometry>
+      <xacro:insert_block name="material_black" />
+    </visual>
+  </xacro:macro>
+  <xacro:macro name="inertial_spec" params="m com t">
+    <inertial>
+      <origin xyz="${com[0]} ${com[1]} ${com[2]}" rpy="0 0 0" />
+      <mass value="${m}" />
+      <inertia ixx="${t['ixx']}" ixy="${t['ixy']}" ixz="${t['ixz']}" iyy="${t['iyy']}" iyz="${t['iyz']}" izz="${t['izz']}" />
+    </inertial>
+  </xacro:macro>
+
+  <!-- ========== 캐스터: legacy 매크로 꼴 (고정 무마찰 구). 질량 없음 (고정 관절이라 base_link 에 합쳐진다; base 질량 = A 그대로) ========== -->
+  <xacro:macro name="caster_wheel_gz" params="locationprefix">
+    <joint name="${locationprefix}_caster_joint" type="fixed">
+      <origin xyz="${cs['xy'][locationprefix][0]} ${cs['xy'][locationprefix][1]} ${cs['z']}" rpy="0 0 0" />
+      <parent link="base_link" />
+      <child link="${locationprefix}_caster_link" />
+    </joint>
+
+    <link name="${locationprefix}_caster_link">
+      <visual>
+        <geometry>
+          <sphere radius="${cs['radius']}" />
+        </geometry>
+        <xacro:insert_block name="material_dark_grey" />
+      </visual>
+      <collision>
+        <geometry>
+          <sphere radius="${cs['radius']}" />
+        </geometry>
+      </collision>
+    </link>
+
+    <gazebo reference="${locationprefix}_caster_link">
+      <collision name="${locationprefix}_caster_collision">
+        <surface>
+          <friction>
+            <ode>
+              <mu>${gzs['caster_surface']['mu']}</mu>
+              <mu2>${gzs['caster_surface']['mu2']}</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>${gzs['caster_surface']['kp']}</kp>
+              <kd>${gzs['caster_surface']['kd']}</kd>
+              <min_depth>${gzs['caster_surface']['min_depth']}</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- ========== BASE ========== -->
+  <link name="base_footprint" />
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+
+  <link name="base_link">
+    <xacro:inertial_spec m="${spec['base']['mass']}" com="${spec['base']['com']}" t="${spec['base']['inertia']}" />
+    <!-- 다른 로봇의 gpu_lidar 가 보는 형상 (scanband): 셸 위아래 + 코어 상자 셋 (라이다 쪽 노치) + 하우징 원기둥 둘 -->
+    <xacro:range_box kind="visual" b="${sb['boxes']['shell_lower']}" />
+    <xacro:range_box kind="visual" b="${sb['boxes']['core_mid']}" />
+    <xacro:range_box kind="visual" b="${sb['boxes']['core_back']}" />
+    <xacro:range_box kind="visual" b="${sb['boxes']['core_front']}" />
+    <xacro:range_box kind="visual" b="${sb['boxes']['shell_upper']}" />
+    <xacro:housing_cyl c="${sb['cylinders']['housing_f']}" />
+    <xacro:housing_cyl c="${sb['cylinders']['housing_b']}" />
+    <!-- 접촉 외형 (D5: 상자 ±0.315). 스캔면 구간 (z 0.10–0.30) 에는 없다 -->
+    <xacro:contact_box b="${ct['boxes']['contact_lower']}" />
+    <xacro:contact_box b="${ct['boxes']['contact_upper']}" />
+  </link>
+  <gazebo reference="base_link">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <!-- ========== IMU (legacy 와 같은 블록) ========== -->
+  <joint name="base_link_to_imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin xyz="${spec['imu']['xyz'][0]} ${spec['imu']['xyz'][1]} ${spec['imu']['xyz'][2]}" rpy="0 0 0" />
+  </joint>
+
+  <link name="imu_link" />
+
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>${spec['imu']['update_rate']}</update_rate>
+      <topic>$(arg gz_prefix)/imu</topic>
+      <gz_frame_id>imu_link</gz_frame_id>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0</mean><stddev>${imu_stdev}</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>${imu_stdev}</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>${imu_stdev}</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0</mean><stddev>${imu_stdev}</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>${imu_stdev}</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>${imu_stdev}</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+  <!-- ========== 라이다 둘 (자세 = amhs v5, 블록 = legacy). visual·질량 없음 (하우징은 base_link 원기둥) ========== -->
+  <xacro:macro name="laser" params="side name topic">
+    <xacro:property name="L" value="${spec['lidars'][side]}" />
+    <joint name="base_link_to_${side}_laser_joint" type="fixed">
+      <parent link="base_link" />
+      <child link="${side}_laser_link" />
+      <origin xyz="${L['xyz'][0]} ${L['xyz'][1]} ${L['xyz'][2]}" rpy="${L['rpy'][0]} ${L['rpy'][1]} ${L['rpy'][2]}" />
+    </joint>
+
+    <link name="${side}_laser_link" />
+
+    <gazebo reference="${side}_laser_link">
+      <material>Gazebo/FlatBlack</material>
+      <sensor name="${name}" type="gpu_lidar">
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>${spec['lidars']['update_rate']}</update_rate>
+        <topic>$(arg gz_prefix)/${topic}</topic>
+        <gz_frame_id>${side}_laser_link</gz_frame_id>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>${spec['lidars']['samples']}</samples>
+              <resolution>1</resolution>
+              <min_angle>${-spec['lidars']['half_fov']}</min_angle>
+              <max_angle>${spec['lidars']['half_fov']}</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>${'%.2f' % spec['lidars']['range'][0]}</min>
+            <max>${spec['lidars']['range'][1]}</max>
+            <resolution>$(arg lidar_res)</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>$(arg lidar_noise)</stddev>
+          </noise>
+        </ray>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+  <xacro:laser side="front" name="front_laser" topic="f_scan" />
+  <xacro:laser side="back" name="back_laser" topic="b_scan" />
+
+  <!-- ========== 구동 바퀴 (A 값: 충돌 구, visual 원통) ========== -->
+  <xacro:macro name="drive_wheel" params="side sign">
+    <joint name="${side}_wheel_joint" type="continuous">
+      <origin xyz="0.0 ${sign * wh['y']} ${wh['z']}" rpy="0 0 0" />
+      <parent link="base_link" />
+      <child link="${side}_wheel_link" />
+      <axis xyz="0 1 0" />
+      <limit effort="${gzs['wheel_joint']['effort']}" velocity="${gzs['wheel_joint']['velocity']}" />
+    </joint>
+
+    <link name="${side}_wheel_link">
+      <xacro:inertial_spec m="${wh['mass']}" com="${wh[side]['com']}" t="${wh[side]['inertia']}" />
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0" />
+        <geometry>
+          <cylinder radius="${wh['radius']}" length="${wh['width']}" />
+        </geometry>
+        <xacro:insert_block name="material_dark_grey" />
+      </visual>
+      <collision>
+        <geometry>
+          <sphere radius="${wh['radius']}" />
+        </geometry>
+      </collision>
+    </link>
+    <gazebo reference="${side}_wheel_link">
+      <collision name="${side}_wheel_collision">
+        <surface>
+          <friction>
+            <ode>
+              <mu>${gzs['wheel_surface']['mu']}</mu>
+              <mu2>${gzs['wheel_surface']['mu2']}</mu2>
+              <fdir1>${gzs['wheel_surface']['fdir1']}</fdir1>
+            </ode>
+          </friction>
+          <contact>
+            <ode><min_depth>${gzs['wheel_surface']['min_depth']}</min_depth></ode>
+          </contact>
+        </surface>
+      </collision>
+    </gazebo>
+  </xacro:macro>
+  <xacro:drive_wheel side="left" sign="1" />
+  <xacro:drive_wheel side="right" sign="-1" />
+
+  <xacro:caster_wheel_gz locationprefix="fl" />
+  <xacro:caster_wheel_gz locationprefix="fr" />
+  <xacro:caster_wheel_gz locationprefix="bl" />
+  <xacro:caster_wheel_gz locationprefix="br" />
+
+  <!-- ========== GZ SIM PLUGINS (legacy 와 같은 블록; 다른 값은 wheel_separation·wheel_radius) ========== -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${gzs['diffdrive_wheel_separation']}</wheel_separation>
+      <wheel_radius>${wh['radius']}</wheel_radius>
+      <max_linear_acceleration>${lim['acc_v']}</max_linear_acceleration>
+      <min_linear_acceleration>${-lim['dec_v']}</min_linear_acceleration>
+      <max_angular_acceleration>${lim['acc_w']}</max_angular_acceleration>
+      <min_angular_acceleration>${-lim['dec_w']}</min_angular_acceleration>
+      <max_linear_velocity>${lim['max_v']}</max_linear_velocity>
+      <min_linear_velocity>${-lim['max_v']}</min_linear_velocity>
+      <max_angular_velocity>${lim['max_w']}</max_angular_velocity>
+      <min_angular_velocity>${-lim['max_w']}</min_angular_velocity>
+      <topic>$(arg gz_prefix)/cmd_vel</topic>
+      <odom_topic>$(arg gz_prefix)/odom</odom_topic>
+      <tf_topic>$(arg gz_prefix)/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>$(arg odom_child_frame)</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+      <topic>$(arg gz_prefix)/joint_states</topic>
+      <update_rate>30</update_rate>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-pose-publisher-system"
+            name="gz::sim::systems::PosePublisher">
+      <publish_link_pose>false</publish_link_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <publish_model_pose>true</publish_model_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <update_frequency>30</update_frequency>
+      <static_publisher>false</static_publisher>
+    </plugin>
+  </gazebo>
+
+</robot>

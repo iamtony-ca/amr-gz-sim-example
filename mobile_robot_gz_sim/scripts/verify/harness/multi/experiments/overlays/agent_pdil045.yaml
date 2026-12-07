@@ -1,0 +1,21 @@
+# [sw68 dil E1 12-01] dilation A/B 팔 D (sim 전용): AgentLayer 이웃 경로 튜브 path_dilation_m -0.01 (code 기본, amhs yaml 에 키 없음) → -0.045.
+#   몸체 paint (dilation_m 0.02) 는 그대로 — 튜브만 path_dilation_m 이 정한다 (agent_layer.cpp:727 fillFootprintAt(fp, ps, path_dilation_m_, …)).
+#   -0.045 = 옛 0.315 사각 튜브 도달 (모서리 0.432 대 0.4355), yaw 0 튜브 끝 0.325 유지 (절벽 -0.0499). 설계 PRIV history/footprint_064/sw68/dil_ab/DESIGN_final.md.
+# 계획 #env 에 둘을 같이 준다 (없으면 audit_effective 가 OTHER 4 줄 → launch_multi exit 5):
+#   #env SIM_NAV2_OVERLAY=@REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/overlays/agent_pdil045.yaml
+#   #env SIM_DECLARED_KEYS=agent_layer.path_dilation_m
+# 기록: AMHS_DEVIATION DECL 4 줄 (amhs='<없음>' sim=-0.045, 2 costmap × 2 로봇), launch.log '(K 선언된 차이)' K +4,
+#   PREFLIGHT 'INFO overlay …agent_pdil045.yaml'·'INFO env SIM_NAV2_OVERLAY='·'INFO env SIM_DECLARED_KEYS=', PV_INFO sim_nav2_overlay=,
+#   r?.log 'AgentLayer initialized. Body dilation: 0.02, Path dilation: -0.04' (C++ %.2f, -0.05 로 찍혀도 같은 값) 로봇마다 2 줄.
+# 두 agent_layer block (amhs nav2_params local ~:1480, global ~:1985) 이 전부다 (static_nav 에는 agent_layer 없음).
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      agent_layer:
+        path_dilation_m: -0.045
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      agent_layer:
+        path_dilation_m: -0.045

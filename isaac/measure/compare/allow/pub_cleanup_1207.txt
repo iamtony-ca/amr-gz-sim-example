@@ -1,0 +1,5 @@
+# [12-07 공개 정리] dflt1207 기준 판 (정리 전) 과 정리 뒤 판을 비교할 때 허용할 줄:
+#   F54 sim 사본 AgentLayer (multi_agent_nav2_sim) 기록 줄 지움, Nav2 옛 사본 (navigation_launch_gz.py) 지움 → copy_sha=none
+^launch\.log\| \[<T>\] agent_layer_sim: 
+^PV_INFO\| multi_agent_nav2_sim_prefix=
+^RUN_INFO\| nav2_launch\.copy_sha=

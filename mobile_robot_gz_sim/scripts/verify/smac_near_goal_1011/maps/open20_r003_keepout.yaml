@@ -1,0 +1,7 @@
+image: open20_r003_keepout.pgm
+mode: scale
+resolution: 0.03
+origin: [-10.0, -10.0, 0.0]
+negate: 0
+occupied_thresh: 0.99
+free_thresh: 0.01

@@ -1,0 +1,19 @@
+# [sw68 dil E1 12-01] dilation A/B — agent_layer overlay 판 (팔 D: experiments/overlays/agent_pdil045.yaml + SIM_DECLARED_KEYS=agent_layer.path_dilation_m)
+#   대 같은 시나리오의 overlay 없는 판 (팔 A) — 허용 구조 차이. 한 줄에 정규식 하나 ("<출처>| <내용>", compare_runs.py 정규화 뒤: 시각 <T>, 경로 <RUN>/<WS>).
+#   설계 PRIV history/footprint_064/sw68/dil_ab/DESIGN_final.md 1장·5장 (설계 정규식 + 첫 compare 전에 미리 넣은 overlay 메아리 줄 2.·5.).
+#   (path_)? 는 팔 B (agent_dil03.yaml, dilation_m) 와 같이 쓰려고 둔다 — E1 시험은 D 만.
+#   그 밖의 effective params·노드 목록·modes·RUN_INFO 차이는 허용 없음 (같아야 한다).
+#   compare_runs 는 허용된 차이도 따로 보고한다: 4. 의 path_validator 줄은 md5·prefix 를 \S+ 로 받으므로 A·B 줄이 sim_nav2_overlay 만 다른지 눈으로 본다.
+# 1. effective nav2 params (키 평탄화: 로봇마다 두 costmap, A 쪽은 키 없음 → B만)
+^effective_r\d+/nav2_params_effective\.yaml\| (global|local)_costmap\.\1_costmap\.ros__parameters\.agent_layer\.(path_)?dilation_m: .*$
+# 2. AMHS_DEVIATION: DECL 줄 (D: amhs='<없음>' sim=-0.045, 로봇 2 × costmap 2 = 4 줄)
+^AMHS_DEVIATION\.txt\| DECL  effective_r\d+/nav2_params_effective\.yaml (global|local)_costmap\.\1_costmap\.ros__parameters\.agent_layer\.(path_)?dilation_m: .*$
+# 3. PREFLIGHT: overlay 줄 (preflight_amhs.py check 3.) 과 env 기록 줄 (SWITCH_ENV 'SIM_')
+^PREFLIGHT\| INFO (overlay \S+/agent_(dil03|pdil045)\.yaml|env SIM_NAV2_OVERLAY=.*|env SIM_DECLARED_KEYS=.*)$
+# 4. launch.log: 감사 요약 (선언된 차이 A 10 → D 14) 과 path_validator 줄 (PV_INFO 를 한 줄로 — sim_nav2_overlay 토큰)
+^launch\.log\| \[<T>\] amhs 기준 effective 비교 통과 \(\d+ 선언된 차이\)$
+^launch\.log\| \[<T>\] path_validator: pv_overlay=none replan_monitor_prefix=\S+ path_validator_bin_md5=\S* \S+ path_validator_params_md5=\S* multi_agent_nav2_prefix=\S+ lib_md5=\S* pv_start_delay_sec=0 sim_nav2_overlay=(none|\S+/agent_(dil03|pdil045)\.yaml) agent_full_mask_publish: .*$
+# 5. PV_INFO (compare_runs 는 구조 비교하지 않는다 — 설계 목록에 맞춰 둔다)
+^PV_INFO\| pv_start_delay_sec=\S+ sim_nav2_overlay=.*$
+# 6. [F54 sim 12-02] 12-02 뒤 판에만 있는 launch.log 기록 줄 (allow/f54_sim_lib_record.txt 와 같은 정규식) — 새 판을 12-01 A/D 와 비교할 때
+^launch\.log\| \[<T>\] agent_layer_sim: multi_agent_nav2_sim_prefix=\S+ sim_lib_md5=\S+ check_copy=(PASS|none)$

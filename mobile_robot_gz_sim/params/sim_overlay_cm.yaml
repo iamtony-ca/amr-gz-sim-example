@@ -1,0 +1,16 @@
+# =====================================================================
+# sim_overlay_cm.yaml — [S9 항목 2, 11-20] sim_overlay.yaml [2] 에서 떼어 낸 것 (값 그대로). 두 트랙 공통.
+#
+# collision_monitor 의 현장 소스는 cartographer 의 /scan_matched_points2 (라이다 클라우드) 다 — ZED 아님 (11-03 정정).
+# AMCL 트랙에는 cartographer 가 없으므로 합친 라이다 /scan 으로 바꾼다 (sim 대체, 밀도·지연이 현장과 다름).
+# (depth_cloud_source 는 현장에서도 enabled: false 라 건드리지 않는다)
+#
+# 빼는 때: SIM_CARTO_P2L=cm (launch carto_p2l:=cm, carto 판만). 현장 값 (pointcloud /scan_matched_points2, source_timeout 0.8 s)
+#   그대로 — 클라우드 주기가 0.8 s 를 넘으면 collision_monitor 가 멈춘다. scripts/make_sim_params.py overlays_for.
+# =====================================================================
+overrides:
+  collision_monitor:
+    ros__parameters:
+      laser_scan_source:
+        type: "scan"
+        topic: "/scan"

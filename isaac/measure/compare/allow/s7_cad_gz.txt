@@ -1,0 +1,20 @@
+# [S7 11-19] gz 판끼리 SIM_ROBOT=cad (A) / simple (B) / legacy 비교의 허용 구조 차이. 한 줄에 정규식 하나 ("<출처>| <내용>").
+# code_md5 는 code_md5_allow_s5.py 가 git 에서 따로 만든다. effective_*·AMHS_DEVIATION·노드 목록은 허용 없음 (같아야 한다).
+# 근거: docs/history/exec_s7_s8/S7_DESIGN.md 4.1절 5번, INTEGRATE.md 6장 1번 (launch_multi 가 export 하는 PREFLIGHT 세 줄).
+# 1. RUN_INFO 로봇 줄: cad (A) 는 캐시·조합, simple (B) 는 한 줄. legacy 는 줄 없음
+#    [S7 판 11-19 고침] compare_runs 는 RUN_INFO 줄을 key=value 토큰으로 쪼갠다 (S7_DESIGN.md 4.1절의 한 줄 규칙은 안 걸렸다). 토큰마다 한 줄.
+^RUN_INFO\| robot=cad$
+^RUN_INFO\| cad_gz_collision=(hull|box)$
+^RUN_INFO\| cad_gz_scanband=(skin|band)$
+^RUN_INFO\| cad_root=\S+$
+^RUN_INFO\| cad_root_kind=(sw|arg|SIM_CAD_DIR|repo|priv)$
+^RUN_INFO\| cache=\S+/cad_gz/[0-9a-f]{16}$
+^RUN_INFO\| key=[0-9a-f]{16}$
+^RUN_INFO\| robot=simple$
+# 2. PREFLIGHT env 줄: SIM_ROBOT, (cad 만) SIM_CAD_GZ_DIR·SIM_GZ_CAD_COLLISION·SIM_GZ_CAD_SCANBAND (기본값 hull·skin 도 export 된다)
+^PREFLIGHT\| INFO env SIM_ROBOT=(cad|simple)$
+^PREFLIGHT\| INFO env SIM_CAD_GZ_DIR=\S+/cad_gz/[0-9a-f]{16}$
+^PREFLIGHT\| INFO env SIM_GZ_CAD_COLLISION=(hull|box)$
+^PREFLIGHT\| INFO env SIM_GZ_CAD_SCANBAND=(skin|band)$
+# 3. gz_partition 값 (판마다 pid, allow/gz_partition.txt 와 같은 줄)
+^RUN_INFO\| gz_partition=sim_[A-Za-z0-9_.-]+_\d+$

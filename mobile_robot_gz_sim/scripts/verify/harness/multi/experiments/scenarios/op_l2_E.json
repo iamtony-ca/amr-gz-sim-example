@@ -1,0 +1,97 @@
+{
+ "_설명": "[L2 S9] 마지막 목표 점유 대기(fleet PAUSED) → nav_stuck(시험 90 s). 두 번째는 대기 15 s 째 관제 pause 30 s → nav_stuck 약 120 s",
+ "robots": {
+  "1": [
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "expect": "any",
+    "goal_timeout": 600,
+    "box_after_send": [
+     {
+      "op": "add",
+      "name": "goalbox",
+      "x": -15.5,
+      "y": 0.4,
+      "size": 0.5,
+      "sec": 5
+     }
+    ]
+   },
+   {
+    "step": "box_remove",
+    "name": "goalbox"
+   },
+   {
+    "step": "sleep",
+    "sec": 5
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2"
+    ],
+    "expect": "any"
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "expect": "any",
+    "goal_timeout": 600,
+    "box_after_send": [
+     {
+      "op": "add",
+      "name": "goalbox",
+      "x": -15.5,
+      "y": 0.4,
+      "size": 0.5,
+      "sec": 5
+     }
+    ],
+    "pause_on_fleet_pause": {
+     "after": 15,
+     "dur": 30
+    }
+   },
+   {
+    "step": "box_remove",
+    "name": "goalbox"
+   },
+   {
+    "step": "sleep",
+    "sec": 5
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2"
+    ],
+    "expect": "any"
+   },
+   {
+    "step": "mark",
+    "name": "done"
+   }
+  ]
+ }
+}

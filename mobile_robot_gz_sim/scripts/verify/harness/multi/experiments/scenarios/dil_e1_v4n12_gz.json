@@ -1,0 +1,1147 @@
+{
+ "_설명": "[sw68 dil E1 12-01] dilation A/B S1 E1 강제 만남 12 시행 (표 gz, r 0.12). r2 V4N 정지 중 r1 이 V4S_J 모퉁이 표 자리에 오면 r2 출발 → 첫 planner 호출 Start occupied 여부. 설계 PRIV history/footprint_064/sw68/dil_ab/DESIGN_final.md S1·M2·M3. 생성: gen_dil_scen.py",
+ "_gen": {
+  "table": "gz",
+  "points": [
+   [
+    -10,
+    -3.812,
+    3.663
+   ],
+   [
+    -20,
+    -3.731,
+    3.644
+   ],
+   [
+    -30,
+    -3.649,
+    3.611
+   ],
+   [
+    -40,
+    -3.599,
+    3.565
+   ],
+   [
+    -50,
+    -3.558,
+    3.526
+   ],
+   [
+    -60,
+    -3.5,
+    3.449
+   ]
+  ],
+  "r": 0.12,
+  "trials": 12,
+  "wait_pose_timeout": 60.0,
+  "wait_ready_timeout": 600.0,
+  "goal_timeout": 300.0,
+  "tail_sleep": 2400.0,
+  "argv": "gen_dil_scen.py --table gz --r 0.12 --force"
+ },
+ "robots": {
+  "1": [
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_1",
+    "trial": 1
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_1",
+    "timeout": 600.0,
+    "trial": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 1,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 1,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_2",
+    "trial": 2
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_2",
+    "timeout": 600.0,
+    "trial": 2
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 2,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 2,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_3",
+    "trial": 3
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_3",
+    "timeout": 600.0,
+    "trial": 3
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 3,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 3,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_4",
+    "trial": 4
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_4",
+    "timeout": 600.0,
+    "trial": 4
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 4,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 4,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_5",
+    "trial": 5
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_5",
+    "timeout": 600.0,
+    "trial": 5
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 5,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 5,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_6",
+    "trial": 6
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_6",
+    "timeout": 600.0,
+    "trial": 6
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 6,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 6,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_7",
+    "trial": 7
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_7",
+    "timeout": 600.0,
+    "trial": 7
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 7,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 7,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_8",
+    "trial": 8
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_8",
+    "timeout": 600.0,
+    "trial": 8
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 8,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 8,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_9",
+    "trial": 9
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_9",
+    "timeout": 600.0,
+    "trial": 9
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 9,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 9,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_10",
+    "trial": 10
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_10",
+    "timeout": 600.0,
+    "trial": 10
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 10,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 10,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_11",
+    "trial": 11
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_11",
+    "timeout": 600.0,
+    "trial": 11
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 11,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 11,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_h1e2_12",
+    "trial": 12
+   },
+   {
+    "step": "wait_ready",
+    "name": "r2_v4n_12",
+    "timeout": 600.0,
+    "trial": 12
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H1E2_S",
+     "r1_V4S_J",
+     "r1_V4S",
+     "r1_H2W_J",
+     "r1_H2W",
+     "r1_H2W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 12,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r1_H2W2",
+     "r1_V1N_J",
+     "r1_V1N",
+     "r1_H1E_J",
+     "r1_H1E",
+     "r1_H1E2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 12,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r1_done"
+   },
+   {
+    "step": "sleep",
+    "sec": 2400.0
+   }
+  ],
+  "2": [
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ]
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_1",
+    "trial": 1
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_1",
+    "timeout": 600.0,
+    "trial": 1
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.812,
+    "y": 3.663,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 1,
+    "table_yaw": -10
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 1,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 1,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_2",
+    "trial": 2
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_2",
+    "timeout": 600.0,
+    "trial": 2
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.731,
+    "y": 3.644,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 2,
+    "table_yaw": -20
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 2,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 2,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_3",
+    "trial": 3
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_3",
+    "timeout": 600.0,
+    "trial": 3
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.649,
+    "y": 3.611,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 3,
+    "table_yaw": -30
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 3,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 3,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_4",
+    "trial": 4
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_4",
+    "timeout": 600.0,
+    "trial": 4
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.599,
+    "y": 3.565,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 4,
+    "table_yaw": -40
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 4,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 4,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_5",
+    "trial": 5
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_5",
+    "timeout": 600.0,
+    "trial": 5
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.558,
+    "y": 3.526,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 5,
+    "table_yaw": -50
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 5,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 5,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_6",
+    "trial": 6
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_6",
+    "timeout": 600.0,
+    "trial": 6
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.5,
+    "y": 3.449,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 6,
+    "table_yaw": -60
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 6,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 6,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_7",
+    "trial": 7
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_7",
+    "timeout": 600.0,
+    "trial": 7
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.812,
+    "y": 3.663,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 7,
+    "table_yaw": -10
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 7,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 7,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_8",
+    "trial": 8
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_8",
+    "timeout": 600.0,
+    "trial": 8
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.731,
+    "y": 3.644,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 8,
+    "table_yaw": -20
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 8,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 8,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_9",
+    "trial": 9
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_9",
+    "timeout": 600.0,
+    "trial": 9
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.649,
+    "y": 3.611,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 9,
+    "table_yaw": -30
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 9,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 9,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_10",
+    "trial": 10
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_10",
+    "timeout": 600.0,
+    "trial": 10
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.599,
+    "y": 3.565,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 10,
+    "table_yaw": -40
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 10,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 10,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_11",
+    "trial": 11
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_11",
+    "timeout": 600.0,
+    "trial": 11
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.558,
+    "y": 3.526,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 11,
+    "table_yaw": -50
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 11,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 11,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_v4n_12",
+    "trial": 12
+   },
+   {
+    "step": "wait_ready",
+    "name": "r1_h1e2_12",
+    "timeout": 600.0,
+    "trial": 12
+   },
+   {
+    "step": "wait_pose",
+    "robot": 1,
+    "x": -3.5,
+    "y": 3.449,
+    "r": 0.12,
+    "timeout": 60.0,
+    "trial": 12,
+    "table_yaw": -60
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_V4N_S",
+     "r2_H1W_J",
+     "r2_H1W",
+     "r2_H1W2"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 12,
+    "leg": 1
+   },
+   {
+    "step": "route",
+    "names": [
+     "r2_H1W2",
+     "r2_V1S_J",
+     "r2_V1S",
+     "r2_H2E_J",
+     "r2_H2E",
+     "r2_H2E2",
+     "r2_V4N_J",
+     "r2_V4N"
+    ],
+    "goal_timeout": 300.0,
+    "trial": 12,
+    "leg": 2
+   },
+   {
+    "step": "mark",
+    "name": "r2_done"
+   },
+   {
+    "step": "sleep",
+    "sec": 2400.0
+   }
+  ]
+ }
+}

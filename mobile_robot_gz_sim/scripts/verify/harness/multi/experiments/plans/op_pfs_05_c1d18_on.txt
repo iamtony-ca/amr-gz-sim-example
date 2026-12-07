@@ -1,0 +1,4 @@
+# [10-08 pre-field] 9번 goal 맞바꿈 ① c1_ready_d18 (v2 켬·새 기능 끔) — 안전만 판정 — source op_swap4off_c1_ready_d18_r1, fleet d7b1c7ef/82b76d0a, nav2 9c5f51fd, navmgr f61fdd7e/7c919a44, relay 42006445
+# (PREFIELD_TEST_PLAN_1007.md §2, §0 규칙: #env SIM_BT_THROUGH_POSES·SIM_NAV2_OVERLAY 없음 = amhs nav2_params 그대로, relay FF)
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/pfs_05_c1d18_on 8 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-11.4:0.4:0 --robot 2:-9.6:0.4:180 -- --wp P1:-11.400:0.400:0 --wp P2:-9.600:0.400:180 --wp P1b:-12.900:0.400:180 --wp P2b:-8.100:0.400:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/swap2_c1_ready_d18.json --stuck-at-goal-sec 90 --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0

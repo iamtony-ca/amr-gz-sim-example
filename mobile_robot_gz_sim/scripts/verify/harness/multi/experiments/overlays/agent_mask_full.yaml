@@ -1,0 +1,20 @@
+# [10-10 W1 amhs 반영][리뷰] AgentLayer mask 를 예전 방식 (매 사이클 full, raw_costmap_raw) 으로 되돌리는 sim overlay.
+#   amhs 현장 nav2_params.yaml 이 두 agent_layer block 에 full_mask_publish: false 를 갖게 됐으므로 (W1 반영), sim 도 기본으로
+#   update 방식이 된다. 다음 판은 mask full topic 만 구독하는 소비자가 있어 이 overlay 를 **반드시** 같이 준다:
+#     - POLICY=v2 (fleet_policy_v2/replan_monitor_v2 는 raw_costmap_raw 만 구독, _updates 처리 없음)
+#     - GCM_PROBE=1 (global_costmap_probe.py 도 full topic 만 구독)
+#     - PV_OVERLAY 가 W1-3 이전 path_validator 인 판
+#   없으면 launch_multi.sh 가 exit 4 로 막는다 (S2-OPS-1: mask 가 첫 full — 현장 순서면 빈 mask — 에서 얼어붙음).
+#   bool 이다 — "true" (문자열) 금지 (S2-OPS-8).
+#   SIM_NAV2_OVERLAY 목록에서 agent_mask_updates.yaml 과 같이 주지 말 것 (뒤에 오는 쪽이 이긴다).
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      agent_layer:
+        full_mask_publish: true
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      agent_layer:
+        full_mask_publish: true

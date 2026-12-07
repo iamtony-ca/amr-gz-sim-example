@@ -1,0 +1,60 @@
+{
+ "_설명": "[10-08 W2-L i] (i) 교차로 밖: S = V1 모서리 (-17.6,3.6) 동쪽 향함, 상자 (-12.6,3.6) V2 교차로 입구. 상자 0.6 m 를 판 처음에 놓고 끝까지 둔다. loop (횟수 없음) = job1 S_PRE>W_NE3>W_SE3>G (S 에서 정지 상태로 새 명령, 5 m 앞 상자를 지나 G) + job2 G_PRE>W_SW>S (다른 차선 H2·V1 로 S 복귀) + S 에서 2 s. 매 job 시작 때 BT InitSequence 가 global costmap 을 지우므로 매 바퀴 상자는 새로 보인다. expect any + field_resend true (현장 ACS 재전송, UNEXPECTED 로 chain 이 멈추지 않게). 분석: experiments/approach_report.py.",
+ "robots": {
+  "1": [
+   {
+    "step": "mark",
+    "name": "r1_up"
+   },
+   {
+    "step": "sleep",
+    "sec": 3
+   },
+   {
+    "step": "box_add",
+    "name": "w2L_i_c06_fixed",
+    "x": -12.6,
+    "y": 3.6,
+    "size": 0.6
+   },
+   {
+    "step": "mark",
+    "name": "box_fixed"
+   },
+   {
+    "step": "loop",
+    "steps": [
+     {
+      "step": "route",
+      "names": [
+       "S_PRE",
+       "W_NE3",
+       "W_SE3",
+       "G"
+      ],
+      "expect": "any",
+      "field_resend": true,
+      "start_timeout": 120,
+      "goal_timeout": 420
+     },
+     {
+      "step": "route",
+      "names": [
+       "G_PRE",
+       "W_SW",
+       "S"
+      ],
+      "expect": "any",
+      "field_resend": true,
+      "start_timeout": 120,
+      "goal_timeout": 420
+     },
+     {
+      "step": "sleep",
+      "sec": 2
+     }
+    ]
+   }
+  ]
+ }
+}

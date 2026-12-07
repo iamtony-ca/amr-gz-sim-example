@@ -1,0 +1,11 @@
+# [10-08 W2-L ii fix] 사용자 원래 상황 롱런 재현 — (ii) 사용자 꼴: S (-15.0,3.6) 블록 직선, 상자 (-10.0,3.6) (Q45·W2 H1J1 자리), 정상 HIT 가 V2 교차로 안.
+#   S 에서 정지 상태로 새 명령 → 5 m 앞 고정 상자 (0.6 m, 판 내내) 감지·pause·replan·우회 → G → 다른 차선으로 S 복귀를 판 끝까지 되풀이.
+#   path_validator = amhs fb612f3e (main install c1edf62b, overlay 없음). 짝: op_w2L_ii_bug (이 줄과 PV_OVERLAY 만 다름).
+#   기준 코드: amhs fleet fe840bfb/11621bd6 (v2_enable true), nav2_params 9c5f51fd (obstacle_max_range 3.0), navmgr f61fdd7e, path_validator fb612f3e (build c1edf62b) / 원본 bk261008 f0187838 (overlay), params 604f8d8e, BT moduler33 b14e209b, relay dd04d27a
+#   기대 바퀴 25 회 (추정 110 s/바퀴, 45 분). 분석: python3 experiments/approach_report.py <판 폴더>
+#   생성: experiments/gen_w2L.py (손으로 고치지 말 것)
+#env SIM_OPS=1
+#env GCM_PROBE=1
+#env GCM_PROBE_ARGS=--max-dumps 8000
+#env SIM_BACKEND=gz   # [S5 c1] 공통 하네스 백엔드 (gz 계획)
+@RUNS@/op_w2L_ii_fix 45 v1 @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml+@REPO@/mobile_robot_gz_sim/maps/net_grid34_keepout.yaml world:grid34 - -- --robot 1:-15.0:3.6:0 -- --wp W_NE3:-8.40:3.60:0 --wp W_SE3:-8.40:0.40:-90 --wp G:-10.50:0.40:180 --wp G_PRE:-11.00:0.40:180 --wp W_SW:-17.60:0.40:180 --wp W_NW:-17.60:3.60:90 --wp S:-15.00:3.60:0 --wp S_PRE:-14.50:3.60:0 --scenario @REPO@/mobile_robot_gz_sim/scripts/verify/harness/multi/experiments/scenarios/w2L_ii.json --map-yaml @REPO@/mobile_robot_gz_sim/maps/net_grid34.yaml --lane-edge S>S_PRE --lane-edge G>G_PRE --no-blocked-report --phase-map field --neighbor-info field --resend-delay 1.0 --reroute-policy field

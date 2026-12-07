@@ -1,0 +1,4 @@
+# [dev30b 11-18] gz 판끼리 (dev30 대 dev30b): gz_partition 값은 판마다 run_plan pid 로 바뀐다 (S5H.md 2장 dry, D3_G2.md 2장 정규화와 같은 이유).
+# [정리 11-18 Verify V4] 기본값은 sim_<판 폴더 basename>_<pid> (H/sim_backend_gz.sh:87). 판 폴더가 n<N> 이 아닌 계획
+#   (long10h_r2_smoke_* 의 L10h_r2_smoke) 도 받게 basename 을 일반화했다. pid 부분은 그대로 숫자만.
+^RUN_INFO\| gz_partition=sim_[A-Za-z0-9_.-]+_\d+$
